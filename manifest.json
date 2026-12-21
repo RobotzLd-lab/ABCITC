@@ -1,0 +1,924 @@
+{
+  "files": [
+    {
+      "package_path": "ABCITCstar.cpp",
+      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/src/ABCITCstar.cpp",
+      "sha256": "aeae36d02470373307ede4623c520b992b7bd831d4f04e641ac3d53edb568869"
+    },
+    {
+      "package_path": "ABCITCstar.h",
+      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/ABCITCstar.h",
+      "sha256": "f1cc035230e33ed714623c6601b69cde327fe5d2090b0cdde5f5c7a19d2ce2b0"
+    },
+    {
+      "package_path": "ABCITCSearch.cpp",
+      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/src/ABCITCSearch.cpp",
+      "sha256": "6378957b300f357f554f73b15871c541bd6b7bc428d386d69c6eecd0967b44f1"
+    },
+    {
+      "package_path": "ABCITCSearch.h",
+      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/ABCITCSearch.h",
+      "sha256": "8081c61d476a1da306b62c375b144f8cb6e5e2a60c1f7fa585bf4ca92d2136a1"
+    },
+    {
+      "package_path": "abcitcstar/ABCSampler.h",
+      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/abcitcstar/ABCSampler.h",
+      "sha256": "87b8f91155f0229a1f21a7a051ff7702f2049a21e158b56c8342997aabdea6d9"
+    },
+    {
+      "package_path": "abcitcstar/Direction.h",
+      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/abcitcstar/Direction.h",
+      "sha256": "d4dddfee00b75c7a3dd611a902f5dd8ec4ad6c86852aab4d926890af2965c523"
+    },
+    {
+      "package_path": "abcitcstar/Edge.h",
+      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/abcitcstar/Edge.h",
+      "sha256": "1642d7a12641315708d676db1d7625833bdedacb06ce4e22fb342887c356c3f1"
+    },
+    {
+      "package_path": "abcitcstar/ForwardQueue.h",
+      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/abcitcstar/ForwardQueue.h",
+      "sha256": "fa5d9be238ae70f1bb0010770e961bb1ff5c5ce4106eb138440a5c833cc90961"
+    },
+    {
+      "package_path": "abcitcstar/RandomGeometricGraph.h",
+      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/abcitcstar/RandomGeometricGraph.h",
+      "sha256": "1ee50f31da37588f21319a940786525aee47f65d3514f8e4ec8e7748426d1a5a"
+    },
+    {
+      "package_path": "abcitcstar/ReverseQueue.h",
+      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/abcitcstar/ReverseQueue.h",
+      "sha256": "fe7fe82f53bbfa44aa2974a93cfbc6a38bac2444fc92ef583fadeaa6cddb4cfe"
+    },
+    {
+      "package_path": "abcitcstar/State.h",
+      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/abcitcstar/State.h",
+      "sha256": "ba9756bd6899e49bbcbc0dec5c022f529b7dffb318b55498858ea51a942c90a3"
+    },
+    {
+      "package_path": "abcitcstar/Vertex.h",
+      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/abcitcstar/Vertex.h",
+      "sha256": "e590a2fab99e17ff092822510976e844de007b76beec4ad4f75491904a8fa0b4"
+    },
+    {
+      "package_path": "abcitcstar/src/ABCSampler.cpp",
+      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/abcitcstar/src/ABCSampler.cpp",
+      "sha256": "4042b9ada3dd553219d4bba7a416cd562cf584a5de184c49ea997b5251f4e64d"
+    },
+    {
+      "package_path": "abcitcstar/src/Edge.cpp",
+      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/abcitcstar/src/Edge.cpp",
+      "sha256": "e09863862c8069d3e6c6b9b0b70d9f4d0d7c87dd9b8f49f4fe56a48ff9bb3a36"
+    },
+    {
+      "package_path": "abcitcstar/src/ForwardQueue.cpp",
+      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/abcitcstar/src/ForwardQueue.cpp",
+      "sha256": "650e9e642db80372ea746bc8a1660cebf6fb564003b5a2f842367bc4520f4bac"
+    },
+    {
+      "package_path": "abcitcstar/src/RandomGeometricGraph.cpp",
+      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/abcitcstar/src/RandomGeometricGraph.cpp",
+      "sha256": "69646c8aca5973c3e4bdffc61cf081a4cd4821c89bc5688ff9c1533591fa151e"
+    },
+    {
+      "package_path": "abcitcstar/src/ReverseQueue.cpp",
+      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/abcitcstar/src/ReverseQueue.cpp",
+      "sha256": "d415b5fe54fece69c94e63e867dfe945fbbbb3dda928d996dd26e8180782e2fe"
+    },
+    {
+      "package_path": "abcitcstar/src/State.cpp",
+      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/abcitcstar/src/State.cpp",
+      "sha256": "fcc819e8c2f9410f9ab123216f7327487a100f6672174d2276f043a2a0e7e4aa"
+    },
+    {
+      "package_path": "abcitcstar/src/Vertex.cpp",
+      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/abcitcstar/src/Vertex.cpp",
+      "sha256": "6f5a6b28130c33b47672d6d4ca34ccbdd3f30529ede6589626462c5ccc1d2bd6"
+    },
+    {
+      "package_path": "configs/robots/sim_agilex_dual_arm/config/cartesian_limits.yaml",
+      "source_path": "sim_agilex_dual_arm/config/cartesian_limits.yaml",
+      "sha256": "489feb6b515104e43c4856680f792f2e7383f37614f49c3a8b001aa63663e675"
+    },
+    {
+      "package_path": "configs/robots/sim_agilex_dual_arm/config/chomp_planning.yaml",
+      "source_path": "sim_agilex_dual_arm/config/chomp_planning.yaml",
+      "sha256": "6d24b680394edd1e83e0fea0d970a3d3bf95576eb8e8a8e344f09ce3bdbfd5a8"
+    },
+    {
+      "package_path": "configs/robots/sim_agilex_dual_arm/config/fake_controllers.yaml",
+      "source_path": "sim_agilex_dual_arm/config/fake_controllers.yaml",
+      "sha256": "260eeba7ba76cc8cb0bb397abc2e5bedcbc5098f3414e41146592b08814d2c98"
+    },
+    {
+      "package_path": "configs/robots/sim_agilex_dual_arm/config/gazebo_controllers.yaml",
+      "source_path": "sim_agilex_dual_arm/config/gazebo_controllers.yaml",
+      "sha256": "1c3a3800551d55d9bdba9b1d98a31bc61f382b02e7cab6811ea4d56b9b568952"
+    },
+    {
+      "package_path": "configs/robots/sim_agilex_dual_arm/config/joint_limits.yaml",
+      "source_path": "sim_agilex_dual_arm/config/joint_limits.yaml",
+      "sha256": "1ff03876161ddb5216628e3868cc5825f14c7734fcb5ca27e1afdcf21e0834cd"
+    },
+    {
+      "package_path": "configs/robots/sim_agilex_dual_arm/config/kinematics.yaml",
+      "source_path": "sim_agilex_dual_arm/config/kinematics.yaml",
+      "sha256": "cccf2779e475731e18359a6727520bc5024f628123b19da78e04c6d39cb44df1"
+    },
+    {
+      "package_path": "configs/robots/sim_agilex_dual_arm/config/measurement_agilex_dual_arm_scene.bag",
+      "source_path": "sim_agilex_dual_arm/config/measurement_agilex_dual_arm_scene.bag",
+      "sha256": "0983c827597eef8e295e4ebed160dad97f396713dc53d4f9fe079513ecd91f39"
+    },
+    {
+      "package_path": "configs/robots/sim_agilex_dual_arm/config/measurement_agilex_dual_arm_scene.json",
+      "source_path": "sim_agilex_dual_arm/config/measurement_agilex_dual_arm_scene.json",
+      "sha256": "fddb69512aff9b3815bf3fb37cdfa4b6f08b151e2f6abd145095afcc4caff9b9"
+    },
+    {
+      "package_path": "configs/robots/sim_agilex_dual_arm/config/modular_agilex_dual_arm.srdf",
+      "source_path": "sim_agilex_dual_arm/config/modular_agilex_dual_arm.srdf",
+      "sha256": "6682316f0baf73b94daaf4d466d2ec79da1855d5dc2fbae7ec2a2f58e4841ba3"
+    },
+    {
+      "package_path": "configs/robots/sim_agilex_dual_arm/config/ompl_planning.yaml",
+      "source_path": "sim_agilex_dual_arm/config/ompl_planning.yaml",
+      "sha256": "3264afa9fe51f83902fe297f47f24fefa60f72ce44a26abf367d0125cc1fa0e6"
+    },
+    {
+      "package_path": "configs/robots/sim_agilex_dual_arm/config/ros_controllers.yaml",
+      "source_path": "sim_agilex_dual_arm/config/ros_controllers.yaml",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "package_path": "configs/robots/sim_agilex_dual_arm/config/sensors_3d.yaml",
+      "source_path": "sim_agilex_dual_arm/config/sensors_3d.yaml",
+      "sha256": "077f554d4716a67119cff3d7e260a27144fbb0983fca1a4d5b559164d8202442"
+    },
+    {
+      "package_path": "configs/robots/sim_agilex_dual_arm/config/simple_moveit_controllers.yaml",
+      "source_path": "sim_agilex_dual_arm/config/simple_moveit_controllers.yaml",
+      "sha256": "ce1dfb67f34edb615385aa6b0e3d329225d7f208806d94ee4e1074a42476d946"
+    },
+    {
+      "package_path": "configs/robots/sim_agilex_dual_arm/config/stomp_planning.yaml",
+      "source_path": "sim_agilex_dual_arm/config/stomp_planning.yaml",
+      "sha256": "e86930884fc97a07e24ef40acd52fc34fdafcdd1e7aced172b88b9133b5a099b"
+    },
+    {
+      "package_path": "configs/robots/sim_agilex_dual_arm/config/trajectory_goal.yaml",
+      "source_path": "sim_agilex_dual_arm/config/trajectory_goal.yaml",
+      "sha256": "cd77a39cc62ad408957f976fffa9e6ce445f6839c1c39f88e6bde22736d90de7"
+    },
+    {
+      "package_path": "configs/robots/sim_agilex_dual_arm/config/trajectory_workflow.yaml",
+      "source_path": "sim_agilex_dual_arm/config/trajectory_workflow.yaml",
+      "sha256": "5e6d5c941806b54176a15f849919ff3a951a5b8d66c544f7beddef42fd0c312b"
+    },
+    {
+      "package_path": "configs/robots/sim_agilex_dual_arm/scene/agilex_dual_arm.scene",
+      "source_path": "sim_agilex_dual_arm/scene/agilex_dual_arm.scene",
+      "sha256": "07e7485c6783fa48655d8d22f185043b6e9fcdb5e687cdfdc8e8524386028d34"
+    },
+    {
+      "package_path": "configs/robots/sim_agilex_dual_arm/scene/empty.yaml",
+      "source_path": "sim_agilex_dual_arm/scene/empty.yaml",
+      "sha256": "e5a2fab0085fdd3e8ea9728e78838762bff2304845a69cbaffcdb8f66dd28d38"
+    },
+    {
+      "package_path": "configs/robots/sim_agilex_dual_arm/scene/example_box.yaml",
+      "source_path": "sim_agilex_dual_arm/scene/example_box.yaml",
+      "sha256": "8ccde317bcd71d0c03edb8199c71ad446f2656eb8f94b9eefef2e7caabd8b026"
+    },
+    {
+      "package_path": "configs/robots/sim_agilex_dual_arm/scene/guizi2.scene",
+      "source_path": "sim_agilex_dual_arm/scene/guizi2.scene",
+      "sha256": "e9bbe65c4081bd2e1b890be836e4725204cc92005120d188e14c26959ae52c2e"
+    },
+    {
+      "package_path": "configs/robots/sim_agilex_dual_arm/scene/workflow_template.scene",
+      "source_path": "sim_agilex_dual_arm/scene/workflow_template.scene",
+      "sha256": "6366e8531c431cf759670a933495522367e5c585b3784fec1f9d8e13b9e35b7d"
+    },
+    {
+      "package_path": "configs/robots/sim_g1/config/cartesian_limits.yaml",
+      "source_path": "sim_g1/config/cartesian_limits.yaml",
+      "sha256": "489feb6b515104e43c4856680f792f2e7383f37614f49c3a8b001aa63663e675"
+    },
+    {
+      "package_path": "configs/robots/sim_g1/config/chomp_planning.yaml",
+      "source_path": "sim_g1/config/chomp_planning.yaml",
+      "sha256": "6d24b680394edd1e83e0fea0d970a3d3bf95576eb8e8a8e344f09ce3bdbfd5a8"
+    },
+    {
+      "package_path": "configs/robots/sim_g1/config/fake_controllers.yaml",
+      "source_path": "sim_g1/config/fake_controllers.yaml",
+      "sha256": "cf8166fb64a735d1b768c457be6218887dcafd8e16ba9d5f56eb485cf4235efc"
+    },
+    {
+      "package_path": "configs/robots/sim_g1/config/g1_29dof_rev_1_0_with_inspire_hand_FTP.srdf",
+      "source_path": "sim_g1/config/g1_29dof_rev_1_0_with_inspire_hand_FTP.srdf",
+      "sha256": "b7ffcf907826de5a2036f3d52ba07590e9b381706585942eb06e6bf89a541018"
+    },
+    {
+      "package_path": "configs/robots/sim_g1/config/gazebo_controllers.yaml",
+      "source_path": "sim_g1/config/gazebo_controllers.yaml",
+      "sha256": "1c3a3800551d55d9bdba9b1d98a31bc61f382b02e7cab6811ea4d56b9b568952"
+    },
+    {
+      "package_path": "configs/robots/sim_g1/config/joint_limits.yaml",
+      "source_path": "sim_g1/config/joint_limits.yaml",
+      "sha256": "d318a8263c293083ccfa7f4fc7f46a5be5a2c29ab7fc2d3940c2cb2f147556c5"
+    },
+    {
+      "package_path": "configs/robots/sim_g1/config/kinematics.yaml",
+      "source_path": "sim_g1/config/kinematics.yaml",
+      "sha256": "cccf2779e475731e18359a6727520bc5024f628123b19da78e04c6d39cb44df1"
+    },
+    {
+      "package_path": "configs/robots/sim_g1/config/measurement_g1_scene.bag",
+      "source_path": "sim_g1/config/measurement_g1_scene.bag",
+      "sha256": "63a0983bc82cc4412ca0d94e0e7b64c0f4e8f0f34465958ff6af016feabf43e4"
+    },
+    {
+      "package_path": "configs/robots/sim_g1/config/measurement_g1_scene.json",
+      "source_path": "sim_g1/config/measurement_g1_scene.json",
+      "sha256": "4c34eafd86d377aa3d09891010dbdb502118f541d8224f1d1933bd010740d4e6"
+    },
+    {
+      "package_path": "configs/robots/sim_g1/config/ompl_planning.yaml",
+      "source_path": "sim_g1/config/ompl_planning.yaml",
+      "sha256": "a8a949013b94c76f84b2e5cbb7ccdd167c441ff560feecb7247319fce64869f1"
+    },
+    {
+      "package_path": "configs/robots/sim_g1/config/ros_controllers.yaml",
+      "source_path": "sim_g1/config/ros_controllers.yaml",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "package_path": "configs/robots/sim_g1/config/sensors_3d.yaml",
+      "source_path": "sim_g1/config/sensors_3d.yaml",
+      "sha256": "077f554d4716a67119cff3d7e260a27144fbb0983fca1a4d5b559164d8202442"
+    },
+    {
+      "package_path": "configs/robots/sim_g1/config/simple_moveit_controllers.yaml",
+      "source_path": "sim_g1/config/simple_moveit_controllers.yaml",
+      "sha256": "ce1dfb67f34edb615385aa6b0e3d329225d7f208806d94ee4e1074a42476d946"
+    },
+    {
+      "package_path": "configs/robots/sim_g1/config/stomp_planning.yaml",
+      "source_path": "sim_g1/config/stomp_planning.yaml",
+      "sha256": "1507582e75fe4515374f685d9ad63f28b592a1e9939ddd430bcaffe5acecfece"
+    },
+    {
+      "package_path": "configs/robots/sim_g1/scene/zhuozi1.scene",
+      "source_path": "sim_g1/scene/zhuozi1.scene",
+      "sha256": "d72949ee339f63c424df65bbfcecd45bbb6558ae730589eca1d436fa9dd69b5e"
+    },
+    {
+      "package_path": "configs/robots/sim_r1pro/config/cartesian_limits.yaml",
+      "source_path": "sim_r1pro/config/cartesian_limits.yaml",
+      "sha256": "489feb6b515104e43c4856680f792f2e7383f37614f49c3a8b001aa63663e675"
+    },
+    {
+      "package_path": "configs/robots/sim_r1pro/config/chomp_planning.yaml",
+      "source_path": "sim_r1pro/config/chomp_planning.yaml",
+      "sha256": "6d24b680394edd1e83e0fea0d970a3d3bf95576eb8e8a8e344f09ce3bdbfd5a8"
+    },
+    {
+      "package_path": "configs/robots/sim_r1pro/config/fake_controllers.yaml",
+      "source_path": "sim_r1pro/config/fake_controllers.yaml",
+      "sha256": "15ffa4de897b02160212723baf6791b311a31e1204a5379d806f667270f1d880"
+    },
+    {
+      "package_path": "configs/robots/sim_r1pro/config/gazebo_controllers.yaml",
+      "source_path": "sim_r1pro/config/gazebo_controllers.yaml",
+      "sha256": "1c3a3800551d55d9bdba9b1d98a31bc61f382b02e7cab6811ea4d56b9b568952"
+    },
+    {
+      "package_path": "configs/robots/sim_r1pro/config/joint_limits.yaml",
+      "source_path": "sim_r1pro/config/joint_limits.yaml",
+      "sha256": "cee28415372337b0c42f488c5e83b39e0ca1703692012fd6efbb7045a5e6777a"
+    },
+    {
+      "package_path": "configs/robots/sim_r1pro/config/kinematics.yaml",
+      "source_path": "sim_r1pro/config/kinematics.yaml",
+      "sha256": "aee8c51617ec2b659f9a44549d44c15a4c1d45fbcee190aa01637d15ad3b34fa"
+    },
+    {
+      "package_path": "configs/robots/sim_r1pro/config/measurement_r1pro_scene.bag",
+      "source_path": "sim_r1pro/config/measurement_r1pro_scene.bag",
+      "sha256": "40553a542cbc2440a22d3a85f3c48e1b5b167da163ccde728c2e548d9574f9c3"
+    },
+    {
+      "package_path": "configs/robots/sim_r1pro/config/ompl_planning.yaml",
+      "source_path": "sim_r1pro/config/ompl_planning.yaml",
+      "sha256": "083e59b4faa814e086caf5ae20b38b95d8a4a73c84e414c6eacdaacf7440a56f"
+    },
+    {
+      "package_path": "configs/robots/sim_r1pro/config/r1pro_urdf.srdf",
+      "source_path": "sim_r1pro/config/r1pro_urdf.srdf",
+      "sha256": "5da7672d7e29ee39692d483ed4abb44e6e81c168337527d4165534b496959a0f"
+    },
+    {
+      "package_path": "configs/robots/sim_r1pro/config/ros_controllers.yaml",
+      "source_path": "sim_r1pro/config/ros_controllers.yaml",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "package_path": "configs/robots/sim_r1pro/config/sensors_3d.yaml",
+      "source_path": "sim_r1pro/config/sensors_3d.yaml",
+      "sha256": "077f554d4716a67119cff3d7e260a27144fbb0983fca1a4d5b559164d8202442"
+    },
+    {
+      "package_path": "configs/robots/sim_r1pro/config/simple_moveit_controllers.yaml",
+      "source_path": "sim_r1pro/config/simple_moveit_controllers.yaml",
+      "sha256": "ce1dfb67f34edb615385aa6b0e3d329225d7f208806d94ee4e1074a42476d946"
+    },
+    {
+      "package_path": "configs/robots/sim_r1pro/config/stomp_planning.yaml",
+      "source_path": "sim_r1pro/config/stomp_planning.yaml",
+      "sha256": "c538a690caf4b38b093e770c1db51d5a25bef3b377ca4540a2fe09cf7c8de8fb"
+    },
+    {
+      "package_path": "configs/robots/sim_r1pro/scene/guizi.scene",
+      "source_path": "sim_r1pro/scene/guizi.scene",
+      "sha256": "370774bd25e916d2d1c316526ca88e3e4fe28e9380f47b11e1eff58718e68c71"
+    },
+    {
+      "package_path": "configs/robots/sim_r1pro/scene/guizi2.scene",
+      "source_path": "sim_r1pro/scene/guizi2.scene",
+      "sha256": "e55d1e1d7dfc9ca3809e000ef330d9807ffc1da47c4da6fa41114bb16f2856b3"
+    },
+    {
+      "package_path": "configs/robots/sim_r1pro/scene/guizi3.scene",
+      "source_path": "sim_r1pro/scene/guizi3.scene",
+      "sha256": "e55d1e1d7dfc9ca3809e000ef330d9807ffc1da47c4da6fa41114bb16f2856b3"
+    },
+    {
+      "package_path": "configs/robots/sim_r1pro/scene/guizi4.scene",
+      "source_path": "sim_r1pro/scene/guizi4.scene",
+      "sha256": "bf6d43f1fcae647fbdca6a45ba3f6957fe6c7f5acfe66d0e35b585bf55a34cc1"
+    },
+    {
+      "package_path": "configs/robots/sim_r1pro/scene/guizi5.scene",
+      "source_path": "sim_r1pro/scene/guizi5.scene",
+      "sha256": "90781888d40a0827491328b241f123624e341beba8bcc27e08f10127a00d0b35"
+    },
+    {
+      "package_path": "configs/robots/sim_r1pro/scene/guizi6.scene",
+      "source_path": "sim_r1pro/scene/guizi6.scene",
+      "sha256": "8a125366619a1ed8d19e67ef64a7eb536e48edc6dd10d65519b0d06e8fd17793"
+    },
+    {
+      "package_path": "configs/robots/sim_r1pro/scene/guizi7.scene",
+      "source_path": "sim_r1pro/scene/guizi7.scene",
+      "sha256": "510b4d23900db935c4bdf659cf8ad8ca7748e46588d535a0ed4bc8a7273c246b"
+    },
+    {
+      "package_path": "configs/robots/sim_r1pro/scene/guizi8.scene",
+      "source_path": "sim_r1pro/scene/guizi8.scene",
+      "sha256": "567a85fd35289d7b3d8e3ecdee49a0155e59a9580f0eab8a052862c98b335970"
+    },
+    {
+      "package_path": "configs/robots/sim_r1pro/scene/guizi9.scene",
+      "source_path": "sim_r1pro/scene/guizi9.scene",
+      "sha256": "6e1061ff6d06aa6d396ed416d5b108a762215af0d4cd8a6c73def1a98da8f0a6"
+    },
+    {
+      "package_path": "configs/robots/sim_r1pro/scene/scene.scene",
+      "source_path": "sim_r1pro/scene/scene.scene",
+      "sha256": "2e5ff6d9c182871844638abe5661ac4067ba23e6a2bad4d0567e94c9fac7de9a"
+    },
+    {
+      "package_path": "configs/robots/sim_r1pro/scene/xiangzi1.scene",
+      "source_path": "sim_r1pro/scene/xiangzi1.scene",
+      "sha256": "07b5b0f4a3bac57f42ac67f9912cacc5f72f666a0a8f3cffd92b55d80af010bb"
+    },
+    {
+      "package_path": "configs/robots/sim_r1pro/scene/xiangzi3.scene",
+      "source_path": "sim_r1pro/scene/xiangzi3.scene",
+      "sha256": "79b78a2945e2eb5f67887bba9bd57b8f7731208f55b0482c715eb6eb075911c4"
+    },
+    {
+      "package_path": "configs/robots/sim_r1pro/scene/zhuozi1.scene",
+      "source_path": "sim_r1pro/scene/zhuozi1.scene",
+      "sha256": "7dedfecfb5447852e5a2b5a6910bb115799fb9c7b4681b780fd80ac21e024c6d"
+    },
+    {
+      "package_path": "configs/robots/sim_r1pro/scene/zhuozi2.scene",
+      "source_path": "sim_r1pro/scene/zhuozi2.scene",
+      "sha256": "c6c121d6daa8f0635354f63b3723fbe4eac5728edec1ed1efb4da7d9a8a17801"
+    },
+    {
+      "package_path": "configs/robots/sim_r1pro/scene/zhuozi3.scene",
+      "source_path": "sim_r1pro/scene/zhuozi3.scene",
+      "sha256": "4682f993a86472ea56571fa397948fb8b1cab2af853a1b325d1598185d92ea97"
+    },
+    {
+      "package_path": "dependencies/FITstar.cpp",
+      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/src/FITstar.cpp",
+      "sha256": "ec8b3a3a970ab32e340e282f58c93d9e6c2aa3805c9659be679c574126c6426f"
+    },
+    {
+      "package_path": "dependencies/FITstar.h",
+      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/FITstar.h",
+      "sha256": "049b0919a599c6b05c245d4833fc3d3bac26ec6a26467c1cb61de8738e4cc2c4"
+    },
+    {
+      "package_path": "dependencies/fitstar/AdaptiveBatchSize.h",
+      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/fitstar/AdaptiveBatchSize.h",
+      "sha256": "513b2be8fc03d507748d3ac36786868c360b4ba098c1e9ec1b3c62ef8260278b"
+    },
+    {
+      "package_path": "dependencies/fitstar/Direction.h",
+      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/fitstar/Direction.h",
+      "sha256": "f36f2a88d4ac21ed0642d9311378a2d6df8aea9d4c2cdcd7d344244dd58a255b"
+    },
+    {
+      "package_path": "dependencies/fitstar/Edge.h",
+      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/fitstar/Edge.h",
+      "sha256": "2c34894b35d6c52ca228cf18d35748093a85b5e4283e537c5610ce9282db133b"
+    },
+    {
+      "package_path": "dependencies/fitstar/ForwardQueue.h",
+      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/fitstar/ForwardQueue.h",
+      "sha256": "ecbea1bfcd66c49b6792cf51f6d6f338683ea6eb818f5121e584e1600f6f3520"
+    },
+    {
+      "package_path": "dependencies/fitstar/RandomGeometricGraph.h",
+      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/fitstar/RandomGeometricGraph.h",
+      "sha256": "9b4ecf25b79523275660731180bfa8fad6d04d7721241c87688bdc3db353387a"
+    },
+    {
+      "package_path": "dependencies/fitstar/ReverseQueue.h",
+      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/fitstar/ReverseQueue.h",
+      "sha256": "9fe4b8f2fa726b52f4719c14559a9c269f6794447d4435052bd70cd065ed225c"
+    },
+    {
+      "package_path": "dependencies/fitstar/State.h",
+      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/fitstar/State.h",
+      "sha256": "add6017184e80b2a699f39ce02342fa5130555e143d1cb6dc48848b76a977042"
+    },
+    {
+      "package_path": "dependencies/fitstar/Vertex.h",
+      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/fitstar/Vertex.h",
+      "sha256": "ad7a1e94e4f376a3d2c0adb32f3ab5cf28a7341096a53d7a4d090d6fc779e1ab"
+    },
+    {
+      "package_path": "dependencies/fitstar/src/AdaptiveBatchSize.cpp",
+      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/fitstar/src/AdaptiveBatchSize.cpp",
+      "sha256": "66b9d8e18b0a657b0ee83476dc9e5dd3804f182c3246c8871a22ac90e949a7a9"
+    },
+    {
+      "package_path": "dependencies/fitstar/src/Edge.cpp",
+      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/fitstar/src/Edge.cpp",
+      "sha256": "8b200b31bca8bfec8890eb83deef5553e34043ee2abb102af18864645ad45b24"
+    },
+    {
+      "package_path": "dependencies/fitstar/src/ForwardQueue.cpp",
+      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/fitstar/src/ForwardQueue.cpp",
+      "sha256": "ec4de723e2cf05e3b63426f8824a872fafb33ff3e1b6006d70f104ab3bd51a7d"
+    },
+    {
+      "package_path": "dependencies/fitstar/src/RandomGeometricGraph.cpp",
+      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/fitstar/src/RandomGeometricGraph.cpp",
+      "sha256": "b8b1023889fecb08362e7bd4cd12d82d9f1412dfe0e95cc6ce5e8697f5c85b5a"
+    },
+    {
+      "package_path": "dependencies/fitstar/src/ReverseQueue.cpp",
+      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/fitstar/src/ReverseQueue.cpp",
+      "sha256": "801a73c81d481dc4affff8ead418316e5cc8eeb180408e2d018866de741a6901"
+    },
+    {
+      "package_path": "dependencies/fitstar/src/State.cpp",
+      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/fitstar/src/State.cpp",
+      "sha256": "d546b13adc51830f4962bbefdce39bcca34d6e67ee6e068fb08edc68f42669f2"
+    },
+    {
+      "package_path": "dependencies/fitstar/src/Vertex.cpp",
+      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/fitstar/src/Vertex.cpp",
+      "sha256": "52b655d42263916a122fd30647efd317eb175a8b82cafc21ec2c832ff8c1c27f"
+    },
+    {
+      "package_path": "experiments/robots/agilex_dual_arm_sim.sh",
+      "source_path": "agilex_dual_arm_sim.sh",
+      "sha256": "a8b01b6981b2d7ca09ff02f25eeef308a17ae565e1aef40abd407c63617c9664"
+    },
+    {
+      "package_path": "experiments/robots/g1_sim.sh",
+      "source_path": "g1_sim.sh",
+      "sha256": "b276c9b5bce102d62da1841519b90c881184c5fe90d7e89d6c806c74efec9c17"
+    },
+    {
+      "package_path": "experiments/robots/r1pro_sim.sh",
+      "source_path": "r1pro_sim.sh",
+      "sha256": "bb16a9ee9ca64fff0dfb86e7b6b2ceea8f9af053fdcd2bdc8d10720973756811"
+    },
+    {
+      "package_path": "experiments/robots/sim_agilex_dual_arm/CMakeLists.txt",
+      "source_path": "sim_agilex_dual_arm/CMakeLists.txt",
+      "sha256": "88cbc021a95d30dfaf63543fbb49b7e3da6434e7c3f6235432f9923bdbb62fae"
+    },
+    {
+      "package_path": "experiments/robots/sim_agilex_dual_arm/README.md",
+      "source_path": "sim_agilex_dual_arm/README.md",
+      "sha256": "37763371781fd150adccaedf5bb033cec52418e2d2a29cbe95512b6dd8600caa"
+    },
+    {
+      "package_path": "experiments/robots/sim_agilex_dual_arm/README_legacy.md",
+      "source_path": "sim_agilex_dual_arm/README_legacy.md",
+      "sha256": "88303a4135f8c1ac643768facaade58eadf6e3c0f581ce6d9ace7e42edd7a0d3"
+    },
+    {
+      "package_path": "experiments/robots/sim_agilex_dual_arm/README_measurement_scene.md",
+      "source_path": "sim_agilex_dual_arm/README_measurement_scene.md",
+      "sha256": "a7e0d7365883fb31a0e521e16dc76a12777def1811ffb2ea151e7c630db25353"
+    },
+    {
+      "package_path": "experiments/robots/sim_agilex_dual_arm/README_trajectory.md",
+      "source_path": "sim_agilex_dual_arm/README_trajectory.md",
+      "sha256": "ac13632a43fdf4dba8573845d8e32a5f774b28ce510a318397ec65771fb5aede"
+    },
+    {
+      "package_path": "experiments/robots/sim_agilex_dual_arm/README_v1.md",
+      "source_path": "sim_agilex_dual_arm/README_v1.md",
+      "sha256": "1a5cc62eb1c204bc89fedef02602caa11eafbfacfb93dcd1e83ddb3efe716575"
+    },
+    {
+      "package_path": "experiments/robots/sim_agilex_dual_arm/agilex_dual_arm.scene",
+      "source_path": "sim_agilex_dual_arm/agilex_dual_arm.scene",
+      "sha256": "07e7485c6783fa48655d8d22f185043b6e9fcdb5e687cdfdc8e8524386028d34"
+    },
+    {
+      "package_path": "experiments/robots/sim_agilex_dual_arm/launch/default_warehouse_db.launch",
+      "source_path": "sim_agilex_dual_arm/launch/default_warehouse_db.launch",
+      "sha256": "756cf4650cf772e8f045de0d67e4ecf3bb85d539fbb68b3654d01840e2b9ece2"
+    },
+    {
+      "package_path": "experiments/robots/sim_agilex_dual_arm/launch/demo.launch",
+      "source_path": "sim_agilex_dual_arm/launch/demo.launch",
+      "sha256": "53f24beababde15c04c7869f565bead13a2c6864e74229e2deb943107245e974"
+    },
+    {
+      "package_path": "experiments/robots/sim_agilex_dual_arm/launch/demo_gazebo.launch",
+      "source_path": "sim_agilex_dual_arm/launch/demo_gazebo.launch",
+      "sha256": "134eb389b36ece600c8152b0cd483d65d1f5a119703e8106c1c25103bf0d4571"
+    },
+    {
+      "package_path": "experiments/robots/sim_agilex_dual_arm/launch/gazebo.launch",
+      "source_path": "sim_agilex_dual_arm/launch/gazebo.launch",
+      "sha256": "6e1f2adff35827b1ac2fb927d3a397084f6194144f9aa5dd01252527af19f903"
+    },
+    {
+      "package_path": "experiments/robots/sim_agilex_dual_arm/launch/joystick_control.launch",
+      "source_path": "sim_agilex_dual_arm/launch/joystick_control.launch",
+      "sha256": "933827068fdeb44555e605148fb38efca4dbedeab076eea1e69b5aaf17f0b93e"
+    },
+    {
+      "package_path": "experiments/robots/sim_agilex_dual_arm/launch/move_group.launch",
+      "source_path": "sim_agilex_dual_arm/launch/move_group.launch",
+      "sha256": "dd0a37120dd67695dd5a8a194c6667f358c81a77f585907d9fddcf1a14824f8d"
+    },
+    {
+      "package_path": "experiments/robots/sim_agilex_dual_arm/launch/moveit.rviz",
+      "source_path": "sim_agilex_dual_arm/launch/moveit.rviz",
+      "sha256": "345d40edac0f9ecfd78e8e716bcd671a2d3faf847ccb1088a282ee51c965d0a9"
+    },
+    {
+      "package_path": "experiments/robots/sim_agilex_dual_arm/launch/moveit_rviz.launch",
+      "source_path": "sim_agilex_dual_arm/launch/moveit_rviz.launch",
+      "sha256": "24fb0005511296902d3d3b31cb04616a284d4dc2cdd91d6415095b985c5aca65"
+    },
+    {
+      "package_path": "experiments/robots/sim_agilex_dual_arm/launch/planning_context.launch",
+      "source_path": "sim_agilex_dual_arm/launch/planning_context.launch",
+      "sha256": "ab657a16ee637b74191fc40a2d6c51413a2e383b136044b15af0642edf97bac5"
+    },
+    {
+      "package_path": "experiments/robots/sim_agilex_dual_arm/launch/ros_controllers.launch",
+      "source_path": "sim_agilex_dual_arm/launch/ros_controllers.launch",
+      "sha256": "5da7c6db80c2de6ecd9a1456aedb6a93331a1c8e72152d4db15351f9330bb706"
+    },
+    {
+      "package_path": "experiments/robots/sim_agilex_dual_arm/launch/run_benchmark_ompl.launch",
+      "source_path": "sim_agilex_dual_arm/launch/run_benchmark_ompl.launch",
+      "sha256": "370af464f2ea5e2f15f9a7146a9419ae48ded60b7a2008f887f3c16bd3c3563e"
+    },
+    {
+      "package_path": "experiments/robots/sim_agilex_dual_arm/launch/setup_assistant.launch",
+      "source_path": "sim_agilex_dual_arm/launch/setup_assistant.launch",
+      "sha256": "2724a8210c8165fd41d756d478b05d549b20546bc4592967aaae9f683191f3d2"
+    },
+    {
+      "package_path": "experiments/robots/sim_agilex_dual_arm/launch/warehouse.launch",
+      "source_path": "sim_agilex_dual_arm/launch/warehouse.launch",
+      "sha256": "52edbc7cf71dbcd59f0285b55db7d9a19840a7196a593978d91c4ae71e1cbdc7"
+    },
+    {
+      "package_path": "experiments/robots/sim_agilex_dual_arm/measurement_agilex_dual_arm_scene.py",
+      "source_path": "sim_agilex_dual_arm/measurement_agilex_dual_arm_scene.py",
+      "sha256": "9e9e28987cede48d5a22e7a3ab5d15e4667133bb0086bcd93650048efef65119"
+    },
+    {
+      "package_path": "experiments/robots/sim_agilex_dual_arm/package.xml",
+      "source_path": "sim_agilex_dual_arm/package.xml",
+      "sha256": "2271cb3ca5d6d5c2e6c4bb0765b6d2b4ae394d0787a62876cfc54f4e859381e9"
+    },
+    {
+      "package_path": "experiments/robots/sim_agilex_dual_arm/python_agilex_dual_arm.py",
+      "source_path": "sim_agilex_dual_arm/python_agilex_dual_arm.py",
+      "sha256": "81278e74028f5d9dd181d374de996673f37c61f65d452d9eed6987b890dfcbcd"
+    },
+    {
+      "package_path": "experiments/robots/sim_agilex_dual_arm/python_trajGen.py",
+      "source_path": "sim_agilex_dual_arm/python_trajGen.py",
+      "sha256": "fbeb0f5a9a0e79f77c81f2fffb749c54ba4f8b623a8e2d22035c28b85e923661"
+    },
+    {
+      "package_path": "experiments/robots/sim_agilex_dual_arm/python_trajGen_v1.py",
+      "source_path": "sim_agilex_dual_arm/python_trajGen_v1.py",
+      "sha256": "3f628d0043cfaf67d3d6a0a5007462f1b6c8e858a516e3754e4234a39b247f54"
+    },
+    {
+      "package_path": "experiments/robots/sim_agilex_dual_arm/requirements.txt",
+      "source_path": "sim_agilex_dual_arm/requirements.txt",
+      "sha256": "694611eb29441f4dd980abdcef9d82f3fe78d8b796df56437e9ebf20ebfabab0"
+    },
+    {
+      "package_path": "experiments/robots/sim_g1/CMakeLists.txt",
+      "source_path": "sim_g1/CMakeLists.txt",
+      "sha256": "8360d061c02f33130fe74591df8d5d1e8b31012814a008b9545a4e5d16ccd8ab"
+    },
+    {
+      "package_path": "experiments/robots/sim_g1/README_measurement_scene.md",
+      "source_path": "sim_g1/README_measurement_scene.md",
+      "sha256": "344759859dd48bbab7ac8a01f7abe219b5e9e24e79d55f1c1ee92a08b8da9114"
+    },
+    {
+      "package_path": "experiments/robots/sim_g1/g1_dual_arm_replay.py",
+      "source_path": "sim_g1/g1_dual_arm_replay.py",
+      "sha256": "6604559d68644477e5224476328fe09b76813d3b4cb57f912dc23db0c7560246"
+    },
+    {
+      "package_path": "experiments/robots/sim_g1/launch/default_warehouse_db.launch",
+      "source_path": "sim_g1/launch/default_warehouse_db.launch",
+      "sha256": "bbaae2fe29e1ba230cd435465001af452084cbfac9873c3621560994d3dd17f4"
+    },
+    {
+      "package_path": "experiments/robots/sim_g1/launch/demo.launch",
+      "source_path": "sim_g1/launch/demo.launch",
+      "sha256": "2425053dfbcb330638b6e271d49d4aca09771ca77622dc99e68f7d5d477db5f7"
+    },
+    {
+      "package_path": "experiments/robots/sim_g1/launch/demo_gazebo.launch",
+      "source_path": "sim_g1/launch/demo_gazebo.launch",
+      "sha256": "134eb389b36ece600c8152b0cd483d65d1f5a119703e8106c1c25103bf0d4571"
+    },
+    {
+      "package_path": "experiments/robots/sim_g1/launch/gazebo.launch",
+      "source_path": "sim_g1/launch/gazebo.launch",
+      "sha256": "8cc1700497b817c6a367986adaba2c2c67e73c0798187eb192d269ac56f35270"
+    },
+    {
+      "package_path": "experiments/robots/sim_g1/launch/joystick_control.launch",
+      "source_path": "sim_g1/launch/joystick_control.launch",
+      "sha256": "933827068fdeb44555e605148fb38efca4dbedeab076eea1e69b5aaf17f0b93e"
+    },
+    {
+      "package_path": "experiments/robots/sim_g1/launch/move_group.launch",
+      "source_path": "sim_g1/launch/move_group.launch",
+      "sha256": "e30816518b4d0545a4289396f17f713cf3abb281c6db4d7caebe1de80c672bc3"
+    },
+    {
+      "package_path": "experiments/robots/sim_g1/launch/moveit.rviz",
+      "source_path": "sim_g1/launch/moveit.rviz",
+      "sha256": "c2899a8c7d653a0ae6103e95b48e4184ab0d83b6100986b4da93a284877456b4"
+    },
+    {
+      "package_path": "experiments/robots/sim_g1/launch/moveit_rviz.launch",
+      "source_path": "sim_g1/launch/moveit_rviz.launch",
+      "sha256": "24fb0005511296902d3d3b31cb04616a284d4dc2cdd91d6415095b985c5aca65"
+    },
+    {
+      "package_path": "experiments/robots/sim_g1/launch/planning_context.launch",
+      "source_path": "sim_g1/launch/planning_context.launch",
+      "sha256": "f25f0c9873b55f955931eb026ff0a3a38ec3dc20dd031b579dab38592b3b384b"
+    },
+    {
+      "package_path": "experiments/robots/sim_g1/launch/ros_controllers.launch",
+      "source_path": "sim_g1/launch/ros_controllers.launch",
+      "sha256": "6aa07a7342352d29425893e600f494b114680b56998c0777fc8337fec9de8df5"
+    },
+    {
+      "package_path": "experiments/robots/sim_g1/launch/run_benchmark_ompl.launch",
+      "source_path": "sim_g1/launch/run_benchmark_ompl.launch",
+      "sha256": "5a2943afb6b54851df3c42e4df8ecd9a88abe72e503aab5c696b4658894a477c"
+    },
+    {
+      "package_path": "experiments/robots/sim_g1/launch/setup_assistant.launch",
+      "source_path": "sim_g1/launch/setup_assistant.launch",
+      "sha256": "3421bd54224d4e099bc298303d7df51d5d8526ed697290a9e43104c3c5cd762d"
+    },
+    {
+      "package_path": "experiments/robots/sim_g1/launch/warehouse.launch",
+      "source_path": "sim_g1/launch/warehouse.launch",
+      "sha256": "52edbc7cf71dbcd59f0285b55db7d9a19840a7196a593978d91c4ae71e1cbdc7"
+    },
+    {
+      "package_path": "experiments/robots/sim_g1/measurement_g1_scene.py",
+      "source_path": "sim_g1/measurement_g1_scene.py",
+      "sha256": "1e7be4b3153d649b04b0230201f1f8b9841b75ed6131d0cb79049f53efe51cec"
+    },
+    {
+      "package_path": "experiments/robots/sim_g1/package.xml",
+      "source_path": "sim_g1/package.xml",
+      "sha256": "37423dbc980b2768009c4e474fbc19ab17198d79e29aa658d08dba60030b10c1"
+    },
+    {
+      "package_path": "experiments/robots/sim_g1/python_g1.py",
+      "source_path": "sim_g1/python_g1.py",
+      "sha256": "fda286dac305b92ee7299dba49f6b077df369c57e2ab952e1a4198e974705aef"
+    },
+    {
+      "package_path": "experiments/robots/sim_r1pro/CMakeLists.txt",
+      "source_path": "sim_r1pro/CMakeLists.txt",
+      "sha256": "044fc39d07777f2c7727dfed721073c6413b0751f81eac84ddec4985d0957182"
+    },
+    {
+      "package_path": "experiments/robots/sim_r1pro/README_measurement_scene.md",
+      "source_path": "sim_r1pro/README_measurement_scene.md",
+      "sha256": "b4abc18853a81bc86a2306f534ff50a1a4c81c35f14e6b838cac62dde9b1787a"
+    },
+    {
+      "package_path": "experiments/robots/sim_r1pro/build_local_ompl.sh",
+      "source_path": "sim_r1pro/build_local_ompl.sh",
+      "sha256": "521db539cf59afb3e74e769a50b9c11537e4280043e72b9f2216e8591abb9f27"
+    },
+    {
+      "package_path": "experiments/robots/sim_r1pro/carry_cylinders.py",
+      "source_path": "sim_r1pro/carry_cylinders.py",
+      "sha256": "d58a678c58b775476066767bea351bd9791e8c9b79d8a01af055399e49730692"
+    },
+    {
+      "package_path": "experiments/robots/sim_r1pro/launch/default_warehouse_db.launch",
+      "source_path": "sim_r1pro/launch/default_warehouse_db.launch",
+      "sha256": "b790104ee67982978e59f97aa8343c435ad6d6e89d36a3691ab6234713f02952"
+    },
+    {
+      "package_path": "experiments/robots/sim_r1pro/launch/demo.launch",
+      "source_path": "sim_r1pro/launch/demo.launch",
+      "sha256": "4e6434028d19d4b1ddb58cbc86867e7c3254b2b0f82fcb79a56bd3fdcfab1ad6"
+    },
+    {
+      "package_path": "experiments/robots/sim_r1pro/launch/demo_gazebo.launch",
+      "source_path": "sim_r1pro/launch/demo_gazebo.launch",
+      "sha256": "134eb389b36ece600c8152b0cd483d65d1f5a119703e8106c1c25103bf0d4571"
+    },
+    {
+      "package_path": "experiments/robots/sim_r1pro/launch/gazebo.launch",
+      "source_path": "sim_r1pro/launch/gazebo.launch",
+      "sha256": "9ab159a8a0def91c64c9c5e3bd12c6b685380bec111040d472a2064890b621bd"
+    },
+    {
+      "package_path": "experiments/robots/sim_r1pro/launch/joystick_control.launch",
+      "source_path": "sim_r1pro/launch/joystick_control.launch",
+      "sha256": "933827068fdeb44555e605148fb38efca4dbedeab076eea1e69b5aaf17f0b93e"
+    },
+    {
+      "package_path": "experiments/robots/sim_r1pro/launch/move_group.launch",
+      "source_path": "sim_r1pro/launch/move_group.launch",
+      "sha256": "dfd06e6611c74f82a72f93c91d1cd7e7f34ccc9bba6d146409047d838d3e44d5"
+    },
+    {
+      "package_path": "experiments/robots/sim_r1pro/launch/moveit.rviz",
+      "source_path": "sim_r1pro/launch/moveit.rviz",
+      "sha256": "924855ddfba5510c79f6fc4f287f1499e44f22c16bf73059973a6b303f4a6985"
+    },
+    {
+      "package_path": "experiments/robots/sim_r1pro/launch/moveit_rviz.launch",
+      "source_path": "sim_r1pro/launch/moveit_rviz.launch",
+      "sha256": "24fb0005511296902d3d3b31cb04616a284d4dc2cdd91d6415095b985c5aca65"
+    },
+    {
+      "package_path": "experiments/robots/sim_r1pro/launch/planning_context.launch",
+      "source_path": "sim_r1pro/launch/planning_context.launch",
+      "sha256": "e8c21a21c5649a9b086634d8f685c9555e204cd03b9a02f49410a3fb98538fd2"
+    },
+    {
+      "package_path": "experiments/robots/sim_r1pro/launch/ros_controllers.launch",
+      "source_path": "sim_r1pro/launch/ros_controllers.launch",
+      "sha256": "f8f0ae897984f0fda293018fff6fdf01a39765f8d65f276bcbb2c369add5b164"
+    },
+    {
+      "package_path": "experiments/robots/sim_r1pro/launch/run_benchmark_ompl.launch",
+      "source_path": "sim_r1pro/launch/run_benchmark_ompl.launch",
+      "sha256": "01890ac862f7f2e571e109a9ff97417e877d1c027dc833b40ff2ad40f593eb03"
+    },
+    {
+      "package_path": "experiments/robots/sim_r1pro/launch/setup_assistant.launch",
+      "source_path": "sim_r1pro/launch/setup_assistant.launch",
+      "sha256": "8740063d95b7a1caafc01a1a176c3d0d4abfe2087fef4a7312fbdc6eba858a41"
+    },
+    {
+      "package_path": "experiments/robots/sim_r1pro/launch/warehouse.launch",
+      "source_path": "sim_r1pro/launch/warehouse.launch",
+      "sha256": "52edbc7cf71dbcd59f0285b55db7d9a19840a7196a593978d91c4ae71e1cbdc7"
+    },
+    {
+      "package_path": "experiments/robots/sim_r1pro/measurement_r1pro_scene.py",
+      "source_path": "sim_r1pro/measurement_r1pro_scene.py",
+      "sha256": "80d988ec44486e180fba8cca92347d374b2a52ecdf70925de7a9bdb7db3eb727"
+    },
+    {
+      "package_path": "experiments/robots/sim_r1pro/package.xml",
+      "source_path": "sim_r1pro/package.xml",
+      "sha256": "f37475c505159f2ef176fd964d37dbcfa2e59bfb6f56e164035c670fbcb5aff7"
+    },
+    {
+      "package_path": "experiments/robots/sim_r1pro/python_r1pro.py",
+      "source_path": "sim_r1pro/python_r1pro.py",
+      "sha256": "2b74a8043a00d7909629b7c45f62d145a8eefe8cbf1eeca2bdd25464e0d915f5"
+    },
+    {
+      "package_path": "experiments/robots/sim_r1pro/r1pro_sim.sh",
+      "source_path": "sim_r1pro/r1pro_sim.sh",
+      "sha256": "1f06c61244a16787f248feb4b28095fe5f3c472c0a45260d0464c7a9e95da7e3"
+    },
+    {
+      "package_path": "experiments/robots/sim_r1pro/run_abcitc_tuning.sh",
+      "source_path": "sim_r1pro/run_abcitc_tuning.sh",
+      "sha256": "4c60f8ec273c729e38f0aa63fc8a56cff676637a38f812d326674df75b876b63"
+    },
+    {
+      "package_path": "experiments/robots/sim_r1pro/run_optimized_abcitc.sh",
+      "source_path": "sim_r1pro/run_optimized_abcitc.sh",
+      "sha256": "616ac5d4c4f5a1e0095789dd35d3e1412ab74d57ff5c1603f17490e801cbfd30"
+    },
+    {
+      "package_path": "experiments/robots/sim_r1pro/summarize_abcitc_tuning.py",
+      "source_path": "sim_r1pro/summarize_abcitc_tuning.py",
+      "sha256": "f4264abf6097f83697ae30c76bd36837387f51a163b31a2c3365c38af693a4bf"
+    },
+    {
+      "package_path": "experiments/robots/sim_r1pro/tune_abcitc_scene.py",
+      "source_path": "sim_r1pro/tune_abcitc_scene.py",
+      "sha256": "55d4f1922779887f1a4f0236dec1435342cd99070cbb1a04da84b3ab4358a14c"
+    },
+    {
+      "package_path": "integration/build_reference/moveit/moveit_planners/ompl/CMakeLists.txt",
+      "source_path": "moveit/moveit_planners/ompl/CMakeLists.txt",
+      "sha256": "d08f89fbb583d25c9febf8abfcdbd53f34e9f9d19b8d90f8a476d87938f97e18"
+    },
+    {
+      "package_path": "integration/build_reference/ompl/CMakeLists.txt",
+      "source_path": "ompl/CMakeLists.txt",
+      "sha256": "d128dacc634e9b513834f3a36491f7c59d91bd52b171117505d2558f576cb21b"
+    },
+    {
+      "package_path": "integration/build_reference/ompl/src/ompl/CMakeLists.txt",
+      "source_path": "ompl/src/ompl/CMakeLists.txt",
+      "sha256": "030ef8501c35b5ef715aebd0ddb41ed00d3614d47fbb0cb5e4776615c1ac9009"
+    },
+    {
+      "package_path": "integration/build_reference/ompl/tests/CMakeLists.txt",
+      "source_path": "ompl/tests/CMakeLists.txt",
+      "sha256": "06a02c8be45a81db99ea96db14bf18e25938f00d19af0b5ef6e6bba69e2fbc79"
+    },
+    {
+      "package_path": "integration/moveit/ompl_interface/src/planning_context_manager.cpp",
+      "source_path": "moveit/moveit_planners/ompl/ompl_interface/src/planning_context_manager.cpp",
+      "sha256": "cafe04297047992bb53a0a412839c85045f544d4a6dc0d961280e28281457506"
+    },
+    {
+      "package_path": "licenses/moveit/LICENSE.txt",
+      "source_path": "moveit/LICENSE.txt",
+      "sha256": "a3f6cba11d82a296d93c4a44496463e5fdf1038cdf97fc43e56dc2499982cc34"
+    },
+    {
+      "package_path": "licenses/ompl/LICENSE",
+      "source_path": "ompl/LICENSE",
+      "sha256": "4c5912bdb30fa70d4bd7587700e0f607c6e4f2e313952f9de63bac7796a6b83c"
+    },
+    {
+      "package_path": "tests/ompl/tests/geometric/informedtrees/abcitcstar.cpp",
+      "source_path": "ompl/tests/geometric/informedtrees/abcitcstar.cpp",
+      "sha256": "14b4ea837bc06904ba5e5c5890db7294a922afd9798528a0f1b66f5b898f47fa"
+    },
+    {
+      "package_path": "tests/robots/sim_agilex_dual_arm/test/test_measurement_agilex_dual_arm_scene.py",
+      "source_path": "sim_agilex_dual_arm/test/test_measurement_agilex_dual_arm_scene.py",
+      "sha256": "722b8a052bdfeefe0dbb405b9db2503bd0e1b8688e785e117223f4a2cea49ee7"
+    },
+    {
+      "package_path": "tests/robots/sim_g1/test/test_measurement_g1_scene.py",
+      "source_path": "sim_g1/test/test_measurement_g1_scene.py",
+      "sha256": "51b73a880d3447002182850b15b4da6610353234da4226fad4d07ff90e9d7665"
+    },
+    {
+      "package_path": "tests/robots/sim_r1pro/test/test_measurement_r1pro_scene.py",
+      "source_path": "sim_r1pro/test/test_measurement_r1pro_scene.py",
+      "sha256": "c906679b179a91764e296b8589de82ca54db15e826fa0cdaa7cfcd0f06912ac4"
+    }
+  ]
+}

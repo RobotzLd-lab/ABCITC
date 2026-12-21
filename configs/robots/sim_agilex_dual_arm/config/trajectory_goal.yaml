@@ -1,0 +1,14 @@
+# 用于 --source plan --goal-file。手臂位置单位 rad，夹爪位置单位 m。
+# 从当前状态规划到示例左臂目标；请按任务修改，实际可行性由 MoveIt 检查。
+group: left_arm
+planner: RRTConnect
+planning_time: 5.0
+velocity_scaling: 0.1
+acceleration_scaling: 0.1
+joint_goal:
+  left_joint1: 0.0
+  left_joint2: 0.4
+  left_joint3: -1.0
+  left_joint4: 0.0
+  left_joint5: 0.0
+  left_joint6: 0.0

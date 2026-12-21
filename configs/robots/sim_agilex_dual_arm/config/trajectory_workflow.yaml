@@ -1,0 +1,52 @@
+# 运行：rosrun sim_agilex_dual_arm python_trajGen.py --source workflow
+# 默认仅规划、导出和预览；显式 --execute 才执行。
+# 路径相对此 YAML；不覆盖 G1 的配置与输出。
+arm_group: left_arm
+hand_group: left_gripper
+eef_link: left_link6
+planner: RRTConnect
+planning_time: 5.0
+planning_attempts: 10
+output_dir: ../saved_trajectories
+
+scene_file: null
+scene_frame: base_footprint
+scene_offset:
+  position: [0.0, 0.0, 0.0]
+  orientation: [0.0, 0.0, 0.0, 1.0]  # xyzw
+clear_octomap: false
+clear_world_objects: false
+object_colors: {}
+
+# start_* 三选一，全部 null 则从当前状态开始。
+# home 使用你在助手中保存的全零姿态，本配置不会重新定义它。
+joint_units: rad
+start_joint: null
+start_pose: null
+start_named: null
+attach_objects: []
+
+# 示例六关节目标；实际可行性由 MoveIt 检查。
+# 使用 goal_named: home 时，先将 goal_joint 设为 null。
+goal_joint:
+  left_joint1: 0.0
+  left_joint2: 0.4
+  left_joint3: -1.0
+  left_joint4: 0.0
+  left_joint5: 0.0
+  left_joint6: 0.0
+goal_pose: null
+goal_named: null
+
+detach_objects: []
+remove_objects: []
+replay_file: null
+trajectory_receiver:
+  enabled: false
+  host: null
+  port: null
+  file: null
+subscriber:
+  enabled: false
+  topic: /agilex_dual_arm/planning_request
+  result_topic: /agilex_dual_arm/planning_result

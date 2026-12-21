@@ -14,7 +14,6 @@
   <link rel="stylesheet" href="./src/film-player.css">
   <link rel="stylesheet" href="./src/hardware.css">
   <link rel="stylesheet" href="./src/benchmark.css">
-  <link rel="stylesheet" href="./src/recordings.css">
   <link rel="stylesheet" href="./src/bionics.css">
   <script type="module" src="./src/site.js"></script>
 </head>
@@ -28,7 +27,7 @@
         <a href="#method" data-en="Method" data-zh="方法">Method</a>
         <a href="#hardware" data-en="Robots" data-zh="实机">Robots</a>
         <a href="#benchmark" data-en="Benchmarks" data-zh="基准实验">Benchmarks</a>
-        <a href="#recordings" data-en="Planner recordings" data-zh="规划实录">Planner recordings</a>
+            <a href="#paper" data-en="Resources" data-zh="资源">Resources</a>
       </nav>
       <div class="header-actions"><button id="lang" class="lang-control" type="button"><span aria-hidden="true">文</span><span id="lang-label">中文</span></button><button id="menu" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><i></i><i></i></button></div>
     </div>
@@ -42,21 +41,21 @@
           <p class="hero-kicker"><i aria-hidden="true"></i><span data-en="Bee-inspired robot motion planning" data-zh="蜂群启发的机器人运动规划">Bee-inspired robot motion planning</span></p>
           <h1 id="hero-title" aria-label="ABCITC*"><span>ABCITC</span><sup><a href="./identity/index.html" aria-label="ABCITC* bee-asterisk design"><i class="bee-glyph" aria-hidden="true"></i></a></sup></h1>
           <p class="hero-title-long" data-en="Artificial Bee Colony Sampling with Bidirectional Connection for Robot Motion Planning" data-zh="面向机器人运动规划的人工蜂群采样与双向连接">Artificial Bee Colony Sampling with Bidirectional Connection for Robot Motion Planning</p>
-          <p class="hero-authors" data-en="Authors, affiliations and correspondence pending" data-zh="作者署名、单位与通讯信息待补充">Authors, affiliations and correspondence pending</p>
+          <p class="hero-authors" data-en="OMPL planner · MoveIt integration" data-zh="OMPL 规划器 · MoveIt 集成">OMPL planner · MoveIt integration</p>
           <div class="hero-resources" role="group" aria-label="Research resources">
-            <button type="button" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2h7l4 4v12H5zM12 2v5h4M8 11h5m-5 3h5"/></svg><span>Paper PDF</span></button>
-            <button type="button" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6.5 5-5 5 5 5m7-10 5 5-5 5m-2-12-3 14"/></svg><span data-en="Code" data-zh="代码">Code</span></button>
-            <button type="button" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><ellipse cx="10" cy="4" rx="6.5" ry="2.5"/><path d="M3.5 4v11c0 3.2 13 3.2 13 0V4m-13 5c0 3.2 13 3.2 13 0"/></svg><span data-en="Data" data-zh="数据">Data</span></button>
-            <a href="#recordings"><i class="triangle" aria-hidden="true"></i><span data-en="Video" data-zh="运行视频">Video</span></a>
+            <a href="https://github.com/RobotzLd-lab/ABCITC" data-en="GitHub" data-zh="项目仓库">GitHub</a>
+            <a href="https://github.com/RobotzLd-lab/ABCITC/blob/main/ABCITCstar.cpp" data-en="C++ source" data-zh="C++ 源码">C++ source</a>
+            <a href="./manuscript/algorithms-review.pdf" data-en="Pseudocode" data-zh="伪代码">Pseudocode</a>
+            <a href="#hardware" data-en="Robot videos" data-zh="实机视频">Robot videos</a>
           </div>
-          <p class="hero-link-status" data-en="Paper, code and data links pending" data-zh="论文、代码与数据的公开地址待补充">Paper, code and data links pending</p>
+            <a href="#benchmark" data-en="Explore the 12 benchmarks →" data-zh="查看 12 组仿真结果 →">Explore the 12 benchmarks →</a>
         </div>
         <div class="hero-media">
           <div class="film-heading"><span data-en="Hardware footage" data-zh="实机影像">Hardware footage</span><span id="film-dimension">18D</span></div>
           <div id="filmstrip" role="group" aria-label="Choose a robot">
             <button type="button" class="film active" data-platform="r1pro" aria-pressed="true"><img src="./assets/hardware/r1pro-hero.webp" fetchpriority="high" alt=""><span class="film-short">R1 Pro</span></button>
             <button type="button" class="film" data-platform="g1" aria-pressed="false"><img src="./assets/hardware/g1-hero.webp" alt=""><span class="film-short">G1</span></button>
-            <button type="button" class="film" data-platform="aloha" aria-pressed="false"><img src="./assets/hardware/aloha-hero.webp" alt=""><span class="film-short">ALOHA</span></button>
+            <button type="button" class="film" data-platform="agilex_dual_arm" aria-pressed="false"><img src="./assets/hardware/agilex_dual_arm-hero.webp" alt=""><span class="film-short">AgileX Dual-Arm</span></button>
           </div>
           <div class="film-caption"><div class="film-identity"><strong id="film-name">Galaxea R1 Pro</strong><span id="film-task">Cabinet transfer</span></div><div class="film-playback"><a id="hardware-link" href="#hardware" data-en="View experiment" data-zh="查看此项实验">View experiment</a><span class="film-time" id="film-clock">0:00</span><button id="film-toggle" class="film-toggle" type="button" aria-label="Play footage"><i class="triangle"></i></button></div></div>
           <div class="film-track" aria-hidden="true"><i></i></div>
@@ -72,7 +71,6 @@
     <section id="method"></section>
     <section id="hardware"></section>
     <section id="benchmark"></section>
-    <section id="recordings"></section>
     <section class="resources" id="paper" aria-labelledby="paper-title">
       <div class="wrap">
         <p class="section-kicker" data-en="Research materials" data-zh="研究资料">Research materials</p>
@@ -81,10 +79,11 @@
           <article class="paper-card">
             <h3 data-en="Paper" data-zh="论文">Paper</h3>
             <p class="paper-title" data-en="Artificial Bee Colony Sampling with Bidirectional Connection for Robot Motion Planning" data-zh="面向机器人运动规划的人工蜂群采样与双向连接">Artificial Bee Colony Sampling with Bidirectional Connection for Robot Motion Planning</p>
-            <p class="pending" data-en="Authors, affiliations and correspondence pending." data-zh="作者署名、单位与通讯信息待补充。">Authors, affiliations and correspondence pending.</p>
-            <details class="citation"><summary><span data-en="Draft citation" data-zh="引用草稿">Draft citation</span><span>BibTeX</span></summary><pre id="bibtex">@misc{abcitc,
+            <p class="pending"><a href="https://github.com/RobotzLd-lab/ABCITC" data-en="Source code and integration guide" data-zh="源代码与集成指南">Source code and integration guide</a></p>
+            <details class="citation"><summary><span data-en="Software citation" data-zh="软件引用">Software citation</span><span>BibTeX</span></summary><pre id="bibtex">@misc{abcitc,
   title = {Artificial Bee Colony Sampling with
-    Bidirectional Connection for Robot Motion Planning}
+    Bidirectional Connection for Robot Motion Planning},
+  url = {https://github.com/RobotzLd-lab/ABCITC}
 }</pre><button id="copy-citation" type="button" data-en="Copy BibTeX" data-zh="复制 BibTeX">Copy BibTeX</button><span id="copy-status" role="status"></span></details>
           </article>
           <article class="algorithm-sheet">

@@ -13,7 +13,7 @@ const footage = document.createElement('video');
 const platforms = {
   r1pro: {name:'Galaxea R1 Pro', dim:'18D', en:'Cabinet transfer', zh:'柜内跨层搬运'},
   g1: {name:'Unitree G1', dim:'14D', en:'Display gap retrieval', zh:'显示屏夹缝取物'},
-  aloha: {name:'ALOHA', dim:'12D', en:'Loading box', zh:'半开盖实验箱装载'}
+  agilex_dual_arm: {name:'AgileX Dual-Arm', dim:'12D', en:'Loading box', zh:'半开盖实验箱装载'}
 };
 let selected = 'r1pro';
 let wantsPlayback = !reduceMotion.matches;
@@ -214,7 +214,6 @@ await Promise.all([
   }),
   hardwareReady,
   import('./benchmark.js').then(m=>m.initBenchmark()),
-  import('./recordings.js').then(m=>m.initRecordings())
 ]);
 // Anchor navigation can occur before modules finish populating their sections.
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'});

@@ -1,0 +1,2881 @@
+{
+  "scene_signature": "e6f4aa5b3c1a9bde5afcac784e8e8644c2c949e4e40879d55144a0e649ccedf3",
+  "group": "both_arms",
+  "planning_time": 2.0,
+  "attempts": 1,
+  "start_joints": {
+    "fl_steering_joint": 0.0,
+    "fl_wheel": 0.0,
+    "fr_steering_joint": 0.0,
+    "fr_wheel": 0.0,
+    "rl_steering_joint": 0.0,
+    "rl_wheel": 0.0,
+    "rr_steering_joint": 0.0,
+    "rr_wheel": 0.0,
+    "left_joint1": 0.314159265359,
+    "left_joint2": 1.692969374434,
+    "left_joint3": -1.902408884674,
+    "left_joint4": 0.05235987756,
+    "left_joint5": 1.186823891356,
+    "left_joint6": 2.93215314335,
+    "left_gripper": 0.08,
+    "left_gripper_joint1": 0.04,
+    "left_gripper_joint2": -0.04,
+    "right_joint1": -0.174532925199,
+    "right_joint2": 1.361356816556,
+    "right_joint3": -1.570796326795,
+    "right_joint4": 0.03490658504,
+    "right_joint5": 1.204277183876,
+    "right_joint6": -0.06981317008,
+    "right_gripper": 0.08,
+    "right_gripper_joint1": 0.04,
+    "right_gripper_joint2": -0.04
+  },
+  "scene": {
+    "name": "guizi2",
+    "robot_state": {
+      "joint_state": {
+        "header": {
+          "seq": 0,
+          "stamp": {
+            "secs": 0,
+            "nsecs": 0
+          },
+          "frame_id": "base_footprint"
+        },
+        "name": [
+          "fl_steering_joint",
+          "fl_wheel",
+          "fr_steering_joint",
+          "fr_wheel",
+          "rl_steering_joint",
+          "rl_wheel",
+          "rr_steering_joint",
+          "rr_wheel",
+          "left_joint1",
+          "left_joint2",
+          "left_joint3",
+          "left_joint4",
+          "left_joint5",
+          "left_joint6",
+          "left_gripper",
+          "left_gripper_joint1",
+          "left_gripper_joint2",
+          "right_joint1",
+          "right_joint2",
+          "right_joint3",
+          "right_joint4",
+          "right_joint5",
+          "right_joint6",
+          "right_gripper",
+          "right_gripper_joint1",
+          "right_gripper_joint2"
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.31323987383040736,
+          1.6860275994601535,
+          -1.91178279706863,
+          0.052647492122664896,
+          1.2033356393965862,
+          2.9321817233296006,
+          0.08,
+          0.04,
+          -0.04,
+          -0.17447292092207334,
+          1.3613620386173422,
+          -1.570651141512945,
+          0.03486576608431277,
+          1.2041834777816758,
+          -0.06981869895184702,
+          0.08,
+          0.04,
+          -0.04
+        ],
+        "velocity": [],
+        "effort": []
+      },
+      "multi_dof_joint_state": {
+        "header": {
+          "seq": 0,
+          "stamp": {
+            "secs": 0,
+            "nsecs": 0
+          },
+          "frame_id": "base_footprint"
+        },
+        "joint_names": [],
+        "transforms": [],
+        "twist": [],
+        "wrench": []
+      },
+      "attached_collision_objects": [
+        {
+          "link_name": "left_gripper_link2",
+          "object": {
+            "header": {
+              "seq": 0,
+              "stamp": {
+                "secs": 0,
+                "nsecs": 0
+              },
+              "frame_id": "left_gripper_link2"
+            },
+            "pose": {
+              "position": {
+                "x": 0.05245807200609329,
+                "y": 0.06777885347908896,
+                "z": -0.04683474639517082
+              },
+              "orientation": {
+                "x": -0.06293962049563494,
+                "y": -0.6746681672848053,
+                "z": 0.6130277000608189,
+                "w": 0.40627393121214483
+              }
+            },
+            "id": "Cylinder_1",
+            "type": {
+              "key": "",
+              "db": ""
+            },
+            "primitives": [
+              {
+                "type": 3,
+                "dimensions": [
+                  0.08,
+                  0.03
+                ]
+              }
+            ],
+            "primitive_poses": [
+              {
+                "position": {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 0.0
+                },
+                "orientation": {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 0.0,
+                  "w": 1.0
+                }
+              }
+            ],
+            "meshes": [],
+            "mesh_poses": [],
+            "planes": [],
+            "plane_poses": [],
+            "subframe_names": [],
+            "subframe_poses": [],
+            "operation": 0
+          },
+          "touch_links": [],
+          "detach_posture": {
+            "header": {
+              "seq": 0,
+              "stamp": {
+                "secs": 0,
+                "nsecs": 0
+              },
+              "frame_id": ""
+            },
+            "joint_names": [],
+            "points": []
+          },
+          "weight": 0.0
+        },
+        {
+          "link_name": "right_gripper_link2",
+          "object": {
+            "header": {
+              "seq": 0,
+              "stamp": {
+                "secs": 0,
+                "nsecs": 0
+              },
+              "frame_id": "right_gripper_link2"
+            },
+            "pose": {
+              "position": {
+                "x": -0.045388256908642094,
+                "y": 0.06297797390515136,
+                "z": -0.03456537853415845
+              },
+              "orientation": {
+                "x": 0.6833659184390217,
+                "y": 0.19454851146537144,
+                "z": 0.26533882777003537,
+                "w": 0.6517339984074981
+              }
+            },
+            "id": "Cylinder_2",
+            "type": {
+              "key": "",
+              "db": ""
+            },
+            "primitives": [
+              {
+                "type": 3,
+                "dimensions": [
+                  0.08,
+                  0.03
+                ]
+              }
+            ],
+            "primitive_poses": [
+              {
+                "position": {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 0.0
+                },
+                "orientation": {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 0.0,
+                  "w": 1.0
+                }
+              }
+            ],
+            "meshes": [],
+            "mesh_poses": [],
+            "planes": [],
+            "plane_poses": [],
+            "subframe_names": [],
+            "subframe_poses": [],
+            "operation": 0
+          },
+          "touch_links": [],
+          "detach_posture": {
+            "header": {
+              "seq": 0,
+              "stamp": {
+                "secs": 0,
+                "nsecs": 0
+              },
+              "frame_id": ""
+            },
+            "joint_names": [],
+            "points": []
+          },
+          "weight": 0.0
+        }
+      ],
+      "is_diff": false
+    },
+    "robot_model_name": "modular_agilex_dual_arm",
+    "fixed_frame_transforms": [
+      {
+        "header": {
+          "seq": 0,
+          "stamp": {
+            "secs": 0,
+            "nsecs": 0
+          },
+          "frame_id": "base_footprint"
+        },
+        "child_frame_id": "base_footprint",
+        "transform": {
+          "translation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        }
+      },
+      {
+        "header": {
+          "seq": 0,
+          "stamp": {
+            "secs": 0,
+            "nsecs": 0
+          },
+          "frame_id": "world"
+        },
+        "child_frame_id": "base_footprint",
+        "transform": {
+          "translation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        }
+      }
+    ],
+    "allowed_collision_matrix": {
+      "entry_names": [
+        "base_link",
+        "fl_steering_wheel_link",
+        "fl_wheel_link",
+        "fr_steering_wheel_link",
+        "fr_wheel_link",
+        "left_base_link",
+        "left_flange_link",
+        "left_gripper_base",
+        "left_gripper_link1",
+        "left_gripper_link2",
+        "left_link1",
+        "left_link2",
+        "left_link3",
+        "left_link4",
+        "left_link5",
+        "left_link6",
+        "mount_center_block_link",
+        "mount_plate_link",
+        "right_base_link",
+        "right_flange_link",
+        "right_gripper_base",
+        "right_gripper_link1",
+        "right_gripper_link2",
+        "right_link1",
+        "right_link2",
+        "right_link3",
+        "right_link4",
+        "right_link5",
+        "right_link6",
+        "rl_steering_wheel_link",
+        "rl_wheel_link",
+        "rr_steering_wheel_link",
+        "rr_wheel_link",
+        "support_column_link",
+        "top_cover_link",
+        "upper_body_link"
+      ],
+      "entry_values": [
+        {
+          "enabled": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "enabled": [
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "enabled": [
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "enabled": [
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "enabled": [
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "enabled": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "enabled": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "enabled": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            false,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "enabled": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "enabled": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "enabled": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "enabled": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "enabled": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "enabled": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "enabled": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "enabled": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "enabled": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "enabled": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "enabled": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "enabled": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "enabled": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "enabled": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "enabled": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "enabled": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "enabled": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "enabled": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "enabled": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "enabled": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "enabled": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "enabled": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "enabled": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "enabled": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "enabled": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "enabled": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "enabled": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "enabled": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false
+          ]
+        }
+      ],
+      "default_entry_names": [],
+      "default_entry_values": []
+    },
+    "link_padding": [
+      {
+        "link_name": "base_link",
+        "padding": 0.0
+      },
+      {
+        "link_name": "fl_steering_wheel_link",
+        "padding": 0.0
+      },
+      {
+        "link_name": "fl_wheel_link",
+        "padding": 0.0
+      },
+      {
+        "link_name": "fr_steering_wheel_link",
+        "padding": 0.0
+      },
+      {
+        "link_name": "fr_wheel_link",
+        "padding": 0.0
+      },
+      {
+        "link_name": "left_base_link",
+        "padding": 0.0
+      },
+      {
+        "link_name": "left_flange_link",
+        "padding": 0.0
+      },
+      {
+        "link_name": "left_gripper_base",
+        "padding": 0.0
+      },
+      {
+        "link_name": "left_gripper_link1",
+        "padding": 0.0
+      },
+      {
+        "link_name": "left_gripper_link2",
+        "padding": 0.0
+      },
+      {
+        "link_name": "left_link1",
+        "padding": 0.0
+      },
+      {
+        "link_name": "left_link2",
+        "padding": 0.0
+      },
+      {
+        "link_name": "left_link3",
+        "padding": 0.0
+      },
+      {
+        "link_name": "left_link4",
+        "padding": 0.0
+      },
+      {
+        "link_name": "left_link5",
+        "padding": 0.0
+      },
+      {
+        "link_name": "left_link6",
+        "padding": 0.0
+      },
+      {
+        "link_name": "mount_center_block_link",
+        "padding": 0.0
+      },
+      {
+        "link_name": "mount_plate_link",
+        "padding": 0.0
+      },
+      {
+        "link_name": "right_base_link",
+        "padding": 0.0
+      },
+      {
+        "link_name": "right_flange_link",
+        "padding": 0.0
+      },
+      {
+        "link_name": "right_gripper_base",
+        "padding": 0.0
+      },
+      {
+        "link_name": "right_gripper_link1",
+        "padding": 0.0
+      },
+      {
+        "link_name": "right_gripper_link2",
+        "padding": 0.0
+      },
+      {
+        "link_name": "right_link1",
+        "padding": 0.0
+      },
+      {
+        "link_name": "right_link2",
+        "padding": 0.0
+      },
+      {
+        "link_name": "right_link3",
+        "padding": 0.0
+      },
+      {
+        "link_name": "right_link4",
+        "padding": 0.0
+      },
+      {
+        "link_name": "right_link5",
+        "padding": 0.0
+      },
+      {
+        "link_name": "right_link6",
+        "padding": 0.0
+      },
+      {
+        "link_name": "rl_steering_wheel_link",
+        "padding": 0.0
+      },
+      {
+        "link_name": "rl_wheel_link",
+        "padding": 0.0
+      },
+      {
+        "link_name": "rr_steering_wheel_link",
+        "padding": 0.0
+      },
+      {
+        "link_name": "rr_wheel_link",
+        "padding": 0.0
+      },
+      {
+        "link_name": "support_column_link",
+        "padding": 0.0
+      },
+      {
+        "link_name": "top_cover_link",
+        "padding": 0.0
+      },
+      {
+        "link_name": "upper_body_link",
+        "padding": 0.0
+      }
+    ],
+    "link_scale": [
+      {
+        "link_name": "base_link",
+        "scale": 1.0
+      },
+      {
+        "link_name": "fl_steering_wheel_link",
+        "scale": 1.0
+      },
+      {
+        "link_name": "fl_wheel_link",
+        "scale": 1.0
+      },
+      {
+        "link_name": "fr_steering_wheel_link",
+        "scale": 1.0
+      },
+      {
+        "link_name": "fr_wheel_link",
+        "scale": 1.0
+      },
+      {
+        "link_name": "left_base_link",
+        "scale": 1.0
+      },
+      {
+        "link_name": "left_flange_link",
+        "scale": 1.0
+      },
+      {
+        "link_name": "left_gripper_base",
+        "scale": 1.0
+      },
+      {
+        "link_name": "left_gripper_link1",
+        "scale": 1.0
+      },
+      {
+        "link_name": "left_gripper_link2",
+        "scale": 1.0
+      },
+      {
+        "link_name": "left_link1",
+        "scale": 1.0
+      },
+      {
+        "link_name": "left_link2",
+        "scale": 1.0
+      },
+      {
+        "link_name": "left_link3",
+        "scale": 1.0
+      },
+      {
+        "link_name": "left_link4",
+        "scale": 1.0
+      },
+      {
+        "link_name": "left_link5",
+        "scale": 1.0
+      },
+      {
+        "link_name": "left_link6",
+        "scale": 1.0
+      },
+      {
+        "link_name": "mount_center_block_link",
+        "scale": 1.0
+      },
+      {
+        "link_name": "mount_plate_link",
+        "scale": 1.0
+      },
+      {
+        "link_name": "right_base_link",
+        "scale": 1.0
+      },
+      {
+        "link_name": "right_flange_link",
+        "scale": 1.0
+      },
+      {
+        "link_name": "right_gripper_base",
+        "scale": 1.0
+      },
+      {
+        "link_name": "right_gripper_link1",
+        "scale": 1.0
+      },
+      {
+        "link_name": "right_gripper_link2",
+        "scale": 1.0
+      },
+      {
+        "link_name": "right_link1",
+        "scale": 1.0
+      },
+      {
+        "link_name": "right_link2",
+        "scale": 1.0
+      },
+      {
+        "link_name": "right_link3",
+        "scale": 1.0
+      },
+      {
+        "link_name": "right_link4",
+        "scale": 1.0
+      },
+      {
+        "link_name": "right_link5",
+        "scale": 1.0
+      },
+      {
+        "link_name": "right_link6",
+        "scale": 1.0
+      },
+      {
+        "link_name": "rl_steering_wheel_link",
+        "scale": 1.0
+      },
+      {
+        "link_name": "rl_wheel_link",
+        "scale": 1.0
+      },
+      {
+        "link_name": "rr_steering_wheel_link",
+        "scale": 1.0
+      },
+      {
+        "link_name": "rr_wheel_link",
+        "scale": 1.0
+      },
+      {
+        "link_name": "support_column_link",
+        "scale": 1.0
+      },
+      {
+        "link_name": "top_cover_link",
+        "scale": 1.0
+      },
+      {
+        "link_name": "upper_body_link",
+        "scale": 1.0
+      }
+    ],
+    "object_colors": [],
+    "world": {
+      "collision_objects": [
+        {
+          "header": {
+            "seq": 0,
+            "stamp": {
+              "secs": 0,
+              "nsecs": 0
+            },
+            "frame_id": "base_footprint"
+          },
+          "pose": {
+            "position": {
+              "x": 0.93,
+              "y": 0.0,
+              "z": 0.77
+            },
+            "orientation": {
+              "x": -0.0011261803555632343,
+              "y": -4.484021415717139e-07,
+              "z": -0.7073882233401104,
+              "w": 0.7068243298000769
+            }
+          },
+          "id": "Box_1",
+          "type": {
+            "key": "",
+            "db": ""
+          },
+          "primitives": [
+            {
+              "type": 1,
+              "dimensions": [
+                1.5,
+                1.0,
+                0.03
+              ]
+            }
+          ],
+          "primitive_poses": [
+            {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "orientation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              }
+            }
+          ],
+          "meshes": [],
+          "mesh_poses": [],
+          "planes": [],
+          "plane_poses": [],
+          "subframe_names": [],
+          "subframe_poses": [],
+          "operation": 0
+        },
+        {
+          "header": {
+            "seq": 0,
+            "stamp": {
+              "secs": 0,
+              "nsecs": 0
+            },
+            "frame_id": "base_footprint"
+          },
+          "pose": {
+            "position": {
+              "x": 0.48,
+              "y": 0.0,
+              "z": 0.94
+            },
+            "orientation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.7068252749355737,
+              "w": 0.7073881754116693
+            }
+          },
+          "id": "Box_2",
+          "type": {
+            "key": "",
+            "db": ""
+          },
+          "primitives": [
+            {
+              "type": 1,
+              "dimensions": [
+                0.4,
+                0.01,
+                0.3
+              ]
+            }
+          ],
+          "primitive_poses": [
+            {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "orientation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              }
+            }
+          ],
+          "meshes": [],
+          "mesh_poses": [],
+          "planes": [],
+          "plane_poses": [],
+          "subframe_names": [],
+          "subframe_poses": [],
+          "operation": 0
+        },
+        {
+          "header": {
+            "seq": 0,
+            "stamp": {
+              "secs": 0,
+              "nsecs": 0
+            },
+            "frame_id": "base_footprint"
+          },
+          "pose": {
+            "position": {
+              "x": 0.97,
+              "y": 0.0,
+              "z": 0.94
+            },
+            "orientation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.7068252749355737,
+              "w": 0.7073881754116693
+            }
+          },
+          "id": "Box_3",
+          "type": {
+            "key": "",
+            "db": ""
+          },
+          "primitives": [
+            {
+              "type": 1,
+              "dimensions": [
+                0.4,
+                0.01,
+                0.3
+              ]
+            }
+          ],
+          "primitive_poses": [
+            {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "orientation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              }
+            }
+          ],
+          "meshes": [],
+          "mesh_poses": [],
+          "planes": [],
+          "plane_poses": [],
+          "subframe_names": [],
+          "subframe_poses": [],
+          "operation": 0
+        },
+        {
+          "header": {
+            "seq": 0,
+            "stamp": {
+              "secs": 0,
+              "nsecs": 0
+            },
+            "frame_id": "base_footprint"
+          },
+          "pose": {
+            "position": {
+              "x": 0.73,
+              "y": -0.2,
+              "z": 0.94
+            },
+            "orientation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            }
+          },
+          "id": "Box_4",
+          "type": {
+            "key": "",
+            "db": ""
+          },
+          "primitives": [
+            {
+              "type": 1,
+              "dimensions": [
+                0.5,
+                0.01,
+                0.3
+              ]
+            }
+          ],
+          "primitive_poses": [
+            {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "orientation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              }
+            }
+          ],
+          "meshes": [],
+          "mesh_poses": [],
+          "planes": [],
+          "plane_poses": [],
+          "subframe_names": [],
+          "subframe_poses": [],
+          "operation": 0
+        },
+        {
+          "header": {
+            "seq": 0,
+            "stamp": {
+              "secs": 0,
+              "nsecs": 0
+            },
+            "frame_id": "base_footprint"
+          },
+          "pose": {
+            "position": {
+              "x": 0.73,
+              "y": 0.2,
+              "z": 0.94
+            },
+            "orientation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            }
+          },
+          "id": "Box_5",
+          "type": {
+            "key": "",
+            "db": ""
+          },
+          "primitives": [
+            {
+              "type": 1,
+              "dimensions": [
+                0.5,
+                0.01,
+                0.3
+              ]
+            }
+          ],
+          "primitive_poses": [
+            {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "orientation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              }
+            }
+          ],
+          "meshes": [],
+          "mesh_poses": [],
+          "planes": [],
+          "plane_poses": [],
+          "subframe_names": [],
+          "subframe_poses": [],
+          "operation": 0
+        },
+        {
+          "header": {
+            "seq": 0,
+            "stamp": {
+              "secs": 0,
+              "nsecs": 0
+            },
+            "frame_id": "base_footprint"
+          },
+          "pose": {
+            "position": {
+              "x": 0.76,
+              "y": 0.0,
+              "z": 1.21
+            },
+            "orientation": {
+              "x": -0.19224200517285056,
+              "y": 0.1860844530801361,
+              "z": -0.6792859265160537,
+              "w": 0.683363898524216
+            }
+          },
+          "id": "Box_6",
+          "type": {
+            "key": "",
+            "db": ""
+          },
+          "primitives": [
+            {
+              "type": 1,
+              "dimensions": [
+                0.4,
+                0.5,
+                0.02
+              ]
+            }
+          ],
+          "primitive_poses": [
+            {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "orientation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              }
+            }
+          ],
+          "meshes": [],
+          "mesh_poses": [],
+          "planes": [],
+          "plane_poses": [],
+          "subframe_names": [],
+          "subframe_poses": [],
+          "operation": 0
+        }
+      ],
+      "octomap": {
+        "header": {
+          "seq": 0,
+          "stamp": {
+            "secs": 0,
+            "nsecs": 0
+          },
+          "frame_id": "base_footprint"
+        },
+        "origin": {
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          }
+        },
+        "octomap": {
+          "header": {
+            "seq": 0,
+            "stamp": {
+              "secs": 0,
+              "nsecs": 0
+            },
+            "frame_id": ""
+          },
+          "binary": false,
+          "id": "",
+          "resolution": 0.0,
+          "data": []
+        }
+      }
+    },
+    "is_diff": false
+  },
+  "request": {
+    "workspace_parameters": {
+      "header": {
+        "seq": 0,
+        "stamp": {
+          "secs": 1794840323,
+          "nsecs": 915241681
+        },
+        "frame_id": "base_footprint"
+      },
+      "min_corner": {
+        "x": -1.0,
+        "y": -1.0,
+        "z": -1.0
+      },
+      "max_corner": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    },
+    "start_state": {
+      "joint_state": {
+        "header": {
+          "seq": 0,
+          "stamp": {
+            "secs": 0,
+            "nsecs": 0
+          },
+          "frame_id": "base_footprint"
+        },
+        "name": [
+          "fl_steering_joint",
+          "fl_wheel",
+          "fr_steering_joint",
+          "fr_wheel",
+          "rl_steering_joint",
+          "rl_wheel",
+          "rr_steering_joint",
+          "rr_wheel",
+          "left_joint1",
+          "left_joint2",
+          "left_joint3",
+          "left_joint4",
+          "left_joint5",
+          "left_joint6",
+          "left_gripper",
+          "left_gripper_joint1",
+          "left_gripper_joint2",
+          "right_joint1",
+          "right_joint2",
+          "right_joint3",
+          "right_joint4",
+          "right_joint5",
+          "right_joint6",
+          "right_gripper",
+          "right_gripper_joint1",
+          "right_gripper_joint2"
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.314159265359,
+          1.692969374434,
+          -1.902408884674,
+          0.05235987756,
+          1.186823891356,
+          2.93215314335,
+          0.08,
+          0.04,
+          -0.04,
+          -0.174532925199,
+          1.361356816556,
+          -1.570796326795,
+          0.03490658504,
+          1.204277183876,
+          -0.06981317008,
+          0.08,
+          0.04,
+          -0.04
+        ],
+        "velocity": [],
+        "effort": []
+      },
+      "multi_dof_joint_state": {
+        "header": {
+          "seq": 0,
+          "stamp": {
+            "secs": 0,
+            "nsecs": 0
+          },
+          "frame_id": "base_footprint"
+        },
+        "joint_names": [],
+        "transforms": [],
+        "twist": [],
+        "wrench": []
+      },
+      "attached_collision_objects": [
+        {
+          "link_name": "left_gripper_link2",
+          "object": {
+            "header": {
+              "seq": 0,
+              "stamp": {
+                "secs": 0,
+                "nsecs": 0
+              },
+              "frame_id": "left_gripper_link2"
+            },
+            "pose": {
+              "position": {
+                "x": 0.05245807200609331,
+                "y": 0.06777885347908896,
+                "z": -0.046834746395170865
+              },
+              "orientation": {
+                "x": -0.06293962049563495,
+                "y": -0.6746681672848052,
+                "z": 0.6130277000608189,
+                "w": 0.4062739312121449
+              }
+            },
+            "id": "Cylinder_1",
+            "type": {
+              "key": "",
+              "db": ""
+            },
+            "primitives": [
+              {
+                "type": 3,
+                "dimensions": [
+                  0.08,
+                  0.03
+                ]
+              }
+            ],
+            "primitive_poses": [
+              {
+                "position": {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 0.0
+                },
+                "orientation": {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 0.0,
+                  "w": 1.0
+                }
+              }
+            ],
+            "meshes": [],
+            "mesh_poses": [],
+            "planes": [],
+            "plane_poses": [],
+            "subframe_names": [],
+            "subframe_poses": [],
+            "operation": 0
+          },
+          "touch_links": [],
+          "detach_posture": {
+            "header": {
+              "seq": 0,
+              "stamp": {
+                "secs": 0,
+                "nsecs": 0
+              },
+              "frame_id": ""
+            },
+            "joint_names": [],
+            "points": []
+          },
+          "weight": 0.0
+        },
+        {
+          "link_name": "right_gripper_link2",
+          "object": {
+            "header": {
+              "seq": 0,
+              "stamp": {
+                "secs": 0,
+                "nsecs": 0
+              },
+              "frame_id": "right_gripper_link2"
+            },
+            "pose": {
+              "position": {
+                "x": -0.04538825690864209,
+                "y": 0.06297797390515138,
+                "z": -0.034565378534158454
+              },
+              "orientation": {
+                "x": 0.6833659184390221,
+                "y": 0.1945485114653715,
+                "z": 0.2653388277700358,
+                "w": 0.6517339984074979
+              }
+            },
+            "id": "Cylinder_2",
+            "type": {
+              "key": "",
+              "db": ""
+            },
+            "primitives": [
+              {
+                "type": 3,
+                "dimensions": [
+                  0.08,
+                  0.03
+                ]
+              }
+            ],
+            "primitive_poses": [
+              {
+                "position": {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 0.0
+                },
+                "orientation": {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 0.0,
+                  "w": 1.0
+                }
+              }
+            ],
+            "meshes": [],
+            "mesh_poses": [],
+            "planes": [],
+            "plane_poses": [],
+            "subframe_names": [],
+            "subframe_poses": [],
+            "operation": 0
+          },
+          "touch_links": [],
+          "detach_posture": {
+            "header": {
+              "seq": 0,
+              "stamp": {
+                "secs": 0,
+                "nsecs": 0
+              },
+              "frame_id": ""
+            },
+            "joint_names": [],
+            "points": []
+          },
+          "weight": 0.0
+        }
+      ],
+      "is_diff": false
+    },
+    "goal_constraints": [
+      {
+        "name": "",
+        "joint_constraints": [
+          {
+            "joint_name": "left_joint1",
+            "position": -0.680678408278,
+            "tolerance_above": 0.0001,
+            "tolerance_below": 0.0001,
+            "weight": 1.0
+          },
+          {
+            "joint_name": "left_joint2",
+            "position": 1.867502299634,
+            "tolerance_above": 0.0001,
+            "tolerance_below": 0.0001,
+            "weight": 1.0
+          },
+          {
+            "joint_name": "left_joint3",
+            "position": -2.007128639793,
+            "tolerance_above": 0.0001,
+            "tolerance_below": 0.0001,
+            "weight": 1.0
+          },
+          {
+            "joint_name": "left_joint4",
+            "position": 0.296705972839,
+            "tolerance_above": 0.0001,
+            "tolerance_below": 0.0001,
+            "weight": 1.0
+          },
+          {
+            "joint_name": "left_joint5",
+            "position": 1.186823891356,
+            "tolerance_above": 0.0001,
+            "tolerance_below": 0.0001,
+            "weight": 1.0
+          },
+          {
+            "joint_name": "left_joint6",
+            "position": 2.757620218151,
+            "tolerance_above": 0.0001,
+            "tolerance_below": 0.0001,
+            "weight": 1.0
+          },
+          {
+            "joint_name": "right_joint1",
+            "position": 0.523598775598,
+            "tolerance_above": 0.0001,
+            "tolerance_below": 0.0001,
+            "weight": 1.0
+          },
+          {
+            "joint_name": "right_joint2",
+            "position": 2.007128639793,
+            "tolerance_above": 0.0001,
+            "tolerance_below": 0.0001,
+            "weight": 1.0
+          },
+          {
+            "joint_name": "right_joint3",
+            "position": -2.164208272473,
+            "tolerance_above": 0.0001,
+            "tolerance_below": 0.0001,
+            "weight": 1.0
+          },
+          {
+            "joint_name": "right_joint4",
+            "position": 0.05235987756,
+            "tolerance_above": 0.0001,
+            "tolerance_below": 0.0001,
+            "weight": 1.0
+          },
+          {
+            "joint_name": "right_joint5",
+            "position": 1.169370598836,
+            "tolerance_above": 0.0001,
+            "tolerance_below": 0.0001,
+            "weight": 1.0
+          },
+          {
+            "joint_name": "right_joint6",
+            "position": -0.13962634016,
+            "tolerance_above": 0.0001,
+            "tolerance_below": 0.0001,
+            "weight": 1.0
+          }
+        ],
+        "position_constraints": [],
+        "orientation_constraints": [],
+        "visibility_constraints": []
+      }
+    ],
+    "path_constraints": {
+      "name": "",
+      "joint_constraints": [],
+      "position_constraints": [],
+      "orientation_constraints": [],
+      "visibility_constraints": []
+    },
+    "trajectory_constraints": {
+      "constraints": []
+    },
+    "reference_trajectories": [],
+    "pipeline_id": "ompl",
+    "planner_id": "ABCITCstar",
+    "group_name": "both_arms",
+    "num_planning_attempts": 1,
+    "allowed_planning_time": 2.0,
+    "max_velocity_scaling_factor": 0.1,
+    "max_acceleration_scaling_factor": 0.1,
+    "cartesian_speed_limited_link": "",
+    "max_cartesian_speed": 0.0
+  }
+}

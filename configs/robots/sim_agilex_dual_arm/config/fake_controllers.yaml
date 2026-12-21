@@ -1,0 +1,60 @@
+controller_list:
+  - name: fake_left_arm_controller
+    type: $(arg fake_execution_type)
+    joints:
+      - left_joint1
+      - left_joint2
+      - left_joint3
+      - left_joint4
+      - left_joint5
+      - left_joint6
+  - name: fake_right_arm_controller
+    type: $(arg fake_execution_type)
+    joints:
+      - right_joint1
+      - right_joint2
+      - right_joint3
+      - right_joint4
+      - right_joint5
+      - right_joint6
+  - name: fake_left_gripper_controller
+    type: $(arg fake_execution_type)
+    joints:
+      - left_gripper
+  - name: fake_right_gripper_controller
+    type: $(arg fake_execution_type)
+    joints:
+      - right_gripper
+  - name: fake_both_arms_controller
+    type: $(arg fake_execution_type)
+    joints:
+      - left_joint1
+      - left_joint2
+      - left_joint3
+      - left_joint4
+      - left_joint5
+      - left_joint6
+      - right_joint1
+      - right_joint2
+      - right_joint3
+      - right_joint4
+      - right_joint5
+      - right_joint6
+  - name: fake_both_grippers_controller
+    type: $(arg fake_execution_type)
+    joints:
+      - left_gripper
+      - right_gripper
+initial:  # Define initial robot poses per group
+  - group: left_arm
+    pose: home
+  - group: right_arm
+    pose: home
+  - group: left_gripper
+    pose: open
+  - group: right_gripper
+    pose: open
+  - group: both_arms
+    pose: home
+  - group: both_grippers
+    pose: open

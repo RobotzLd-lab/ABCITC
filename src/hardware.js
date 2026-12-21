@@ -16,8 +16,8 @@ const platforms = {
     title: ["Display gap", "屏间取物"],
     description: ["The grippers reach behind two displays, then withdraw the objects through the narrow opening.", "夹爪伸入两块显示屏后方抓取物体，再经夹缝撤出。"],
   },
-  aloha: {
-    name: "ALOHA", short: "ALOHA", dimension: 12, budget: 2,
+  agilex_dual_arm: {
+    name: "AgileX Dual-Arm", short: "AgileX Dual-Arm", dimension: 12, budget: 2,
     rates: [36, 58, 72, 90], medians: [26.09, 24.91, 23.55, 16.76],
     title: ["Loading box", "半开箱装载"],
     description: ["Both arms load objects into a box through the opening beneath a lid held at 40°.", "双臂越过箱沿，将两个物体放入开盖角度为 40° 的实验箱。"],

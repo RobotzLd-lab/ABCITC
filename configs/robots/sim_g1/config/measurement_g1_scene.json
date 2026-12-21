@@ -1,0 +1,627 @@
+{
+  "scene_signature": "c98087328f90fc2cc6f1ab2a84dca03b5270970b1ef8b1595691fdc4185c82ff",
+  "group": "both_arms",
+  "planning_time": 5.0,
+  "attempts": 10,
+  "start_joints": {
+    "left_hip_pitch_joint": 0.0,
+    "left_hip_roll_joint": 0.0,
+    "left_hip_yaw_joint": 0.0,
+    "left_knee_joint": 0.0,
+    "left_ankle_pitch_joint": 0.0,
+    "left_ankle_roll_joint": 0.0,
+    "right_hip_pitch_joint": 0.0,
+    "right_hip_roll_joint": 0.0,
+    "right_hip_yaw_joint": 0.0,
+    "right_knee_joint": 0.0,
+    "right_ankle_pitch_joint": 0.0,
+    "right_ankle_roll_joint": 0.0,
+    "waist_yaw_joint": 0.0,
+    "waist_roll_joint": 0.0,
+    "waist_pitch_joint": 0.0,
+    "left_shoulder_pitch_joint": -0.5759586532,
+    "left_shoulder_roll_joint": 0.1745329252,
+    "left_shoulder_yaw_joint": 0.8028514559,
+    "left_elbow_joint": 1.0995574288,
+    "left_wrist_roll_joint": 0.4188790205,
+    "left_wrist_pitch_joint": -0.3490658504,
+    "left_wrist_yaw_joint": -0.2443460953,
+    "left_index_1_joint": 0.0,
+    "left_index_2_joint": 0.0,
+    "left_little_1_joint": 0.0,
+    "left_little_2_joint": 0.0,
+    "left_middle_1_joint": 0.0,
+    "left_middle_2_joint": 0.0,
+    "left_ring_1_joint": 0.0,
+    "left_ring_2_joint": 0.0,
+    "left_thumb_1_joint": 0.0,
+    "left_thumb_2_joint": 0.0,
+    "left_thumb_3_joint": 0.0,
+    "left_thumb_4_joint": 0.0,
+    "right_shoulder_pitch_joint": -0.8901179185,
+    "right_shoulder_roll_joint": -0.3490658504,
+    "right_shoulder_yaw_joint": -1.3264502315,
+    "right_elbow_joint": 1.6580627894,
+    "right_wrist_roll_joint": -0.9599310886,
+    "right_wrist_pitch_joint": -0.2792526803,
+    "right_wrist_yaw_joint": 0.4886921906,
+    "right_index_1_joint": 0.0,
+    "right_index_2_joint": 0.0,
+    "right_little_1_joint": 0.0,
+    "right_little_2_joint": 0.0,
+    "right_middle_1_joint": 0.0,
+    "right_middle_2_joint": 0.0,
+    "right_ring_1_joint": 0.0,
+    "right_ring_2_joint": 0.0,
+    "right_thumb_1_joint": 0.0,
+    "right_thumb_2_joint": 0.0,
+    "right_thumb_3_joint": 0.0,
+    "right_thumb_4_joint": 0.0
+  },
+  "goals": {
+    "name": "",
+    "joint_constraints": [
+      {
+        "joint_name": "left_shoulder_pitch_joint",
+        "position": 0.678770753408,
+        "tolerance_above": 0.0001,
+        "tolerance_below": 0.0001,
+        "weight": 1.0
+      },
+      {
+        "joint_name": "left_shoulder_roll_joint",
+        "position": -0.0264900311221,
+        "tolerance_above": 0.0001,
+        "tolerance_below": 0.0001,
+        "weight": 1.0
+      },
+      {
+        "joint_name": "left_shoulder_yaw_joint",
+        "position": 0.225255972781,
+        "tolerance_above": 0.0001,
+        "tolerance_below": 0.0001,
+        "weight": 1.0
+      },
+      {
+        "joint_name": "left_elbow_joint",
+        "position": -0.222199831153,
+        "tolerance_above": 0.0001,
+        "tolerance_below": 0.0001,
+        "weight": 1.0
+      },
+      {
+        "joint_name": "left_wrist_roll_joint",
+        "position": -0.161396031006,
+        "tolerance_above": 0.0001,
+        "tolerance_below": 0.0001,
+        "weight": 1.0
+      },
+      {
+        "joint_name": "left_wrist_pitch_joint",
+        "position": -0.426589711994,
+        "tolerance_above": 0.0001,
+        "tolerance_below": 0.0001,
+        "weight": 1.0
+      },
+      {
+        "joint_name": "left_wrist_yaw_joint",
+        "position": -0.84739121273,
+        "tolerance_above": 0.0001,
+        "tolerance_below": 0.0001,
+        "weight": 1.0
+      },
+      {
+        "joint_name": "right_shoulder_pitch_joint",
+        "position": 0.592656939998,
+        "tolerance_above": 0.0001,
+        "tolerance_below": 0.0001,
+        "weight": 1.0
+      },
+      {
+        "joint_name": "right_shoulder_roll_joint",
+        "position": -0.086803430898,
+        "tolerance_above": 0.0001,
+        "tolerance_below": 0.0001,
+        "weight": 1.0
+      },
+      {
+        "joint_name": "right_shoulder_yaw_joint",
+        "position": -0.06459953611,
+        "tolerance_above": 0.0001,
+        "tolerance_below": 0.0001,
+        "weight": 1.0
+      },
+      {
+        "joint_name": "right_elbow_joint",
+        "position": -0.154471420685,
+        "tolerance_above": 0.0001,
+        "tolerance_below": 0.0001,
+        "weight": 1.0
+      },
+      {
+        "joint_name": "right_wrist_roll_joint",
+        "position": 0.122675524812,
+        "tolerance_above": 0.0001,
+        "tolerance_below": 0.0001,
+        "weight": 1.0
+      },
+      {
+        "joint_name": "right_wrist_pitch_joint",
+        "position": -0.36053205188,
+        "tolerance_above": 0.0001,
+        "tolerance_below": 0.0001,
+        "weight": 1.0
+      },
+      {
+        "joint_name": "right_wrist_yaw_joint",
+        "position": 0.741230609039,
+        "tolerance_above": 0.0001,
+        "tolerance_below": 0.0001,
+        "weight": 1.0
+      }
+    ],
+    "position_constraints": [],
+    "orientation_constraints": [],
+    "visibility_constraints": []
+  },
+  "world_objects": [
+    {
+      "header": {
+        "seq": 0,
+        "stamp": {
+          "secs": 0,
+          "nsecs": 0
+        },
+        "frame_id": "world"
+      },
+      "pose": {
+        "position": {
+          "x": 0.65,
+          "y": 0.73,
+          "z": 0.35
+        },
+        "orientation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        }
+      },
+      "id": "Box_1",
+      "type": {
+        "key": "",
+        "db": ""
+      },
+      "primitives": [
+        {
+          "type": 1,
+          "dimensions": [
+            1.0,
+            0.04,
+            0.71
+          ]
+        }
+      ],
+      "primitive_poses": [
+        {
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        }
+      ],
+      "meshes": [],
+      "mesh_poses": [],
+      "planes": [],
+      "plane_poses": [],
+      "subframe_names": [],
+      "subframe_poses": [],
+      "operation": 0
+    },
+    {
+      "header": {
+        "seq": 0,
+        "stamp": {
+          "secs": 0,
+          "nsecs": 0
+        },
+        "frame_id": "world"
+      },
+      "pose": {
+        "position": {
+          "x": 0.65,
+          "y": 0.0,
+          "z": 0.71
+        },
+        "orientation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        }
+      },
+      "id": "Box_2",
+      "type": {
+        "key": "",
+        "db": ""
+      },
+      "primitives": [
+        {
+          "type": 1,
+          "dimensions": [
+            1.0,
+            1.5,
+            0.04
+          ]
+        }
+      ],
+      "primitive_poses": [
+        {
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        }
+      ],
+      "meshes": [],
+      "mesh_poses": [],
+      "planes": [],
+      "plane_poses": [],
+      "subframe_names": [],
+      "subframe_poses": [],
+      "operation": 0
+    },
+    {
+      "header": {
+        "seq": 0,
+        "stamp": {
+          "secs": 0,
+          "nsecs": 0
+        },
+        "frame_id": "world"
+      },
+      "pose": {
+        "position": {
+          "x": 0.65,
+          "y": -0.73,
+          "z": 0.34
+        },
+        "orientation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        }
+      },
+      "id": "Box_3",
+      "type": {
+        "key": "",
+        "db": ""
+      },
+      "primitives": [
+        {
+          "type": 1,
+          "dimensions": [
+            1.0,
+            0.04,
+            0.71
+          ]
+        }
+      ],
+      "primitive_poses": [
+        {
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        }
+      ],
+      "meshes": [],
+      "mesh_poses": [],
+      "planes": [],
+      "plane_poses": [],
+      "subframe_names": [],
+      "subframe_poses": [],
+      "operation": 0
+    },
+    {
+      "header": {
+        "seq": 0,
+        "stamp": {
+          "secs": 0,
+          "nsecs": 0
+        },
+        "frame_id": "world"
+      },
+      "pose": {
+        "position": {
+          "x": 0.36,
+          "y": 0.01,
+          "z": 0.9
+        },
+        "orientation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        }
+      },
+      "id": "Box_4",
+      "type": {
+        "key": "",
+        "db": ""
+      },
+      "primitives": [
+        {
+          "type": 1,
+          "dimensions": [
+            0.01,
+            0.3,
+            0.2
+          ]
+        }
+      ],
+      "primitive_poses": [
+        {
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        }
+      ],
+      "meshes": [],
+      "mesh_poses": [],
+      "planes": [],
+      "plane_poses": [],
+      "subframe_names": [],
+      "subframe_poses": [],
+      "operation": 0
+    },
+    {
+      "header": {
+        "seq": 0,
+        "stamp": {
+          "secs": 0,
+          "nsecs": 0
+        },
+        "frame_id": "world"
+      },
+      "pose": {
+        "position": {
+          "x": 0.34,
+          "y": 0.58,
+          "z": 0.96
+        },
+        "orientation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        }
+      },
+      "id": "Box_5",
+      "type": {
+        "key": "",
+        "db": ""
+      },
+      "primitives": [
+        {
+          "type": 1,
+          "dimensions": [
+            0.01,
+            0.4,
+            0.25
+          ]
+        }
+      ],
+      "primitive_poses": [
+        {
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        }
+      ],
+      "meshes": [],
+      "mesh_poses": [],
+      "planes": [],
+      "plane_poses": [],
+      "subframe_names": [],
+      "subframe_poses": [],
+      "operation": 0
+    }
+  ],
+  "attachments": [
+    {
+      "link_name": "right_ring_1",
+      "object": {
+        "header": {
+          "seq": 0,
+          "stamp": {
+            "secs": 0,
+            "nsecs": 0
+          },
+          "frame_id": "right_ring_1"
+        },
+        "pose": {
+          "position": {
+            "x": -0.0449614763574901,
+            "y": 0.01202534084038564,
+            "z": -0.03652775577010323
+          },
+          "orientation": {
+            "x": 0.09436777385837632,
+            "y": -0.197021977354836,
+            "z": 0.589709189871553,
+            "w": 0.7775089292588488
+          }
+        },
+        "id": "Cylinder_1",
+        "type": {
+          "key": "",
+          "db": ""
+        },
+        "primitives": [
+          {
+            "type": 3,
+            "dimensions": [
+              0.08,
+              0.02
+            ]
+          }
+        ],
+        "primitive_poses": [
+          {
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "orientation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            }
+          }
+        ],
+        "meshes": [],
+        "mesh_poses": [],
+        "planes": [],
+        "plane_poses": [],
+        "subframe_names": [],
+        "subframe_poses": [],
+        "operation": 0
+      },
+      "touch_links": [],
+      "detach_posture": {
+        "header": {
+          "seq": 0,
+          "stamp": {
+            "secs": 0,
+            "nsecs": 0
+          },
+          "frame_id": ""
+        },
+        "joint_names": [],
+        "points": []
+      },
+      "weight": 0.0
+    },
+    {
+      "link_name": "left_ring_1",
+      "object": {
+        "header": {
+          "seq": 0,
+          "stamp": {
+            "secs": 0,
+            "nsecs": 0
+          },
+          "frame_id": "left_ring_1"
+        },
+        "pose": {
+          "position": {
+            "x": -0.05493361689529581,
+            "y": 0.014261087520745999,
+            "z": 0.008253964113166907
+          },
+          "orientation": {
+            "x": 0.6390334496422333,
+            "y": 0.7571358986219903,
+            "z": -0.08015957863282822,
+            "w": 0.10934314431927833
+          }
+        },
+        "id": "Cylinder_2",
+        "type": {
+          "key": "",
+          "db": ""
+        },
+        "primitives": [
+          {
+            "type": 3,
+            "dimensions": [
+              0.1,
+              0.025
+            ]
+          }
+        ],
+        "primitive_poses": [
+          {
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "orientation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            }
+          }
+        ],
+        "meshes": [],
+        "mesh_poses": [],
+        "planes": [],
+        "plane_poses": [],
+        "subframe_names": [],
+        "subframe_poses": [],
+        "operation": 0
+      },
+      "touch_links": [],
+      "detach_posture": {
+        "header": {
+          "seq": 0,
+          "stamp": {
+            "secs": 0,
+            "nsecs": 0
+          },
+          "frame_id": ""
+        },
+        "joint_names": [],
+        "points": []
+      },
+      "weight": 0.0
+    }
+  ],
+  "start_valid": true,
+  "start_contacts": [],
+  "goal_valid": true,
+  "goal_contacts": []
+}

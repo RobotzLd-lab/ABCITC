@@ -1,0 +1,109 @@
+controller_list:
+  - name: fake_left_arm_controller
+    type: $(arg fake_execution_type)
+    joints:
+      - left_arm_joint1
+      - left_arm_joint2
+      - left_arm_joint3
+      - left_arm_joint4
+      - left_arm_joint5
+      - left_arm_joint6
+      - left_arm_joint7
+  - name: fake_right_arm_controller
+    type: $(arg fake_execution_type)
+    joints:
+      - right_arm_joint1
+      - right_arm_joint2
+      - right_arm_joint3
+      - right_arm_joint4
+      - right_arm_joint5
+      - right_arm_joint6
+      - right_arm_joint7
+  - name: fake_torso_controller
+    type: $(arg fake_execution_type)
+    joints:
+      - torso_joint1
+      - torso_joint2
+      - torso_joint3
+      - torso_joint4
+  - name: fake_both_arms_controller
+    type: $(arg fake_execution_type)
+    joints:
+      - left_arm_joint1
+      - left_arm_joint2
+      - left_arm_joint3
+      - left_arm_joint4
+      - left_arm_joint5
+      - left_arm_joint6
+      - left_arm_joint7
+      - right_arm_joint1
+      - right_arm_joint2
+      - right_arm_joint3
+      - right_arm_joint4
+      - right_arm_joint5
+      - right_arm_joint6
+      - right_arm_joint7
+  - name: fake_left_arm_torso_controller
+    type: $(arg fake_execution_type)
+    joints:
+      - torso_joint1
+      - torso_joint2
+      - torso_joint3
+      - torso_joint4
+      - left_arm_joint1
+      - left_arm_joint2
+      - left_arm_joint3
+      - left_arm_joint4
+      - left_arm_joint5
+      - left_arm_joint6
+      - left_arm_joint7
+  - name: fake_right_arm_torso_controller
+    type: $(arg fake_execution_type)
+    joints:
+      - torso_joint1
+      - torso_joint2
+      - torso_joint3
+      - torso_joint4
+      - right_arm_joint1
+      - right_arm_joint2
+      - right_arm_joint3
+      - right_arm_joint4
+      - right_arm_joint5
+      - right_arm_joint6
+      - right_arm_joint7
+  - name: fake_both_arms_torso_controller
+    type: $(arg fake_execution_type)
+    joints:
+      - torso_joint1
+      - torso_joint2
+      - torso_joint3
+      - torso_joint4
+      - left_arm_joint1
+      - left_arm_joint2
+      - left_arm_joint3
+      - left_arm_joint4
+      - left_arm_joint5
+      - left_arm_joint6
+      - left_arm_joint7
+      - right_arm_joint1
+      - right_arm_joint2
+      - right_arm_joint3
+      - right_arm_joint4
+      - right_arm_joint5
+      - right_arm_joint6
+      - right_arm_joint7
+initial:  # Define initial robot poses per group
+  - group: left_arm
+    pose: home
+  - group: right_arm
+    pose: home
+  - group: torso
+    pose: home
+  - group: both_arms
+    pose: home
+  - group: left_arm_torso
+    pose: home
+  - group: right_arm_torso
+    pose: home
+  - group: both_arms_torso
+    pose: home

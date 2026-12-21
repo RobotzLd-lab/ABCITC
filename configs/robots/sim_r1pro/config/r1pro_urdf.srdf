@@ -1,0 +1,1013 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--This does not replace URDF, and is not an extension of URDF.
+    This is a format for representing semantic information about the robot structure.
+    A URDF file must exist for this robot as well, where the joints and the links that are referenced are defined
+-->
+<robot name="r1pro_urdf">
+    <!--GROUPS: Representation of a set of joints and links. This can be useful for specifying DOF to plan for, defining arms, end effectors, etc-->
+    <!--LINKS: When a link is specified, the parent joint of that link (if it exists) is automatically included-->
+    <!--JOINTS: When a joint is specified, the child link of that joint (which will always exist) is automatically included-->
+    <!--CHAINS: When a chain is specified, all the links along the chain (including endpoints) are included in the group. Additionally, all the joints that are parents to included links are also included. This means that joints along the chain and the parent joint of the base link are included in the group-->
+    <!--SUBGROUPS: Groups can also be formed by referencing to already defined group names-->
+    <group name="left_arm">
+        <chain base_link="torso_link4" tip_link="left_gripper_link"/>
+    </group>
+    <group name="right_arm">
+        <chain base_link="torso_link4" tip_link="right_gripper_link"/>
+    </group>
+    <group name="torso">
+        <joint name="torso_joint1"/>
+        <joint name="torso_joint2"/>
+        <joint name="torso_joint3"/>
+        <joint name="torso_joint4"/>
+    </group>
+    <group name="both_arms">
+        <group name="left_arm"/>
+        <group name="right_arm"/>
+    </group>
+    <group name="left_arm_torso">
+        <chain base_link="base_link" tip_link="left_gripper_link"/>
+    </group>
+    <group name="right_arm_torso">
+        <chain base_link="base_link" tip_link="right_gripper_link"/>
+    </group>
+    <group name="both_arms_torso">
+        <group name="torso"/>
+        <group name="left_arm"/>
+        <group name="right_arm"/>
+    </group>
+    <!--GROUP STATES: Purpose: Define a named state for a particular group, in terms of joint values. This is useful to define states like 'folded arms'-->
+    <group_state name="home" group="both_arms_torso">
+        <joint name="left_arm_joint1" value="-0.012"/>
+        <joint name="left_arm_joint2" value="0"/>
+        <joint name="left_arm_joint3" value="0"/>
+        <joint name="left_arm_joint4" value="0"/>
+        <joint name="left_arm_joint5" value="0"/>
+        <joint name="left_arm_joint6" value="0"/>
+        <joint name="left_arm_joint7" value="0"/>
+        <joint name="right_arm_joint1" value="0"/>
+        <joint name="right_arm_joint2" value="0"/>
+        <joint name="right_arm_joint3" value="0"/>
+        <joint name="right_arm_joint4" value="0"/>
+        <joint name="right_arm_joint5" value="0"/>
+        <joint name="right_arm_joint6" value="0"/>
+        <joint name="right_arm_joint7" value="0"/>
+        <joint name="torso_joint1" value="0"/>
+        <joint name="torso_joint2" value="0"/>
+        <joint name="torso_joint3" value="0"/>
+        <joint name="torso_joint4" value="0"/>
+    </group_state>
+    <group_state name="home" group="right_arm_torso">
+        <joint name="right_arm_joint1" value="0"/>
+        <joint name="right_arm_joint2" value="0"/>
+        <joint name="right_arm_joint3" value="0"/>
+        <joint name="right_arm_joint4" value="0"/>
+        <joint name="right_arm_joint5" value="0"/>
+        <joint name="right_arm_joint6" value="0"/>
+        <joint name="right_arm_joint7" value="0"/>
+        <joint name="torso_joint1" value="0"/>
+        <joint name="torso_joint2" value="0"/>
+        <joint name="torso_joint3" value="0"/>
+        <joint name="torso_joint4" value="0.012"/>
+    </group_state>
+    <group_state name="home" group="left_arm_torso">
+        <joint name="left_arm_joint1" value="-0.012"/>
+        <joint name="left_arm_joint2" value="0"/>
+        <joint name="left_arm_joint3" value="0"/>
+        <joint name="left_arm_joint4" value="0"/>
+        <joint name="left_arm_joint5" value="0"/>
+        <joint name="left_arm_joint6" value="0"/>
+        <joint name="left_arm_joint7" value="0"/>
+        <joint name="torso_joint1" value="0"/>
+        <joint name="torso_joint2" value="0"/>
+        <joint name="torso_joint3" value="0"/>
+        <joint name="torso_joint4" value="0.012"/>
+    </group_state>
+    <group_state name="home" group="both_arms">
+        <joint name="left_arm_joint1" value="-0.012"/>
+        <joint name="left_arm_joint2" value="0"/>
+        <joint name="left_arm_joint3" value="0"/>
+        <joint name="left_arm_joint4" value="0"/>
+        <joint name="left_arm_joint5" value="0"/>
+        <joint name="left_arm_joint6" value="0"/>
+        <joint name="left_arm_joint7" value="0"/>
+        <joint name="right_arm_joint1" value="0"/>
+        <joint name="right_arm_joint2" value="0"/>
+        <joint name="right_arm_joint3" value="0"/>
+        <joint name="right_arm_joint4" value="0"/>
+        <joint name="right_arm_joint5" value="0"/>
+        <joint name="right_arm_joint6" value="0"/>
+        <joint name="right_arm_joint7" value="0"/>
+    </group_state>
+    <group_state name="home" group="torso">
+        <joint name="torso_joint1" value="0"/>
+        <joint name="torso_joint2" value="0"/>
+        <joint name="torso_joint3" value="0"/>
+        <joint name="torso_joint4" value="0.012"/>
+    </group_state>
+    <group_state name="home" group="right_arm">
+        <joint name="right_arm_joint1" value="0"/>
+        <joint name="right_arm_joint2" value="0"/>
+        <joint name="right_arm_joint3" value="0"/>
+        <joint name="right_arm_joint4" value="0"/>
+        <joint name="right_arm_joint5" value="0"/>
+        <joint name="right_arm_joint6" value="0"/>
+        <joint name="right_arm_joint7" value="0"/>
+    </group_state>
+    <group_state name="home" group="left_arm">
+        <joint name="left_arm_joint1" value="-0.012"/>
+        <joint name="left_arm_joint2" value="0"/>
+        <joint name="left_arm_joint3" value="0"/>
+        <joint name="left_arm_joint4" value="0"/>
+        <joint name="left_arm_joint5" value="0"/>
+        <joint name="left_arm_joint6" value="0"/>
+        <joint name="left_arm_joint7" value="0"/>
+    </group_state>
+    <!-- Forward-folding torso solution; upper-body height, pose and all arm joint values are preserved. -->
+    <!-- Grasp pose with upright 0.04 m radius / 0.10 m height cylinders resting on Box_6 and Box_9; joint values below are in radians. -->
+    <group_state name="grasp" group="both_arms_torso">
+        <joint name="left_arm_joint1" value="-0.342660714914"/>
+        <joint name="left_arm_joint2" value="0.053496935462"/>
+        <joint name="left_arm_joint3" value="-0.118223923363"/>
+        <joint name="left_arm_joint4" value="-1.970310068828"/>
+        <joint name="left_arm_joint5" value="0.090843823923"/>
+        <joint name="left_arm_joint6" value="0.759604111779"/>
+        <joint name="left_arm_joint7" value="0.192768684392"/>
+        <joint name="right_arm_joint1" value="-0.408227678552"/>
+        <joint name="right_arm_joint2" value="-0.314367205796"/>
+        <joint name="right_arm_joint3" value="-0.078607462315"/>
+        <joint name="right_arm_joint4" value="-0.454160153948"/>
+        <joint name="right_arm_joint5" value="-0.043600739289"/>
+        <joint name="right_arm_joint6" value="-0.293167706440"/>
+        <joint name="right_arm_joint7" value="0.350224609169"/>
+        <joint name="torso_joint1" value="1.481220103905"/>
+        <joint name="torso_joint2" value="-2.049903642869"/>
+        <joint name="torso_joint3" value="-0.586136831483"/>
+        <joint name="torso_joint4" value="0.000000000000"/>
+    </group_state>
+    <group_state name="grasp" group="right_arm_torso">
+        <joint name="right_arm_joint1" value="-0.408227678552"/>
+        <joint name="right_arm_joint2" value="-0.314367205796"/>
+        <joint name="right_arm_joint3" value="-0.078607462315"/>
+        <joint name="right_arm_joint4" value="-0.454160153948"/>
+        <joint name="right_arm_joint5" value="-0.043600739289"/>
+        <joint name="right_arm_joint6" value="-0.293167706440"/>
+        <joint name="right_arm_joint7" value="0.350224609169"/>
+        <joint name="torso_joint1" value="1.481220103905"/>
+        <joint name="torso_joint2" value="-2.049903642869"/>
+        <joint name="torso_joint3" value="-0.586136831483"/>
+        <joint name="torso_joint4" value="0.000000000000"/>
+    </group_state>
+    <group_state name="grasp" group="left_arm_torso">
+        <joint name="left_arm_joint1" value="-0.342660714914"/>
+        <joint name="left_arm_joint2" value="0.053496935462"/>
+        <joint name="left_arm_joint3" value="-0.118223923363"/>
+        <joint name="left_arm_joint4" value="-1.970310068828"/>
+        <joint name="left_arm_joint5" value="0.090843823923"/>
+        <joint name="left_arm_joint6" value="0.759604111779"/>
+        <joint name="left_arm_joint7" value="0.192768684392"/>
+        <joint name="torso_joint1" value="1.481220103905"/>
+        <joint name="torso_joint2" value="-2.049903642869"/>
+        <joint name="torso_joint3" value="-0.586136831483"/>
+        <joint name="torso_joint4" value="0.000000000000"/>
+    </group_state>
+    <group_state name="grasp" group="both_arms">
+        <joint name="left_arm_joint1" value="-0.342660714914"/>
+        <joint name="left_arm_joint2" value="0.053496935462"/>
+        <joint name="left_arm_joint3" value="-0.118223923363"/>
+        <joint name="left_arm_joint4" value="-1.970310068828"/>
+        <joint name="left_arm_joint5" value="0.090843823923"/>
+        <joint name="left_arm_joint6" value="0.759604111779"/>
+        <joint name="left_arm_joint7" value="0.192768684392"/>
+        <joint name="right_arm_joint1" value="-0.408227678552"/>
+        <joint name="right_arm_joint2" value="-0.314367205796"/>
+        <joint name="right_arm_joint3" value="-0.078607462315"/>
+        <joint name="right_arm_joint4" value="-0.454160153948"/>
+        <joint name="right_arm_joint5" value="-0.043600739289"/>
+        <joint name="right_arm_joint6" value="-0.293167706440"/>
+        <joint name="right_arm_joint7" value="0.350224609169"/>
+    </group_state>
+    <group_state name="grasp" group="torso">
+        <joint name="torso_joint1" value="1.481220103905"/>
+        <joint name="torso_joint2" value="-2.049903642869"/>
+        <joint name="torso_joint3" value="-0.586136831483"/>
+        <joint name="torso_joint4" value="0.000000000000"/>
+    </group_state>
+    <group_state name="grasp" group="right_arm">
+        <joint name="right_arm_joint1" value="-0.408227678552"/>
+        <joint name="right_arm_joint2" value="-0.314367205796"/>
+        <joint name="right_arm_joint3" value="-0.078607462315"/>
+        <joint name="right_arm_joint4" value="-0.454160153948"/>
+        <joint name="right_arm_joint5" value="-0.043600739289"/>
+        <joint name="right_arm_joint6" value="-0.293167706440"/>
+        <joint name="right_arm_joint7" value="0.350224609169"/>
+    </group_state>
+    <group_state name="grasp" group="left_arm">
+        <joint name="left_arm_joint1" value="-0.342660714914"/>
+        <joint name="left_arm_joint2" value="0.053496935462"/>
+        <joint name="left_arm_joint3" value="-0.118223923363"/>
+        <joint name="left_arm_joint4" value="-1.970310068828"/>
+        <joint name="left_arm_joint5" value="0.090843823923"/>
+        <joint name="left_arm_joint6" value="0.759604111779"/>
+        <joint name="left_arm_joint7" value="0.192768684392"/>
+    </group_state>
+    <!-- Forward-folding goal1: alternate equal-length torso solution preserves the full upper-body world pose and all arm joint values. -->
+    <!-- Goal1 pose with both upright cylinders resting on Box_5; joint values below are in radians. -->
+    <group_state name="goal1" group="both_arms_torso">
+        <joint name="left_arm_joint1" value="-1.154131691203"/>
+        <joint name="left_arm_joint2" value="-0.139593415000"/>
+        <joint name="left_arm_joint3" value="-0.522710003476"/>
+        <joint name="left_arm_joint4" value="-1.297084308756"/>
+        <joint name="left_arm_joint5" value="0.554996024717"/>
+        <joint name="left_arm_joint6" value="0.760641985033"/>
+        <joint name="left_arm_joint7" value="0.792219568602"/>
+        <joint name="right_arm_joint1" value="-1.453381045923"/>
+        <joint name="right_arm_joint2" value="-0.178718764474"/>
+        <joint name="right_arm_joint3" value="0.743181435923"/>
+        <joint name="right_arm_joint4" value="-1.206280647421"/>
+        <joint name="right_arm_joint5" value="-1.432379117833"/>
+        <joint name="right_arm_joint6" value="1.003801371916"/>
+        <joint name="right_arm_joint7" value="-0.989322900288"/>
+        <joint name="torso_joint1" value="0.833948549453"/>
+        <joint name="torso_joint2" value="-1.195904367615"/>
+        <joint name="torso_joint3" value="-0.414315695722"/>
+        <joint name="torso_joint4" value="0.000000000000"/>
+    </group_state>
+    <group_state name="goal1" group="right_arm_torso">
+        <joint name="right_arm_joint1" value="-1.453381045923"/>
+        <joint name="right_arm_joint2" value="-0.178718764474"/>
+        <joint name="right_arm_joint3" value="0.743181435923"/>
+        <joint name="right_arm_joint4" value="-1.206280647421"/>
+        <joint name="right_arm_joint5" value="-1.432379117833"/>
+        <joint name="right_arm_joint6" value="1.003801371916"/>
+        <joint name="right_arm_joint7" value="-0.989322900288"/>
+        <joint name="torso_joint1" value="0.833948549453"/>
+        <joint name="torso_joint2" value="-1.195904367615"/>
+        <joint name="torso_joint3" value="-0.414315695722"/>
+        <joint name="torso_joint4" value="0.000000000000"/>
+    </group_state>
+    <group_state name="goal1" group="left_arm_torso">
+        <joint name="left_arm_joint1" value="-1.154131691203"/>
+        <joint name="left_arm_joint2" value="-0.139593415000"/>
+        <joint name="left_arm_joint3" value="-0.522710003476"/>
+        <joint name="left_arm_joint4" value="-1.297084308756"/>
+        <joint name="left_arm_joint5" value="0.554996024717"/>
+        <joint name="left_arm_joint6" value="0.760641985033"/>
+        <joint name="left_arm_joint7" value="0.792219568602"/>
+        <joint name="torso_joint1" value="0.833948549453"/>
+        <joint name="torso_joint2" value="-1.195904367615"/>
+        <joint name="torso_joint3" value="-0.414315695722"/>
+        <joint name="torso_joint4" value="0.000000000000"/>
+    </group_state>
+    <group_state name="goal1" group="both_arms">
+        <joint name="left_arm_joint1" value="-1.154131691203"/>
+        <joint name="left_arm_joint2" value="-0.139593415000"/>
+        <joint name="left_arm_joint3" value="-0.522710003476"/>
+        <joint name="left_arm_joint4" value="-1.297084308756"/>
+        <joint name="left_arm_joint5" value="0.554996024717"/>
+        <joint name="left_arm_joint6" value="0.760641985033"/>
+        <joint name="left_arm_joint7" value="0.792219568602"/>
+        <joint name="right_arm_joint1" value="-1.453381045923"/>
+        <joint name="right_arm_joint2" value="-0.178718764474"/>
+        <joint name="right_arm_joint3" value="0.743181435923"/>
+        <joint name="right_arm_joint4" value="-1.206280647421"/>
+        <joint name="right_arm_joint5" value="-1.432379117833"/>
+        <joint name="right_arm_joint6" value="1.003801371916"/>
+        <joint name="right_arm_joint7" value="-0.989322900288"/>
+    </group_state>
+    <group_state name="goal1" group="torso">
+        <joint name="torso_joint1" value="0.833948549453"/>
+        <joint name="torso_joint2" value="-1.195904367615"/>
+        <joint name="torso_joint3" value="-0.414315695722"/>
+        <joint name="torso_joint4" value="0.000000000000"/>
+    </group_state>
+    <group_state name="goal1" group="right_arm">
+        <joint name="right_arm_joint1" value="-1.453381045923"/>
+        <joint name="right_arm_joint2" value="-0.178718764474"/>
+        <joint name="right_arm_joint3" value="0.743181435923"/>
+        <joint name="right_arm_joint4" value="-1.206280647421"/>
+        <joint name="right_arm_joint5" value="-1.432379117833"/>
+        <joint name="right_arm_joint6" value="1.003801371916"/>
+        <joint name="right_arm_joint7" value="-0.989322900288"/>
+    </group_state>
+    <group_state name="goal1" group="left_arm">
+        <joint name="left_arm_joint1" value="-1.154131691203"/>
+        <joint name="left_arm_joint2" value="-0.139593415000"/>
+        <joint name="left_arm_joint3" value="-0.522710003476"/>
+        <joint name="left_arm_joint4" value="-1.297084308756"/>
+        <joint name="left_arm_joint5" value="0.554996024717"/>
+        <joint name="left_arm_joint6" value="0.760641985033"/>
+        <joint name="left_arm_joint7" value="0.792219568602"/>
+    </group_state>
+    <!-- grasp2: screenshot joint angles converted from degrees to radians. -->
+    <group_state name="grasp2" group="both_arms_torso">
+        <joint name="left_arm_joint1" value="-4.188790204786"/>
+        <joint name="left_arm_joint2" value="2.495820830352"/>
+        <joint name="left_arm_joint3" value="2.076941809873"/>
+        <joint name="left_arm_joint4" value="-1.727875959474"/>
+        <joint name="left_arm_joint5" value="0.890117918517"/>
+        <joint name="left_arm_joint6" value="0.052359877560"/>
+        <joint name="left_arm_joint7" value="0.925024503557"/>
+        <joint name="right_arm_joint1" value="-0.750491578358"/>
+        <joint name="right_arm_joint2" value="-0.157079632679"/>
+        <joint name="right_arm_joint3" value="-0.593411945678"/>
+        <joint name="right_arm_joint4" value="-0.157079632679"/>
+        <joint name="right_arm_joint5" value="0.453785605519"/>
+        <joint name="right_arm_joint6" value="-0.593411945678"/>
+        <joint name="right_arm_joint7" value="0.279252680319"/>
+        <joint name="torso_joint1" value="1.012290966157"/>
+        <joint name="torso_joint2" value="-1.989675347274"/>
+        <joint name="torso_joint3" value="-1.204277183876"/>
+        <joint name="torso_joint4" value="0.000000000000"/>
+    </group_state>
+    <group_state name="grasp2" group="right_arm_torso">
+        <joint name="right_arm_joint1" value="-0.750491578358"/>
+        <joint name="right_arm_joint2" value="-0.157079632679"/>
+        <joint name="right_arm_joint3" value="-0.593411945678"/>
+        <joint name="right_arm_joint4" value="-0.157079632679"/>
+        <joint name="right_arm_joint5" value="0.453785605519"/>
+        <joint name="right_arm_joint6" value="-0.593411945678"/>
+        <joint name="right_arm_joint7" value="0.279252680319"/>
+        <joint name="torso_joint1" value="1.012290966157"/>
+        <joint name="torso_joint2" value="-1.989675347274"/>
+        <joint name="torso_joint3" value="-1.204277183876"/>
+        <joint name="torso_joint4" value="0.000000000000"/>
+    </group_state>
+    <group_state name="grasp2" group="left_arm_torso">
+        <joint name="left_arm_joint1" value="-4.188790204786"/>
+        <joint name="left_arm_joint2" value="2.495820830352"/>
+        <joint name="left_arm_joint3" value="2.076941809873"/>
+        <joint name="left_arm_joint4" value="-1.727875959474"/>
+        <joint name="left_arm_joint5" value="0.890117918517"/>
+        <joint name="left_arm_joint6" value="0.052359877560"/>
+        <joint name="left_arm_joint7" value="0.925024503557"/>
+        <joint name="torso_joint1" value="1.012290966157"/>
+        <joint name="torso_joint2" value="-1.989675347274"/>
+        <joint name="torso_joint3" value="-1.204277183876"/>
+        <joint name="torso_joint4" value="0.000000000000"/>
+    </group_state>
+    <group_state name="grasp2" group="both_arms">
+        <joint name="left_arm_joint1" value="-4.188790204786"/>
+        <joint name="left_arm_joint2" value="2.495820830352"/>
+        <joint name="left_arm_joint3" value="2.076941809873"/>
+        <joint name="left_arm_joint4" value="-1.727875959474"/>
+        <joint name="left_arm_joint5" value="0.890117918517"/>
+        <joint name="left_arm_joint6" value="0.052359877560"/>
+        <joint name="left_arm_joint7" value="0.925024503557"/>
+        <joint name="right_arm_joint1" value="-0.750491578358"/>
+        <joint name="right_arm_joint2" value="-0.157079632679"/>
+        <joint name="right_arm_joint3" value="-0.593411945678"/>
+        <joint name="right_arm_joint4" value="-0.157079632679"/>
+        <joint name="right_arm_joint5" value="0.453785605519"/>
+        <joint name="right_arm_joint6" value="-0.593411945678"/>
+        <joint name="right_arm_joint7" value="0.279252680319"/>
+    </group_state>
+    <group_state name="grasp2" group="torso">
+        <joint name="torso_joint1" value="1.012290966157"/>
+        <joint name="torso_joint2" value="-1.989675347274"/>
+        <joint name="torso_joint3" value="-1.204277183876"/>
+        <joint name="torso_joint4" value="0.000000000000"/>
+    </group_state>
+    <group_state name="grasp2" group="right_arm">
+        <joint name="right_arm_joint1" value="-0.750491578358"/>
+        <joint name="right_arm_joint2" value="-0.157079632679"/>
+        <joint name="right_arm_joint3" value="-0.593411945678"/>
+        <joint name="right_arm_joint4" value="-0.157079632679"/>
+        <joint name="right_arm_joint5" value="0.453785605519"/>
+        <joint name="right_arm_joint6" value="-0.593411945678"/>
+        <joint name="right_arm_joint7" value="0.279252680319"/>
+    </group_state>
+    <group_state name="grasp2" group="left_arm">
+        <joint name="left_arm_joint1" value="-4.188790204786"/>
+        <joint name="left_arm_joint2" value="2.495820830352"/>
+        <joint name="left_arm_joint3" value="2.076941809873"/>
+        <joint name="left_arm_joint4" value="-1.727875959474"/>
+        <joint name="left_arm_joint5" value="0.890117918517"/>
+        <joint name="left_arm_joint6" value="0.052359877560"/>
+        <joint name="left_arm_joint7" value="0.925024503557"/>
+    </group_state>
+    <!-- goal2: screenshot joint angles converted from degrees to radians. -->
+    <group_state name="goal2" group="both_arms_torso">
+        <joint name="left_arm_joint1" value="-1.151917306316"/>
+        <joint name="left_arm_joint2" value="-0.139626340160"/>
+        <joint name="left_arm_joint3" value="-0.523598775598"/>
+        <joint name="left_arm_joint4" value="-1.291543646476"/>
+        <joint name="left_arm_joint5" value="0.558505360638"/>
+        <joint name="left_arm_joint6" value="0.767944870878"/>
+        <joint name="left_arm_joint7" value="0.785398163397"/>
+        <joint name="right_arm_joint1" value="-1.448623279155"/>
+        <joint name="right_arm_joint2" value="-0.174532925199"/>
+        <joint name="right_arm_joint3" value="0.750491578358"/>
+        <joint name="right_arm_joint4" value="-1.204277183876"/>
+        <joint name="right_arm_joint5" value="-1.431169986635"/>
+        <joint name="right_arm_joint6" value="1.012290966157"/>
+        <joint name="right_arm_joint7" value="-0.994837673637"/>
+        <joint name="torso_joint1" value="0.575958653158"/>
+        <joint name="torso_joint2" value="-1.274090353956"/>
+        <joint name="torso_joint3" value="-0.715584993318"/>
+        <joint name="torso_joint4" value="0.000000000000"/>
+    </group_state>
+    <group_state name="goal2" group="right_arm_torso">
+        <joint name="right_arm_joint1" value="-1.448623279155"/>
+        <joint name="right_arm_joint2" value="-0.174532925199"/>
+        <joint name="right_arm_joint3" value="0.750491578358"/>
+        <joint name="right_arm_joint4" value="-1.204277183876"/>
+        <joint name="right_arm_joint5" value="-1.431169986635"/>
+        <joint name="right_arm_joint6" value="1.012290966157"/>
+        <joint name="right_arm_joint7" value="-0.994837673637"/>
+        <joint name="torso_joint1" value="0.575958653158"/>
+        <joint name="torso_joint2" value="-1.274090353956"/>
+        <joint name="torso_joint3" value="-0.715584993318"/>
+        <joint name="torso_joint4" value="0.000000000000"/>
+    </group_state>
+    <group_state name="goal2" group="left_arm_torso">
+        <joint name="left_arm_joint1" value="-1.151917306316"/>
+        <joint name="left_arm_joint2" value="-0.139626340160"/>
+        <joint name="left_arm_joint3" value="-0.523598775598"/>
+        <joint name="left_arm_joint4" value="-1.291543646476"/>
+        <joint name="left_arm_joint5" value="0.558505360638"/>
+        <joint name="left_arm_joint6" value="0.767944870878"/>
+        <joint name="left_arm_joint7" value="0.785398163397"/>
+        <joint name="torso_joint1" value="0.575958653158"/>
+        <joint name="torso_joint2" value="-1.274090353956"/>
+        <joint name="torso_joint3" value="-0.715584993318"/>
+        <joint name="torso_joint4" value="0.000000000000"/>
+    </group_state>
+    <group_state name="goal2" group="both_arms">
+        <joint name="left_arm_joint1" value="-1.151917306316"/>
+        <joint name="left_arm_joint2" value="-0.139626340160"/>
+        <joint name="left_arm_joint3" value="-0.523598775598"/>
+        <joint name="left_arm_joint4" value="-1.291543646476"/>
+        <joint name="left_arm_joint5" value="0.558505360638"/>
+        <joint name="left_arm_joint6" value="0.767944870878"/>
+        <joint name="left_arm_joint7" value="0.785398163397"/>
+        <joint name="right_arm_joint1" value="-1.448623279155"/>
+        <joint name="right_arm_joint2" value="-0.174532925199"/>
+        <joint name="right_arm_joint3" value="0.750491578358"/>
+        <joint name="right_arm_joint4" value="-1.204277183876"/>
+        <joint name="right_arm_joint5" value="-1.431169986635"/>
+        <joint name="right_arm_joint6" value="1.012290966157"/>
+        <joint name="right_arm_joint7" value="-0.994837673637"/>
+    </group_state>
+    <group_state name="goal2" group="torso">
+        <joint name="torso_joint1" value="0.575958653158"/>
+        <joint name="torso_joint2" value="-1.274090353956"/>
+        <joint name="torso_joint3" value="-0.715584993318"/>
+        <joint name="torso_joint4" value="0.000000000000"/>
+    </group_state>
+    <group_state name="goal2" group="right_arm">
+        <joint name="right_arm_joint1" value="-1.448623279155"/>
+        <joint name="right_arm_joint2" value="-0.174532925199"/>
+        <joint name="right_arm_joint3" value="0.750491578358"/>
+        <joint name="right_arm_joint4" value="-1.204277183876"/>
+        <joint name="right_arm_joint5" value="-1.431169986635"/>
+        <joint name="right_arm_joint6" value="1.012290966157"/>
+        <joint name="right_arm_joint7" value="-0.994837673637"/>
+    </group_state>
+    <group_state name="goal2" group="left_arm">
+        <joint name="left_arm_joint1" value="-1.151917306316"/>
+        <joint name="left_arm_joint2" value="-0.139626340160"/>
+        <joint name="left_arm_joint3" value="-0.523598775598"/>
+        <joint name="left_arm_joint4" value="-1.291543646476"/>
+        <joint name="left_arm_joint5" value="0.558505360638"/>
+        <joint name="left_arm_joint6" value="0.767944870878"/>
+        <joint name="left_arm_joint7" value="0.785398163397"/>
+    </group_state>
+    <!--VIRTUAL JOINT: Purpose: this element defines a virtual joint between a robot link and an external frame of reference (considered fixed with respect to the robot)-->
+    <virtual_joint name="virtual_joint" type="fixed" parent_frame="world" child_link="base_link"/>
+    <!--DISABLE COLLISIONS: By default it is assumed that any link of the robot could potentially come into collision with any other link in the robot. This tag disables collision checking between a specified pair of links. -->
+    <disable_collisions link1="base_link" link2="imu_chassis_link" reason="Adjacent"/>
+    <disable_collisions link1="base_link" link2="lidar_chassis_left_link" reason="Adjacent"/>
+    <disable_collisions link1="base_link" link2="steer_motor_link1" reason="Adjacent"/>
+    <disable_collisions link1="base_link" link2="steer_motor_link2" reason="Adjacent"/>
+    <disable_collisions link1="base_link" link2="steer_motor_link3" reason="Adjacent"/>
+    <disable_collisions link1="base_link" link2="torso_link1" reason="Adjacent"/>
+    <disable_collisions link1="base_link" link2="wheel_motor_link1" reason="Never"/>
+    <disable_collisions link1="base_link" link2="wheel_motor_link2" reason="Never"/>
+    <disable_collisions link1="base_link" link2="wheel_motor_link3" reason="Never"/>
+    <disable_collisions link1="camera_head_left_link" link2="camera_head_right_link" reason="Never"/>
+    <disable_collisions link1="camera_head_left_link" link2="head_link" reason="Adjacent"/>
+    <disable_collisions link1="camera_head_left_link" link2="imu_chassis_link" reason="Never"/>
+    <disable_collisions link1="camera_head_left_link" link2="imu_torso_link" reason="Never"/>
+    <disable_collisions link1="camera_head_left_link" link2="left_arm_base_link" reason="Never"/>
+    <disable_collisions link1="camera_head_left_link" link2="left_arm_link1" reason="Never"/>
+    <disable_collisions link1="camera_head_left_link" link2="left_arm_link2" reason="Never"/>
+    <disable_collisions link1="camera_head_left_link" link2="left_arm_link3" reason="Never"/>
+    <disable_collisions link1="camera_head_left_link" link2="left_arm_link4" reason="Never"/>
+    <disable_collisions link1="camera_head_left_link" link2="left_arm_link7" reason="Never"/>
+    <disable_collisions link1="camera_head_left_link" link2="lidar_chassis_left_link" reason="Never"/>
+    <disable_collisions link1="camera_head_left_link" link2="right_arm_base_link" reason="Never"/>
+    <disable_collisions link1="camera_head_left_link" link2="right_arm_link1" reason="Never"/>
+    <disable_collisions link1="camera_head_left_link" link2="right_arm_link2" reason="Never"/>
+    <disable_collisions link1="camera_head_left_link" link2="right_arm_link3" reason="Never"/>
+    <disable_collisions link1="camera_head_left_link" link2="right_arm_link4" reason="Never"/>
+    <disable_collisions link1="camera_head_left_link" link2="right_arm_link5" reason="Never"/>
+    <disable_collisions link1="camera_head_left_link" link2="right_arm_link6" reason="Never"/>
+    <disable_collisions link1="camera_head_left_link" link2="right_d405_link" reason="Never"/>
+    <disable_collisions link1="camera_head_left_link" link2="right_gmsl_link" reason="Never"/>
+    <disable_collisions link1="camera_head_left_link" link2="steer_motor_link1" reason="Never"/>
+    <disable_collisions link1="camera_head_left_link" link2="steer_motor_link2" reason="Never"/>
+    <disable_collisions link1="camera_head_left_link" link2="torso_link1" reason="Never"/>
+    <disable_collisions link1="camera_head_left_link" link2="torso_link2" reason="Never"/>
+    <disable_collisions link1="camera_head_left_link" link2="torso_link3" reason="Never"/>
+    <disable_collisions link1="camera_head_left_link" link2="torso_link4" reason="Never"/>
+    <disable_collisions link1="camera_head_left_link" link2="wheel_motor_link1" reason="Never"/>
+    <disable_collisions link1="camera_head_left_link" link2="wheel_motor_link2" reason="Never"/>
+    <disable_collisions link1="camera_head_right_link" link2="head_link" reason="Adjacent"/>
+    <disable_collisions link1="camera_head_right_link" link2="imu_chassis_link" reason="Never"/>
+    <disable_collisions link1="camera_head_right_link" link2="imu_torso_link" reason="Never"/>
+    <disable_collisions link1="camera_head_right_link" link2="left_arm_base_link" reason="Never"/>
+    <disable_collisions link1="camera_head_right_link" link2="left_arm_link1" reason="Never"/>
+    <disable_collisions link1="camera_head_right_link" link2="left_arm_link2" reason="Never"/>
+    <disable_collisions link1="camera_head_right_link" link2="left_arm_link3" reason="Never"/>
+    <disable_collisions link1="camera_head_right_link" link2="left_arm_link4" reason="Never"/>
+    <disable_collisions link1="camera_head_right_link" link2="left_arm_link5" reason="Never"/>
+    <disable_collisions link1="camera_head_right_link" link2="left_arm_link6" reason="Never"/>
+    <disable_collisions link1="camera_head_right_link" link2="left_arm_link7" reason="Never"/>
+    <disable_collisions link1="camera_head_right_link" link2="lidar_chassis_left_link" reason="Never"/>
+    <disable_collisions link1="camera_head_right_link" link2="right_arm_base_link" reason="Never"/>
+    <disable_collisions link1="camera_head_right_link" link2="right_arm_link1" reason="Never"/>
+    <disable_collisions link1="camera_head_right_link" link2="right_arm_link2" reason="Never"/>
+    <disable_collisions link1="camera_head_right_link" link2="right_arm_link3" reason="Never"/>
+    <disable_collisions link1="camera_head_right_link" link2="right_arm_link4" reason="Never"/>
+    <disable_collisions link1="camera_head_right_link" link2="right_arm_link6" reason="Never"/>
+    <disable_collisions link1="camera_head_right_link" link2="right_arm_link7" reason="Never"/>
+    <disable_collisions link1="camera_head_right_link" link2="right_d405_link" reason="Never"/>
+    <disable_collisions link1="camera_head_right_link" link2="right_gmsl_link" reason="Never"/>
+    <disable_collisions link1="camera_head_right_link" link2="right_gripper_link" reason="Never"/>
+    <disable_collisions link1="camera_head_right_link" link2="steer_motor_link1" reason="Never"/>
+    <disable_collisions link1="camera_head_right_link" link2="steer_motor_link2" reason="Never"/>
+    <disable_collisions link1="camera_head_right_link" link2="torso_link1" reason="Never"/>
+    <disable_collisions link1="camera_head_right_link" link2="torso_link2" reason="Never"/>
+    <disable_collisions link1="camera_head_right_link" link2="torso_link3" reason="Never"/>
+    <disable_collisions link1="camera_head_right_link" link2="torso_link4" reason="Never"/>
+    <disable_collisions link1="camera_head_right_link" link2="wheel_motor_link1" reason="Never"/>
+    <disable_collisions link1="camera_head_right_link" link2="wheel_motor_link2" reason="Never"/>
+    <disable_collisions link1="head_link" link2="imu_chassis_link" reason="Never"/>
+    <disable_collisions link1="head_link" link2="imu_torso_link" reason="Never"/>
+    <disable_collisions link1="head_link" link2="left_arm_base_link" reason="Never"/>
+    <disable_collisions link1="head_link" link2="left_arm_link1" reason="Never"/>
+    <disable_collisions link1="head_link" link2="left_arm_link2" reason="Never"/>
+    <disable_collisions link1="head_link" link2="left_arm_link3" reason="Never"/>
+    <disable_collisions link1="head_link" link2="left_arm_link4" reason="Never"/>
+    <disable_collisions link1="head_link" link2="lidar_chassis_left_link" reason="Never"/>
+    <disable_collisions link1="head_link" link2="right_arm_base_link" reason="Never"/>
+    <disable_collisions link1="head_link" link2="right_arm_link1" reason="Never"/>
+    <disable_collisions link1="head_link" link2="right_arm_link2" reason="Never"/>
+    <disable_collisions link1="head_link" link2="right_arm_link3" reason="Never"/>
+    <disable_collisions link1="head_link" link2="right_arm_link4" reason="Never"/>
+    <disable_collisions link1="head_link" link2="steer_motor_link1" reason="Never"/>
+    <disable_collisions link1="head_link" link2="steer_motor_link2" reason="Never"/>
+    <disable_collisions link1="head_link" link2="torso_link1" reason="Never"/>
+    <disable_collisions link1="head_link" link2="torso_link2" reason="Never"/>
+    <disable_collisions link1="head_link" link2="torso_link3" reason="Never"/>
+    <disable_collisions link1="head_link" link2="torso_link4" reason="Adjacent"/>
+    <disable_collisions link1="head_link" link2="wheel_motor_link1" reason="Never"/>
+    <disable_collisions link1="head_link" link2="wheel_motor_link2" reason="Never"/>
+    <disable_collisions link1="imu_chassis_link" link2="imu_torso_link" reason="Never"/>
+    <disable_collisions link1="imu_chassis_link" link2="left_arm_link6" reason="Never"/>
+    <disable_collisions link1="imu_chassis_link" link2="left_arm_link7" reason="Never"/>
+    <disable_collisions link1="imu_chassis_link" link2="left_gmsl_link" reason="Never"/>
+    <disable_collisions link1="imu_chassis_link" link2="left_gripper_finger_link1" reason="Never"/>
+    <disable_collisions link1="imu_chassis_link" link2="lidar_chassis_left_link" reason="Never"/>
+    <disable_collisions link1="imu_chassis_link" link2="right_arm_link1" reason="Never"/>
+    <disable_collisions link1="imu_chassis_link" link2="right_arm_link3" reason="Never"/>
+    <disable_collisions link1="imu_chassis_link" link2="right_d405_link" reason="Never"/>
+    <disable_collisions link1="imu_chassis_link" link2="right_gmsl_link" reason="Never"/>
+    <disable_collisions link1="imu_chassis_link" link2="right_gripper_finger_link1" reason="Never"/>
+    <disable_collisions link1="imu_chassis_link" link2="right_gripper_finger_link2" reason="Never"/>
+    <disable_collisions link1="imu_chassis_link" link2="steer_motor_link1" reason="Never"/>
+    <disable_collisions link1="imu_chassis_link" link2="steer_motor_link2" reason="Never"/>
+    <disable_collisions link1="imu_chassis_link" link2="steer_motor_link3" reason="Never"/>
+    <disable_collisions link1="imu_chassis_link" link2="torso_link1" reason="Never"/>
+    <disable_collisions link1="imu_chassis_link" link2="wheel_motor_link1" reason="Never"/>
+    <disable_collisions link1="imu_chassis_link" link2="wheel_motor_link2" reason="Never"/>
+    <disable_collisions link1="imu_chassis_link" link2="wheel_motor_link3" reason="Never"/>
+    <disable_collisions link1="imu_torso_link" link2="left_arm_base_link" reason="Never"/>
+    <disable_collisions link1="imu_torso_link" link2="left_arm_link1" reason="Never"/>
+    <disable_collisions link1="imu_torso_link" link2="left_arm_link2" reason="Never"/>
+    <disable_collisions link1="imu_torso_link" link2="left_arm_link3" reason="Never"/>
+    <disable_collisions link1="imu_torso_link" link2="left_arm_link4" reason="Never"/>
+    <disable_collisions link1="imu_torso_link" link2="left_arm_link5" reason="Never"/>
+    <disable_collisions link1="imu_torso_link" link2="left_arm_link6" reason="Never"/>
+    <disable_collisions link1="imu_torso_link" link2="left_gmsl_link" reason="Never"/>
+    <disable_collisions link1="imu_torso_link" link2="left_gripper_finger_link1" reason="Never"/>
+    <disable_collisions link1="imu_torso_link" link2="left_gripper_finger_link2" reason="Never"/>
+    <disable_collisions link1="imu_torso_link" link2="left_gripper_link" reason="Never"/>
+    <disable_collisions link1="imu_torso_link" link2="lidar_chassis_left_link" reason="Never"/>
+    <disable_collisions link1="imu_torso_link" link2="right_arm_base_link" reason="Never"/>
+    <disable_collisions link1="imu_torso_link" link2="right_arm_link1" reason="Never"/>
+    <disable_collisions link1="imu_torso_link" link2="right_arm_link2" reason="Never"/>
+    <disable_collisions link1="imu_torso_link" link2="right_arm_link3" reason="Never"/>
+    <disable_collisions link1="imu_torso_link" link2="right_arm_link4" reason="Never"/>
+    <disable_collisions link1="imu_torso_link" link2="right_arm_link5" reason="Never"/>
+    <disable_collisions link1="imu_torso_link" link2="right_arm_link6" reason="Never"/>
+    <disable_collisions link1="imu_torso_link" link2="right_arm_link7" reason="Never"/>
+    <disable_collisions link1="imu_torso_link" link2="right_d405_link" reason="Never"/>
+    <disable_collisions link1="imu_torso_link" link2="right_gmsl_link" reason="Never"/>
+    <disable_collisions link1="imu_torso_link" link2="right_gripper_finger_link1" reason="Never"/>
+    <disable_collisions link1="imu_torso_link" link2="right_gripper_finger_link2" reason="Never"/>
+    <disable_collisions link1="imu_torso_link" link2="right_gripper_link" reason="Never"/>
+    <disable_collisions link1="imu_torso_link" link2="steer_motor_link1" reason="Never"/>
+    <disable_collisions link1="imu_torso_link" link2="steer_motor_link2" reason="Never"/>
+    <disable_collisions link1="imu_torso_link" link2="torso_link2" reason="Never"/>
+    <disable_collisions link1="imu_torso_link" link2="torso_link3" reason="Never"/>
+    <disable_collisions link1="imu_torso_link" link2="torso_link4" reason="Adjacent"/>
+    <disable_collisions link1="imu_torso_link" link2="wheel_motor_link1" reason="Never"/>
+    <disable_collisions link1="imu_torso_link" link2="wheel_motor_link2" reason="Never"/>
+    <disable_collisions link1="left_arm_base_link" link2="left_arm_link1" reason="Adjacent"/>
+    <disable_collisions link1="left_arm_base_link" link2="left_arm_link2" reason="Never"/>
+    <disable_collisions link1="left_arm_base_link" link2="left_arm_link3" reason="Never"/>
+    <disable_collisions link1="left_arm_base_link" link2="left_arm_link4" reason="Never"/>
+    <disable_collisions link1="left_arm_base_link" link2="left_arm_link5" reason="Never"/>
+    <disable_collisions link1="left_arm_base_link" link2="left_arm_link6" reason="Never"/>
+    <disable_collisions link1="left_arm_base_link" link2="left_arm_link7" reason="Never"/>
+    <disable_collisions link1="left_arm_base_link" link2="left_d405_link" reason="Never"/>
+    <disable_collisions link1="left_arm_base_link" link2="left_gmsl_link" reason="Never"/>
+    <disable_collisions link1="left_arm_base_link" link2="lidar_chassis_left_link" reason="Never"/>
+    <disable_collisions link1="left_arm_base_link" link2="right_arm_base_link" reason="Never"/>
+    <disable_collisions link1="left_arm_base_link" link2="right_arm_link1" reason="Never"/>
+    <disable_collisions link1="left_arm_base_link" link2="right_arm_link2" reason="Never"/>
+    <disable_collisions link1="left_arm_base_link" link2="right_arm_link3" reason="Never"/>
+    <disable_collisions link1="left_arm_base_link" link2="right_arm_link4" reason="Never"/>
+    <disable_collisions link1="left_arm_base_link" link2="right_arm_link5" reason="Never"/>
+    <disable_collisions link1="left_arm_base_link" link2="right_arm_link6" reason="Never"/>
+    <disable_collisions link1="left_arm_base_link" link2="right_arm_link7" reason="Never"/>
+    <disable_collisions link1="left_arm_base_link" link2="right_d405_link" reason="Never"/>
+    <disable_collisions link1="left_arm_base_link" link2="right_gmsl_link" reason="Never"/>
+    <disable_collisions link1="left_arm_base_link" link2="steer_motor_link1" reason="Never"/>
+    <disable_collisions link1="left_arm_base_link" link2="steer_motor_link2" reason="Never"/>
+    <disable_collisions link1="left_arm_base_link" link2="torso_link2" reason="Never"/>
+    <disable_collisions link1="left_arm_base_link" link2="torso_link3" reason="Never"/>
+    <disable_collisions link1="left_arm_base_link" link2="torso_link4" reason="Adjacent"/>
+    <disable_collisions link1="left_arm_base_link" link2="wheel_motor_link1" reason="Never"/>
+    <disable_collisions link1="left_arm_base_link" link2="wheel_motor_link2" reason="Never"/>
+    <disable_collisions link1="left_arm_link1" link2="left_arm_link2" reason="Adjacent"/>
+    <disable_collisions link1="left_arm_link1" link2="left_arm_link3" reason="Never"/>
+    <disable_collisions link1="left_arm_link1" link2="left_arm_link4" reason="Never"/>
+    <disable_collisions link1="left_arm_link1" link2="left_arm_link5" reason="Never"/>
+    <disable_collisions link1="left_arm_link1" link2="left_arm_link6" reason="Never"/>
+    <disable_collisions link1="left_arm_link1" link2="left_arm_link7" reason="Never"/>
+    <disable_collisions link1="left_arm_link1" link2="left_d405_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link1" link2="left_gmsl_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link1" link2="left_gripper_finger_link1" reason="Never"/>
+    <disable_collisions link1="left_arm_link1" link2="left_gripper_finger_link2" reason="Never"/>
+    <disable_collisions link1="left_arm_link1" link2="left_gripper_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link1" link2="right_arm_base_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link1" link2="right_arm_link1" reason="Never"/>
+    <disable_collisions link1="left_arm_link1" link2="right_arm_link2" reason="Never"/>
+    <disable_collisions link1="left_arm_link1" link2="right_arm_link3" reason="Never"/>
+    <disable_collisions link1="left_arm_link1" link2="right_arm_link4" reason="Never"/>
+    <disable_collisions link1="left_arm_link1" link2="right_arm_link5" reason="Never"/>
+    <disable_collisions link1="left_arm_link1" link2="right_arm_link6" reason="Never"/>
+    <disable_collisions link1="left_arm_link1" link2="right_arm_link7" reason="Never"/>
+    <disable_collisions link1="left_arm_link1" link2="right_d405_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link1" link2="right_gmsl_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link1" link2="right_gripper_finger_link1" reason="Never"/>
+    <disable_collisions link1="left_arm_link1" link2="right_gripper_finger_link2" reason="Never"/>
+    <disable_collisions link1="left_arm_link1" link2="right_gripper_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link1" link2="torso_link2" reason="Never"/>
+    <disable_collisions link1="left_arm_link1" link2="torso_link3" reason="Never"/>
+    <disable_collisions link1="left_arm_link1" link2="torso_link4" reason="Never"/>
+    <disable_collisions link1="left_arm_link2" link2="left_arm_link3" reason="Adjacent"/>
+    <disable_collisions link1="left_arm_link2" link2="left_arm_link4" reason="Never"/>
+    <disable_collisions link1="left_arm_link2" link2="left_arm_link5" reason="Never"/>
+    <disable_collisions link1="left_arm_link2" link2="left_arm_link6" reason="Never"/>
+    <disable_collisions link1="left_arm_link2" link2="left_arm_link7" reason="Never"/>
+    <disable_collisions link1="left_arm_link2" link2="left_d405_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link2" link2="left_gmsl_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link2" link2="left_gripper_finger_link1" reason="Never"/>
+    <disable_collisions link1="left_arm_link2" link2="left_gripper_finger_link2" reason="Never"/>
+    <disable_collisions link1="left_arm_link2" link2="left_gripper_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link2" link2="right_arm_base_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link2" link2="right_arm_link1" reason="Never"/>
+    <disable_collisions link1="left_arm_link2" link2="right_arm_link2" reason="Never"/>
+    <disable_collisions link1="left_arm_link2" link2="right_arm_link3" reason="Never"/>
+    <disable_collisions link1="left_arm_link2" link2="right_arm_link4" reason="Never"/>
+    <disable_collisions link1="left_arm_link2" link2="right_arm_link5" reason="Never"/>
+    <disable_collisions link1="left_arm_link2" link2="right_arm_link6" reason="Never"/>
+    <disable_collisions link1="left_arm_link2" link2="right_arm_link7" reason="Never"/>
+    <disable_collisions link1="left_arm_link2" link2="right_d405_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link2" link2="right_gmsl_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link2" link2="right_gripper_finger_link1" reason="Never"/>
+    <disable_collisions link1="left_arm_link2" link2="right_gripper_finger_link2" reason="Never"/>
+    <disable_collisions link1="left_arm_link2" link2="right_gripper_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link2" link2="torso_link2" reason="Never"/>
+    <disable_collisions link1="left_arm_link2" link2="torso_link3" reason="Never"/>
+    <disable_collisions link1="left_arm_link2" link2="torso_link4" reason="Never"/>
+    <disable_collisions link1="left_arm_link3" link2="left_arm_link4" reason="Adjacent"/>
+    <disable_collisions link1="left_arm_link3" link2="left_arm_link5" reason="Never"/>
+    <disable_collisions link1="left_arm_link3" link2="left_arm_link6" reason="Never"/>
+    <disable_collisions link1="left_arm_link3" link2="left_arm_link7" reason="Never"/>
+    <disable_collisions link1="left_arm_link3" link2="left_d405_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link3" link2="left_gmsl_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link3" link2="left_gripper_finger_link1" reason="Never"/>
+    <disable_collisions link1="left_arm_link3" link2="left_gripper_finger_link2" reason="Never"/>
+    <disable_collisions link1="left_arm_link3" link2="left_gripper_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link3" link2="right_arm_base_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link3" link2="right_arm_link1" reason="Never"/>
+    <disable_collisions link1="left_arm_link3" link2="right_arm_link2" reason="Never"/>
+    <disable_collisions link1="left_arm_link3" link2="right_arm_link3" reason="Never"/>
+    <disable_collisions link1="left_arm_link3" link2="right_arm_link4" reason="Never"/>
+    <disable_collisions link1="left_arm_link3" link2="right_arm_link5" reason="Never"/>
+    <disable_collisions link1="left_arm_link3" link2="right_arm_link6" reason="Never"/>
+    <disable_collisions link1="left_arm_link3" link2="right_arm_link7" reason="Never"/>
+    <disable_collisions link1="left_arm_link3" link2="right_d405_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link3" link2="right_gmsl_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link3" link2="right_gripper_finger_link1" reason="Never"/>
+    <disable_collisions link1="left_arm_link3" link2="right_gripper_finger_link2" reason="Never"/>
+    <disable_collisions link1="left_arm_link3" link2="right_gripper_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link3" link2="torso_link3" reason="Never"/>
+    <disable_collisions link1="left_arm_link3" link2="torso_link4" reason="Never"/>
+    <disable_collisions link1="left_arm_link4" link2="left_arm_link5" reason="Adjacent"/>
+    <disable_collisions link1="left_arm_link4" link2="left_arm_link6" reason="Never"/>
+    <disable_collisions link1="left_arm_link4" link2="left_arm_link7" reason="Never"/>
+    <disable_collisions link1="left_arm_link4" link2="left_d405_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link4" link2="left_gmsl_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link4" link2="left_gripper_finger_link1" reason="Never"/>
+    <disable_collisions link1="left_arm_link4" link2="left_gripper_finger_link2" reason="Never"/>
+    <disable_collisions link1="left_arm_link4" link2="left_gripper_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link4" link2="right_arm_base_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link4" link2="right_arm_link1" reason="Never"/>
+    <disable_collisions link1="left_arm_link4" link2="right_arm_link2" reason="Never"/>
+    <disable_collisions link1="left_arm_link4" link2="right_arm_link3" reason="Never"/>
+    <disable_collisions link1="left_arm_link4" link2="right_arm_link4" reason="Never"/>
+    <disable_collisions link1="left_arm_link4" link2="right_arm_link5" reason="Never"/>
+    <disable_collisions link1="left_arm_link4" link2="right_arm_link6" reason="Never"/>
+    <disable_collisions link1="left_arm_link4" link2="right_arm_link7" reason="Never"/>
+    <disable_collisions link1="left_arm_link4" link2="right_d405_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link4" link2="right_gmsl_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link4" link2="right_gripper_finger_link1" reason="Never"/>
+    <disable_collisions link1="left_arm_link4" link2="right_gripper_finger_link2" reason="Never"/>
+    <disable_collisions link1="left_arm_link4" link2="right_gripper_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link4" link2="torso_link3" reason="Never"/>
+    <disable_collisions link1="left_arm_link5" link2="left_arm_link6" reason="Adjacent"/>
+    <disable_collisions link1="left_arm_link5" link2="left_d405_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link5" link2="left_gmsl_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link5" link2="left_gripper_finger_link1" reason="Never"/>
+    <disable_collisions link1="left_arm_link5" link2="left_gripper_finger_link2" reason="Never"/>
+    <disable_collisions link1="left_arm_link5" link2="left_gripper_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link5" link2="right_arm_base_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link5" link2="right_arm_link1" reason="Never"/>
+    <disable_collisions link1="left_arm_link5" link2="right_arm_link2" reason="Never"/>
+    <disable_collisions link1="left_arm_link5" link2="right_arm_link3" reason="Never"/>
+    <disable_collisions link1="left_arm_link5" link2="right_arm_link4" reason="Never"/>
+    <disable_collisions link1="left_arm_link5" link2="right_arm_link5" reason="Never"/>
+    <disable_collisions link1="left_arm_link5" link2="right_arm_link6" reason="Never"/>
+    <disable_collisions link1="left_arm_link5" link2="right_arm_link7" reason="Never"/>
+    <disable_collisions link1="left_arm_link5" link2="right_d405_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link5" link2="right_gmsl_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link5" link2="right_gripper_finger_link1" reason="Never"/>
+    <disable_collisions link1="left_arm_link5" link2="right_gripper_finger_link2" reason="Never"/>
+    <disable_collisions link1="left_arm_link5" link2="right_gripper_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link6" link2="left_arm_link7" reason="Adjacent"/>
+    <disable_collisions link1="left_arm_link6" link2="left_d405_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link6" link2="left_gmsl_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link6" link2="left_gripper_finger_link1" reason="Never"/>
+    <disable_collisions link1="left_arm_link6" link2="left_gripper_finger_link2" reason="Never"/>
+    <disable_collisions link1="left_arm_link6" link2="left_gripper_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link6" link2="right_arm_base_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link6" link2="right_arm_link1" reason="Never"/>
+    <disable_collisions link1="left_arm_link6" link2="right_arm_link2" reason="Never"/>
+    <disable_collisions link1="left_arm_link6" link2="right_arm_link3" reason="Never"/>
+    <disable_collisions link1="left_arm_link6" link2="right_arm_link4" reason="Never"/>
+    <disable_collisions link1="left_arm_link6" link2="right_arm_link5" reason="Never"/>
+    <disable_collisions link1="left_arm_link6" link2="right_arm_link6" reason="Never"/>
+    <disable_collisions link1="left_arm_link6" link2="right_arm_link7" reason="Never"/>
+    <disable_collisions link1="left_arm_link6" link2="right_d405_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link6" link2="right_gmsl_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link6" link2="right_gripper_finger_link1" reason="Never"/>
+    <disable_collisions link1="left_arm_link6" link2="right_gripper_finger_link2" reason="Never"/>
+    <disable_collisions link1="left_arm_link6" link2="right_gripper_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link7" link2="left_d405_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link7" link2="left_gmsl_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link7" link2="left_gripper_finger_link1" reason="Never"/>
+    <disable_collisions link1="left_arm_link7" link2="left_gripper_finger_link2" reason="Never"/>
+    <disable_collisions link1="left_arm_link7" link2="left_gripper_link" reason="Adjacent"/>
+    <disable_collisions link1="left_arm_link7" link2="right_arm_base_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link7" link2="right_arm_link1" reason="Never"/>
+    <disable_collisions link1="left_arm_link7" link2="right_arm_link2" reason="Never"/>
+    <disable_collisions link1="left_arm_link7" link2="right_arm_link3" reason="Never"/>
+    <disable_collisions link1="left_arm_link7" link2="right_arm_link4" reason="Never"/>
+    <disable_collisions link1="left_arm_link7" link2="right_arm_link5" reason="Never"/>
+    <disable_collisions link1="left_arm_link7" link2="right_arm_link6" reason="Never"/>
+    <disable_collisions link1="left_arm_link7" link2="right_arm_link7" reason="Never"/>
+    <disable_collisions link1="left_arm_link7" link2="right_d405_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link7" link2="right_gmsl_link" reason="Never"/>
+    <disable_collisions link1="left_arm_link7" link2="right_gripper_finger_link1" reason="Never"/>
+    <disable_collisions link1="left_arm_link7" link2="right_gripper_finger_link2" reason="Never"/>
+    <disable_collisions link1="left_arm_link7" link2="right_gripper_link" reason="Never"/>
+    <disable_collisions link1="left_d405_link" link2="left_gmsl_link" reason="Default"/>
+    <disable_collisions link1="left_d405_link" link2="left_gripper_finger_link1" reason="Never"/>
+    <disable_collisions link1="left_d405_link" link2="left_gripper_finger_link2" reason="Never"/>
+    <disable_collisions link1="left_d405_link" link2="left_gripper_link" reason="Adjacent"/>
+    <disable_collisions link1="left_d405_link" link2="lidar_chassis_left_link" reason="Never"/>
+    <disable_collisions link1="left_d405_link" link2="right_arm_base_link" reason="Never"/>
+    <disable_collisions link1="left_d405_link" link2="right_arm_link1" reason="Never"/>
+    <disable_collisions link1="left_d405_link" link2="right_arm_link2" reason="Never"/>
+    <disable_collisions link1="left_d405_link" link2="right_arm_link3" reason="Never"/>
+    <disable_collisions link1="left_d405_link" link2="right_arm_link4" reason="Never"/>
+    <disable_collisions link1="left_d405_link" link2="right_arm_link5" reason="Never"/>
+    <disable_collisions link1="left_d405_link" link2="right_arm_link6" reason="Never"/>
+    <disable_collisions link1="left_d405_link" link2="right_arm_link7" reason="Never"/>
+    <disable_collisions link1="left_d405_link" link2="right_d405_link" reason="Never"/>
+    <disable_collisions link1="left_d405_link" link2="right_gmsl_link" reason="Never"/>
+    <disable_collisions link1="left_d405_link" link2="right_gripper_finger_link1" reason="Never"/>
+    <disable_collisions link1="left_d405_link" link2="right_gripper_finger_link2" reason="Never"/>
+    <disable_collisions link1="left_d405_link" link2="right_gripper_link" reason="Never"/>
+    <disable_collisions link1="left_gmsl_link" link2="left_gripper_finger_link1" reason="Never"/>
+    <disable_collisions link1="left_gmsl_link" link2="left_gripper_finger_link2" reason="Never"/>
+    <disable_collisions link1="left_gmsl_link" link2="left_gripper_link" reason="Adjacent"/>
+    <disable_collisions link1="left_gmsl_link" link2="lidar_chassis_left_link" reason="Never"/>
+    <disable_collisions link1="left_gmsl_link" link2="right_arm_base_link" reason="Never"/>
+    <disable_collisions link1="left_gmsl_link" link2="right_arm_link1" reason="Never"/>
+    <disable_collisions link1="left_gmsl_link" link2="right_arm_link2" reason="Never"/>
+    <disable_collisions link1="left_gmsl_link" link2="right_arm_link3" reason="Never"/>
+    <disable_collisions link1="left_gmsl_link" link2="right_arm_link4" reason="Never"/>
+    <disable_collisions link1="left_gmsl_link" link2="right_arm_link5" reason="Never"/>
+    <disable_collisions link1="left_gmsl_link" link2="right_arm_link6" reason="Never"/>
+    <disable_collisions link1="left_gmsl_link" link2="right_arm_link7" reason="Never"/>
+    <disable_collisions link1="left_gmsl_link" link2="right_d405_link" reason="Never"/>
+    <disable_collisions link1="left_gmsl_link" link2="right_gmsl_link" reason="Never"/>
+    <disable_collisions link1="left_gmsl_link" link2="right_gripper_finger_link1" reason="Never"/>
+    <disable_collisions link1="left_gmsl_link" link2="right_gripper_finger_link2" reason="Never"/>
+    <disable_collisions link1="left_gmsl_link" link2="right_gripper_link" reason="Never"/>
+    <disable_collisions link1="left_gripper_finger_link1" link2="left_gripper_finger_link2" reason="Default"/>
+    <disable_collisions link1="left_gripper_finger_link1" link2="left_gripper_link" reason="Adjacent"/>
+    <disable_collisions link1="left_gripper_finger_link1" link2="right_arm_link1" reason="Never"/>
+    <disable_collisions link1="left_gripper_finger_link1" link2="right_arm_link2" reason="Never"/>
+    <disable_collisions link1="left_gripper_finger_link1" link2="right_arm_link3" reason="Never"/>
+    <disable_collisions link1="left_gripper_finger_link1" link2="right_arm_link4" reason="Never"/>
+    <disable_collisions link1="left_gripper_finger_link1" link2="right_arm_link5" reason="Never"/>
+    <disable_collisions link1="left_gripper_finger_link1" link2="right_arm_link6" reason="Never"/>
+    <disable_collisions link1="left_gripper_finger_link1" link2="right_arm_link7" reason="Never"/>
+    <disable_collisions link1="left_gripper_finger_link1" link2="right_d405_link" reason="Never"/>
+    <disable_collisions link1="left_gripper_finger_link1" link2="right_gmsl_link" reason="Never"/>
+    <disable_collisions link1="left_gripper_finger_link1" link2="right_gripper_link" reason="Never"/>
+    <disable_collisions link1="left_gripper_finger_link2" link2="left_gripper_link" reason="Adjacent"/>
+    <disable_collisions link1="left_gripper_finger_link2" link2="right_arm_link1" reason="Never"/>
+    <disable_collisions link1="left_gripper_finger_link2" link2="right_arm_link2" reason="Never"/>
+    <disable_collisions link1="left_gripper_finger_link2" link2="right_arm_link3" reason="Never"/>
+    <disable_collisions link1="left_gripper_finger_link2" link2="right_arm_link4" reason="Never"/>
+    <disable_collisions link1="left_gripper_finger_link2" link2="right_arm_link5" reason="Never"/>
+    <disable_collisions link1="left_gripper_finger_link2" link2="right_arm_link6" reason="Never"/>
+    <disable_collisions link1="left_gripper_finger_link2" link2="right_arm_link7" reason="Never"/>
+    <disable_collisions link1="left_gripper_finger_link2" link2="right_d405_link" reason="Never"/>
+    <disable_collisions link1="left_gripper_finger_link2" link2="right_gmsl_link" reason="Never"/>
+    <disable_collisions link1="left_gripper_finger_link2" link2="right_gripper_link" reason="Never"/>
+    <disable_collisions link1="left_gripper_link" link2="right_arm_base_link" reason="Never"/>
+    <disable_collisions link1="left_gripper_link" link2="right_arm_link1" reason="Never"/>
+    <disable_collisions link1="left_gripper_link" link2="right_arm_link2" reason="Never"/>
+    <disable_collisions link1="left_gripper_link" link2="right_arm_link3" reason="Never"/>
+    <disable_collisions link1="left_gripper_link" link2="right_arm_link4" reason="Never"/>
+    <disable_collisions link1="left_gripper_link" link2="right_arm_link5" reason="Never"/>
+    <disable_collisions link1="left_gripper_link" link2="right_arm_link6" reason="Never"/>
+    <disable_collisions link1="left_gripper_link" link2="right_arm_link7" reason="Never"/>
+    <disable_collisions link1="left_gripper_link" link2="right_d405_link" reason="Never"/>
+    <disable_collisions link1="left_gripper_link" link2="right_gmsl_link" reason="Never"/>
+    <disable_collisions link1="left_gripper_link" link2="right_gripper_finger_link2" reason="Never"/>
+    <disable_collisions link1="left_gripper_link" link2="right_gripper_link" reason="Never"/>
+    <disable_collisions link1="lidar_chassis_left_link" link2="right_arm_base_link" reason="Never"/>
+    <disable_collisions link1="lidar_chassis_left_link" link2="right_d405_link" reason="Never"/>
+    <disable_collisions link1="lidar_chassis_left_link" link2="right_gmsl_link" reason="Never"/>
+    <disable_collisions link1="lidar_chassis_left_link" link2="steer_motor_link1" reason="Never"/>
+    <disable_collisions link1="lidar_chassis_left_link" link2="steer_motor_link2" reason="Never"/>
+    <disable_collisions link1="lidar_chassis_left_link" link2="steer_motor_link3" reason="Never"/>
+    <disable_collisions link1="lidar_chassis_left_link" link2="torso_link1" reason="Never"/>
+    <disable_collisions link1="lidar_chassis_left_link" link2="torso_link2" reason="Never"/>
+    <disable_collisions link1="lidar_chassis_left_link" link2="torso_link3" reason="Never"/>
+    <disable_collisions link1="lidar_chassis_left_link" link2="wheel_motor_link1" reason="Never"/>
+    <disable_collisions link1="lidar_chassis_left_link" link2="wheel_motor_link2" reason="Never"/>
+    <disable_collisions link1="lidar_chassis_left_link" link2="wheel_motor_link3" reason="Never"/>
+    <disable_collisions link1="right_arm_base_link" link2="right_arm_link1" reason="Adjacent"/>
+    <disable_collisions link1="right_arm_base_link" link2="right_arm_link2" reason="Never"/>
+    <disable_collisions link1="right_arm_base_link" link2="right_arm_link3" reason="Never"/>
+    <disable_collisions link1="right_arm_base_link" link2="right_arm_link4" reason="Never"/>
+    <disable_collisions link1="right_arm_base_link" link2="right_arm_link5" reason="Never"/>
+    <disable_collisions link1="right_arm_base_link" link2="right_arm_link6" reason="Never"/>
+    <disable_collisions link1="right_arm_base_link" link2="right_arm_link7" reason="Never"/>
+    <disable_collisions link1="right_arm_base_link" link2="right_gmsl_link" reason="Never"/>
+    <disable_collisions link1="right_arm_base_link" link2="right_gripper_finger_link1" reason="Never"/>
+    <disable_collisions link1="right_arm_base_link" link2="right_gripper_finger_link2" reason="Never"/>
+    <disable_collisions link1="right_arm_base_link" link2="right_gripper_link" reason="Never"/>
+    <disable_collisions link1="right_arm_base_link" link2="steer_motor_link1" reason="Never"/>
+    <disable_collisions link1="right_arm_base_link" link2="steer_motor_link2" reason="Never"/>
+    <disable_collisions link1="right_arm_base_link" link2="torso_link2" reason="Never"/>
+    <disable_collisions link1="right_arm_base_link" link2="torso_link3" reason="Never"/>
+    <disable_collisions link1="right_arm_base_link" link2="torso_link4" reason="Adjacent"/>
+    <disable_collisions link1="right_arm_base_link" link2="wheel_motor_link1" reason="Never"/>
+    <disable_collisions link1="right_arm_base_link" link2="wheel_motor_link2" reason="Never"/>
+    <disable_collisions link1="right_arm_link1" link2="right_arm_link2" reason="Adjacent"/>
+    <disable_collisions link1="right_arm_link1" link2="right_arm_link3" reason="Never"/>
+    <disable_collisions link1="right_arm_link1" link2="right_arm_link4" reason="Never"/>
+    <disable_collisions link1="right_arm_link1" link2="right_arm_link5" reason="Never"/>
+    <disable_collisions link1="right_arm_link1" link2="right_arm_link6" reason="Never"/>
+    <disable_collisions link1="right_arm_link1" link2="right_arm_link7" reason="Never"/>
+    <disable_collisions link1="right_arm_link1" link2="right_d405_link" reason="Never"/>
+    <disable_collisions link1="right_arm_link1" link2="right_gmsl_link" reason="Never"/>
+    <disable_collisions link1="right_arm_link1" link2="right_gripper_finger_link1" reason="Never"/>
+    <disable_collisions link1="right_arm_link1" link2="right_gripper_finger_link2" reason="Never"/>
+    <disable_collisions link1="right_arm_link1" link2="right_gripper_link" reason="Never"/>
+    <disable_collisions link1="right_arm_link1" link2="torso_link2" reason="Never"/>
+    <disable_collisions link1="right_arm_link1" link2="torso_link3" reason="Never"/>
+    <disable_collisions link1="right_arm_link1" link2="torso_link4" reason="Never"/>
+    <disable_collisions link1="right_arm_link2" link2="right_arm_link3" reason="Adjacent"/>
+    <disable_collisions link1="right_arm_link2" link2="right_arm_link4" reason="Never"/>
+    <disable_collisions link1="right_arm_link2" link2="right_arm_link5" reason="Never"/>
+    <disable_collisions link1="right_arm_link2" link2="right_arm_link6" reason="Never"/>
+    <disable_collisions link1="right_arm_link2" link2="right_arm_link7" reason="Never"/>
+    <disable_collisions link1="right_arm_link2" link2="right_d405_link" reason="Never"/>
+    <disable_collisions link1="right_arm_link2" link2="right_gmsl_link" reason="Never"/>
+    <disable_collisions link1="right_arm_link2" link2="right_gripper_finger_link1" reason="Never"/>
+    <disable_collisions link1="right_arm_link2" link2="right_gripper_finger_link2" reason="Never"/>
+    <disable_collisions link1="right_arm_link2" link2="right_gripper_link" reason="Never"/>
+    <disable_collisions link1="right_arm_link2" link2="torso_link2" reason="Never"/>
+    <disable_collisions link1="right_arm_link2" link2="torso_link3" reason="Never"/>
+    <disable_collisions link1="right_arm_link2" link2="torso_link4" reason="Never"/>
+    <disable_collisions link1="right_arm_link3" link2="right_arm_link4" reason="Adjacent"/>
+    <disable_collisions link1="right_arm_link3" link2="right_arm_link5" reason="Never"/>
+    <disable_collisions link1="right_arm_link3" link2="right_arm_link6" reason="Never"/>
+    <disable_collisions link1="right_arm_link3" link2="right_arm_link7" reason="Never"/>
+    <disable_collisions link1="right_arm_link3" link2="right_d405_link" reason="Never"/>
+    <disable_collisions link1="right_arm_link3" link2="right_gmsl_link" reason="Never"/>
+    <disable_collisions link1="right_arm_link3" link2="right_gripper_finger_link1" reason="Never"/>
+    <disable_collisions link1="right_arm_link3" link2="right_gripper_finger_link2" reason="Never"/>
+    <disable_collisions link1="right_arm_link3" link2="right_gripper_link" reason="Never"/>
+    <disable_collisions link1="right_arm_link3" link2="torso_link3" reason="Never"/>
+    <disable_collisions link1="right_arm_link3" link2="torso_link4" reason="Never"/>
+    <disable_collisions link1="right_arm_link4" link2="right_arm_link5" reason="Adjacent"/>
+    <disable_collisions link1="right_arm_link4" link2="right_arm_link6" reason="Never"/>
+    <disable_collisions link1="right_arm_link4" link2="right_arm_link7" reason="Never"/>
+    <disable_collisions link1="right_arm_link4" link2="right_d405_link" reason="Never"/>
+    <disable_collisions link1="right_arm_link4" link2="right_gmsl_link" reason="Never"/>
+    <disable_collisions link1="right_arm_link4" link2="right_gripper_finger_link1" reason="Never"/>
+    <disable_collisions link1="right_arm_link4" link2="right_gripper_finger_link2" reason="Never"/>
+    <disable_collisions link1="right_arm_link4" link2="right_gripper_link" reason="Never"/>
+    <disable_collisions link1="right_arm_link4" link2="torso_link3" reason="Never"/>
+    <disable_collisions link1="right_arm_link4" link2="torso_link4" reason="Never"/>
+    <disable_collisions link1="right_arm_link5" link2="right_arm_link6" reason="Adjacent"/>
+    <disable_collisions link1="right_arm_link5" link2="right_d405_link" reason="Never"/>
+    <disable_collisions link1="right_arm_link5" link2="right_gmsl_link" reason="Never"/>
+    <disable_collisions link1="right_arm_link5" link2="right_gripper_finger_link1" reason="Never"/>
+    <disable_collisions link1="right_arm_link5" link2="right_gripper_finger_link2" reason="Never"/>
+    <disable_collisions link1="right_arm_link5" link2="right_gripper_link" reason="Never"/>
+    <disable_collisions link1="right_arm_link6" link2="right_arm_link7" reason="Adjacent"/>
+    <disable_collisions link1="right_arm_link6" link2="right_d405_link" reason="Never"/>
+    <disable_collisions link1="right_arm_link6" link2="right_gmsl_link" reason="Never"/>
+    <disable_collisions link1="right_arm_link6" link2="right_gripper_finger_link1" reason="Never"/>
+    <disable_collisions link1="right_arm_link6" link2="right_gripper_finger_link2" reason="Never"/>
+    <disable_collisions link1="right_arm_link6" link2="right_gripper_link" reason="Never"/>
+    <disable_collisions link1="right_arm_link7" link2="right_d405_link" reason="Never"/>
+    <disable_collisions link1="right_arm_link7" link2="right_gmsl_link" reason="Never"/>
+    <disable_collisions link1="right_arm_link7" link2="right_gripper_finger_link1" reason="Never"/>
+    <disable_collisions link1="right_arm_link7" link2="right_gripper_finger_link2" reason="Never"/>
+    <disable_collisions link1="right_arm_link7" link2="right_gripper_link" reason="Adjacent"/>
+    <disable_collisions link1="right_d405_link" link2="right_gmsl_link" reason="Default"/>
+    <disable_collisions link1="right_d405_link" link2="right_gripper_finger_link1" reason="Never"/>
+    <disable_collisions link1="right_d405_link" link2="right_gripper_finger_link2" reason="Never"/>
+    <disable_collisions link1="right_d405_link" link2="right_gripper_link" reason="Adjacent"/>
+    <disable_collisions link1="right_gmsl_link" link2="right_gripper_finger_link1" reason="Never"/>
+    <disable_collisions link1="right_gmsl_link" link2="right_gripper_finger_link2" reason="Never"/>
+    <disable_collisions link1="right_gmsl_link" link2="right_gripper_link" reason="Adjacent"/>
+    <disable_collisions link1="right_gripper_finger_link1" link2="right_gripper_finger_link2" reason="Default"/>
+    <disable_collisions link1="right_gripper_finger_link1" link2="right_gripper_link" reason="Adjacent"/>
+    <disable_collisions link1="right_gripper_finger_link2" link2="right_gripper_link" reason="Adjacent"/>
+    <disable_collisions link1="steer_motor_link1" link2="steer_motor_link2" reason="Never"/>
+    <disable_collisions link1="steer_motor_link1" link2="steer_motor_link3" reason="Never"/>
+    <disable_collisions link1="steer_motor_link1" link2="torso_link1" reason="Never"/>
+    <disable_collisions link1="steer_motor_link1" link2="torso_link2" reason="Never"/>
+    <disable_collisions link1="steer_motor_link1" link2="torso_link3" reason="Never"/>
+    <disable_collisions link1="steer_motor_link1" link2="torso_link4" reason="Never"/>
+    <disable_collisions link1="steer_motor_link1" link2="wheel_motor_link1" reason="Adjacent"/>
+    <disable_collisions link1="steer_motor_link1" link2="wheel_motor_link2" reason="Never"/>
+    <disable_collisions link1="steer_motor_link1" link2="wheel_motor_link3" reason="Never"/>
+    <disable_collisions link1="steer_motor_link2" link2="steer_motor_link3" reason="Never"/>
+    <disable_collisions link1="steer_motor_link2" link2="torso_link1" reason="Never"/>
+    <disable_collisions link1="steer_motor_link2" link2="torso_link2" reason="Never"/>
+    <disable_collisions link1="steer_motor_link2" link2="torso_link3" reason="Never"/>
+    <disable_collisions link1="steer_motor_link2" link2="torso_link4" reason="Never"/>
+    <disable_collisions link1="steer_motor_link2" link2="wheel_motor_link1" reason="Never"/>
+    <disable_collisions link1="steer_motor_link2" link2="wheel_motor_link2" reason="Adjacent"/>
+    <disable_collisions link1="steer_motor_link2" link2="wheel_motor_link3" reason="Never"/>
+    <disable_collisions link1="steer_motor_link3" link2="torso_link1" reason="Never"/>
+    <disable_collisions link1="steer_motor_link3" link2="wheel_motor_link1" reason="Never"/>
+    <disable_collisions link1="steer_motor_link3" link2="wheel_motor_link2" reason="Never"/>
+    <disable_collisions link1="steer_motor_link3" link2="wheel_motor_link3" reason="Adjacent"/>
+    <disable_collisions link1="torso_link1" link2="torso_link2" reason="Adjacent"/>
+    <disable_collisions link1="torso_link1" link2="torso_link3" reason="Never"/>
+    <disable_collisions link1="torso_link1" link2="wheel_motor_link1" reason="Never"/>
+    <disable_collisions link1="torso_link1" link2="wheel_motor_link2" reason="Never"/>
+    <disable_collisions link1="torso_link1" link2="wheel_motor_link3" reason="Never"/>
+    <disable_collisions link1="torso_link2" link2="torso_link3" reason="Adjacent"/>
+    <disable_collisions link1="torso_link2" link2="torso_link4" reason="Never"/>
+    <disable_collisions link1="torso_link2" link2="wheel_motor_link1" reason="Never"/>
+    <disable_collisions link1="torso_link2" link2="wheel_motor_link2" reason="Never"/>
+    <disable_collisions link1="torso_link3" link2="torso_link4" reason="Adjacent"/>
+    <disable_collisions link1="torso_link3" link2="wheel_motor_link1" reason="Never"/>
+    <disable_collisions link1="torso_link3" link2="wheel_motor_link2" reason="Never"/>
+    <disable_collisions link1="torso_link4" link2="wheel_motor_link1" reason="Never"/>
+    <disable_collisions link1="torso_link4" link2="wheel_motor_link2" reason="Never"/>
+    <disable_collisions link1="wheel_motor_link1" link2="wheel_motor_link2" reason="Never"/>
+    <disable_collisions link1="wheel_motor_link1" link2="wheel_motor_link3" reason="Never"/>
+    <disable_collisions link1="wheel_motor_link2" link2="wheel_motor_link3" reason="Never"/>
+</robot>

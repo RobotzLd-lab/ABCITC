@@ -1,0 +1,3 @@
+# 不添加物体；不清空已有场景。
+frame_id: base_footprint
+objects: []
