@@ -46,7 +46,7 @@ const EN = {
     ['Within the time budget, grow a tree from each endpoint and try to connect them.','On success, pass the verified path to graph search as the incumbent. Search continues for a lower-cost path.','On timeout, reuse spatially separated branches of both trees. Each retained node keeps its full chain of ancestors for later search.'],
     ['The first batch uses base sampling throughout. Squares show accepted samples. Local regions have yet to form.','Forward search verifies connections from the start. When an edge is blocked, its verified source is saved as a seed.','In batch 2, rank reachable candidates by newest batch first, then by reverse estimate. The example picks A and takes B from the seed archive.'],
     ['Once the regions produce samples, search records feedback. At a later batch boundary, settle samples used by forward search.','Mature feedback updates regional quality.','A sample without a forward opportunity remains pending.'],
-    ['Review two accepted trials for each center.','Both sides have settled. Compare their mean rewards.','The candidate wins and passes the separation check. Move the center.'],
+    ['Review two accepted trials for each center.','Both sides have settled. Compare their mean rewards.','The candidate earns a higher mean reward and passes the separation check. Move the center to the candidate.'],
     ['Region B reaches its stagnation limit.','Select a valid, separated seed from the archive.','Restart B at the new seed. Existing graph states remain in place.'],
     ['Reserve base coverage, then schedule matched trials.','Recruit regions by quality and remaining capacity.','The slots are assigned. New spatial samples have yet to be drawn.'],
     ['Draw valid, distinct states one slot at a time.','Record each actual origin. Keep a partial batch pending.','Insert the full batch and resume forward validation.']
@@ -404,53 +404,40 @@ function widget(ctx,tr,stage,time){
     row(y+99,stage===5?tr.slots:tr.accepted,stage===5?'20':n+' / 20',n===20?C.teal:C.ink);
   }
 }
-function renderPanel(ctx,time,stage,tr){
-  const x=661,y=96,w=275,h=435;rect(ctx,x,y,w,h,'#fbfaf2');
-  stroke(ctx,[x,y],[x+w,y],C.ink,2.1);stroke(ctx,[x,y+h],[x+w,y+h],C.line);
-  txt(ctx,tr.small[stage],682,y+33,17,C.muted,600);
-  if(stage>=3&&stage<=5)bee(ctx,899,y+80,time,stage);
-  else {dot(ctx,[906,y+75],13,null,C.teal);dot(ctx,[906,y+75],4.4,C.teal);}
-  txt(ctx,tr.roles[stage],682,y+86,tr===EN?23:30,C.ink,650);
-  const phase=filmPhase(stage,time);
-  wrapped(ctx,tr.body[stage][phase],682,y+123,233,tr===EN?17:19,tr===EN?21:27,C.ink);
+export function phaseText(lang,stage,part){
+  return (lang==='zh'?ZH:EN).body[stage][part];
+}
+
+export function renderStats(ctx,time,stage,lang){
+  const tr=lang==='zh'?ZH:EN;
+  ctx.setTransform(2,0,0,2,0,0);
+  ctx.clearRect(0,0,260,148);
+  const offset=stage===0?(time>=timeoutExampleAt?-22:time>=connectionSuccessAt?4:-3):stage===1?-5:stage>=5?32:38;
+  ctx.translate(-671,offset-302);
   widget(ctx,tr,stage,time);
-  let info=stage===2?tr.quality:tr.mark, badgeColor='#526253';
-  if(stage===0&&time>=14.5)info=tr.continueExample;
-  if(stage===6){
-    const count=Math.min(plan.length,Math.ceil(ramp(time-totalExtra,46.4,54.1)*plan.length));
-    info=tr.origin;
-    if(time-totalExtra>=54.1){info=tr.ready;badgeColor=C.teal;}
-    else if(count>0){
-      const source=plan[count-1];
-      const name=tr.legend[source==='base'?0:source==='trial'?1:2];
-      info=(tr===ZH?'第 '+count+' 点':'#'+String(count).padStart(2,'0'))+' · '+name;
-      badgeColor=source==='trial'?'#714e97':source==='guided'?'#915616':'#526253';
-    }
-  }
-  badge(ctx,682,506,info,badgeColor);
 }
 
 export function renderColonyFrame(ctx,time,{lang='zh'}={}){
   const t=clamp(Number(time)||0,0,cuts[cuts.length-1]);
   const stage=FILM_STAGES.findIndex(s=>t<s.end);
   const idx=stage<0?6:stage,tr=lang==='zh'?ZH:EN;
-  const w=ctx.canvas.width,h=ctx.canvas.height,scale=Math.min(w/960,h/600);
+  const w=ctx.canvas.width,h=ctx.canvas.height,scale=Math.min(w/666,h/600);
   ctx.save();ctx.setTransform(1,0,0,1,0,0);rect(ctx,0,0,w,h,C.paper);
-  ctx.translate((w-960*scale)/2,(h-600*scale)/2);ctx.scale(scale,scale);
+  ctx.translate((w-666*scale)/2,(h-600*scale)/2);ctx.scale(scale,scale);
   ctx.lineCap='round';ctx.lineJoin='round';
   txt(ctx,'ABCITC*',24,29,23,C.ink,720);
-  txt(ctx,tr.mark,936,27,17,C.muted,550,'right');
-  stroke(ctx,[24,40],[936,40],C.line);
+  txt(ctx,tr.map,642,27,17,C.muted,550,'right');
+  stroke(ctx,[24,40],[642,40],C.line);
   txt(ctx,String(idx+1).padStart(2,'0'),24,78,26,C.amber,650);
   txt(ctx,tr.steps[idx],76,78,tr===EN?30:33,C.ink,650);
-  txt(ctx,tr.map,642,75,17,C.muted,550,'right');
-  drawWorld(ctx,t,idx,tr);renderPanel(ctx,t,idx,tr);
-  const keys=[[31,'base'],[174,'trial'],[333,'guided']];
-  keys.forEach(([x,s],i)=>{sourceShape(ctx,s,[x,555],4);txt(ctx,tr.legend[i],x+13,561,16,C.muted,550);});
-  txt(ctx,'S  '+tr.source+'      G  '+tr.goal,936,561,16,C.muted,550,'right');
+  if(idx>=3&&idx<=5)bee(ctx,600,69,t,idx);
+  drawWorld(ctx,t,idx,tr);
+  const keys=[[31,'base'],[163,'trial'],[328,'guided']];
+  keys.forEach(([x,s],i)=>{sourceShape(ctx,s,[x,555],4);txt(ctx,tr.legend[i],x+13,561,15,C.muted,550);});
+  txt(ctx,'S  '+tr.source+'      G  '+tr.goal,642,561,15,C.muted,550,'right');
   for(let i=0;i<7;i++){
-    const x=24+i*131.2;rect(ctx,x,582,125,4,'#d1d7c9');
-    const f=ramp(t,cuts[i],cuts[i+1]);if(f>0)rect(ctx,x,582,125*f,4,i===idx?C.amber:C.teal);
+    const x=24+i*89;rect(ctx,x,582,84,4,'#d1d7c9');
+    const f=ramp(t,cuts[i],cuts[i+1]);if(f>0)rect(ctx,x,582,84*f,4,i===idx?C.amber:C.teal);
   }
   ctx.restore();
 }

@@ -2,10 +2,10 @@
 .colony-player{overflow:hidden;border:1px solid #b5b8a6;background:#252b22;color:#fffdf1;border-radius:9px}
 .colony-player [hidden]{display:none!important}
 .colony-player button{border:0;cursor:pointer;font-family:inherit}
-.cf-screen{position:relative;aspect-ratio:8/5;background:#f6f4e8}
+.cf-screen{position:relative;aspect-ratio:666/600;background:#f6f4e8}
 .cf-screen canvas{display:block;width:100%;height:100%;object-fit:contain;cursor:pointer}
 .cf-seek{touch-action:pan-y}
-.cf-overlay{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);display:inline-flex;align-items:center;justify-content:center;min-width:88px;min-height:38px;padding:8px 14px;gap:7px;border-radius:24px;background:#242b23ed;color:#fffbea;box-shadow:0 2px 12px #26241635}
+.cf-overlay{position:absolute;left:50%;bottom:16%;transform:translateX(-50%);display:inline-flex;align-items:center;justify-content:center;min-width:88px;min-height:38px;padding:8px 14px;gap:7px;border-radius:24px;background:#242b23ed;color:#fffbea;box-shadow:0 2px 12px #26241635}
 .cf-overlay:hover{background:#151b15}
 .colony-player svg{width:17px;height:17px;flex:none}
 .cf-overlay b{font-size:13px;font-weight:600;line-height:1}
@@ -35,3 +35,15 @@
 .colony-player:fullscreen .cf-screen{width:100%;min-height:0;flex:1;background:#1c211c}
 .colony-player:fullscreen .cf-controls{padding-inline:max(14px,env(safe-area-inset-left));flex:none}
 @media(max-width:700px){.cf-controls{gap:4px;padding-inline:5px}.cf-track{min-width:42px}.cf-controls button{min-width:26px;height:36px}.cf-clock{font-size:10px}.cf-caption p{font-size:14px}.cf-speed{font-size:11px}}
+
+.cf-caption{display:grid;grid-template-columns:minmax(0,1fr) 32%;align-items:center;gap:12px;background:#eeeee3;padding:12px;min-height:clamp(126px,10vw,158px)}
+.cf-stats{display:block;width:100%;border-left:1px solid #c4c8b9}
+.cf-copy{min-width:0}
+.cf-caption strong{font-size:clamp(15px,1.13vw,19px)}
+.cf-caption p{font-size:clamp(13px,.98vw,16px);line-height:1.43}
+.colony-player:fullscreen .cf-caption{flex:none;min-height:0;grid-template-columns:1fr 185px;padding:8px 4vw}
+@media(max-width:560px){
+  .cf-caption,.colony-player:fullscreen .cf-caption{grid-template-columns:1fr;gap:5px}
+  .cf-stats{width:176px;justify-self:center;border:0}
+}
+@media(max-height:480px){.colony-player:fullscreen .cf-caption{display:none}}

@@ -1,28 +1,8 @@
-import {FILM_STAGES,filmPhase,renderColonyFrame} from './colony-film.js';
+import {FILM_STAGES,filmPhase,phaseText,renderStats,renderColonyFrame} from './colony-film.js';
 
 const titles = {
   zh: ['初始化与连接','从首批样本建立区域','结算已有反馈','雇佣蜂比较中心','侦察蜂替换停滞区域','观察蜂分配名额','逐槽撒点并接入搜索'],
   en: ['Initialize and connect','Establish regions from the first batch','Settle eligible feedback','Employed bees compare centers','Scouts replace a stagnant region','Onlookers allocate slots','Draw points and resume search'],
-};
-const notes = {
-  zh: [
-    '限时从起点和目标尝试连接。成功时交给图搜索继续优化已验证路径。超时未连通且启用复用时，从两棵树保留空间上有间隔、祖先链完整的分支。',
-    '第一批全部用于基础采样。前向搜索验证从起点到样本的连接。进入第二批后，示例用已验证可达点建立 A，用种子档案中的点建立 B。',
-    '到批次边界，只结算已获前向搜索使用机会的旧样本。尚未用到的样本继续等待。',
-    '雇佣蜂比较旧中心与候选中心。两侧的等额试验都有反馈后，再决定保留哪个中心。',
-    '区域达到停滞阈值后，侦察蜂寻找合格种子。新种子改变未来的采样区域，图中的已有节点留在原位。',
-    '观察蜂根据区域质量和剩余容量，逐个分配局部采样名额。彩色名额先确定接下来去哪里取样。',
-    '按名额逐颗接纳基础点、雇佣蜂试验点与观察蜂局部点。整批填满后加入图，搜索继续。',
-  ],
-  en: [
-    'Try to connect the start and goal within a time budget. On success, optimize from the verified path. On timeout, reuse spatially separated, ancestor-complete branches of both trees when reuse is enabled.',
-    'The first batch uses base sampling throughout. Forward search verifies connections from the start. In batch 2, this example establishes A from a verified reachable state and B from an archived seed.',
-    'At the batch boundary, settle older samples that forward search has used. Unused samples keep waiting.',
-    'Employed bees compare the incumbent and its candidate after equal quotas on both sides have returned feedback.',
-    'When a region stagnates, a scout looks for an admissible seed. The replacement moves future sampling to a new region. Existing graph vertices stay in place.',
-    'Onlookers assign local slots one at a time using region quality and remaining capacity. The slots identify where later proposals will be drawn.',
-    'Fill the batch with accepted base, employed-trial and onlooker-local points. When the batch is full, add it to the graph and resume search.',
-  ],
 };
 const labels = {
   zh:{play:'播放',pause:'暂停',replay:'重播',prev:'上一阶段',next:'下一阶段',seek:'影片进度',expand:'全屏播放',shrink:'退出全屏',speed:'播放速度',error:'影片未能载入。',open:'单独打开影片'},
@@ -45,7 +25,7 @@ export const chapterTitle = index => titles[language()][index];
 
 export function createFilmPlayer(host,{method=false,onChapterChange}={}) {
   host.innerHTML = `<div class="colony-player">
-    <div class="cf-screen"><canvas class="cf-frame" width="960" height="600" role="img"></canvas>
+    <div class="cf-screen"><canvas class="cf-frame" width="1332" height="1200" role="img"></canvas>
       <button type="button" class="cf-overlay">${icon('play')}<b></b></button>
       <div class="cf-error" hidden><span></span> <a target="_blank" rel="noopener"></a></div>
     </div>
@@ -54,15 +34,16 @@ export function createFilmPlayer(host,{method=false,onChapterChange}={}) {
         <button type="button" class="cf-play"></button><button type="button" class="cf-next">${icon('next')}</button></div>
       <div class="cf-track"><div aria-hidden="true" class="cf-ticks">${FILM_STAGES.slice(1).map(s=>'<i style="left:'+s.start/duration*100+'%"></i>').join('')}</div>
         <input type="range" min="0" max="${duration}" step="0.05" value="0" class="cf-seek"></div>
-      <output class="cf-clock"></output><button type="button" class="cf-speed">1×</button><button type="button" class="cf-expand"></button>
+      <output class="cf-clock"></output><button type="button" class="cf-speed">2×</button><button type="button" class="cf-expand"></button>
     </div>
-    </div><div class="cf-caption"><strong></strong><p></p></div>`;
+    <div class="cf-caption"><div class="cf-copy"><strong></strong><p></p></div><canvas class="cf-stats" width="520" height="296" aria-hidden="true"></canvas></div></div>`;
   const find = selector=>host.querySelector(selector);
   const shell=find('.colony-player'),canvas=find('.cf-frame'),overlay=find('.cf-overlay'),play=find('.cf-play'),range=find('.cf-seek');
   const prev=find('.cf-prev'),next=find('.cf-next'),speed=find('.cf-speed'),expand=find('.cf-expand');
   const ctx=canvas.getContext('2d',{alpha:false});
+  const stats=find('.cf-stats').getContext('2d');
   let pointer=null,resumeAfterScrub=false;
-  let lang=language(),stage=-1,lastProgress=-1,position=0,running=false,rate=1,lastClock='',raf=0;
+  let lang=language(),stage=-1,lastProgress=-1,position=0,running=false,rate=2,lastClock='',raf=0;
   let lastTick=null,lastFrame=-1;
   function label(el,name){el.setAttribute('aria-label',name);el.title=name;}
   function controls(){
@@ -90,10 +71,11 @@ export function createFilmPlayer(host,{method=false,onChapterChange}={}) {
     const idx=FILM_STAGES.findLastIndex(s=>s.start<=t);
     const changed=stage!==idx||force;
     const part=filmPhase(idx,t);
+    if(changed||part!==lastProgress) find('.cf-caption p').textContent=phaseText(lang,idx,part);
+    if(stats)renderStats(stats,t,idx,lang);
     if(changed){
       stage=idx;
       find('.cf-caption strong').textContent=titles[lang][idx];
-      find('.cf-caption p').textContent=notes[lang][idx];
       canvas.setAttribute('aria-label','ABCITC* · '+titles[lang][idx]);
       prev.disabled=idx===0;next.disabled=idx===FILM_STAGES.length-1;
       onChapterChange?.(idx);

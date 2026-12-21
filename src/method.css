@@ -75,16 +75,17 @@
 @media(min-width:1160px){
   #method .bma{width:calc(100% - clamp(48px,5vw,96px));max-width:1690px}
   .bma .bma-layout{
-    --ma-panel-height:clamp(565px,49vw,765px);
+    align-items:stretch;
     grid-template-areas:"flow player code";
     grid-template-columns:minmax(260px,.9fr) minmax(410px,1.48fr) minmax(275px,.95fr);
     gap:clamp(14px,1.3vw,24px)
   }
   .bma .bma-detail{display:contents}
-  .bma :is(.bma-flow,.bma-player,.bma-algorithm){height:var(--ma-panel-height);box-sizing:border-box}
+  .bma :is(.bma-flow,.bma-player,.bma-algorithm){min-height:0;box-sizing:border-box}
+  .bma :is(.bma-flow,.bma-algorithm){height:0;min-height:100%}
   .bma .bma-flow{display:flex;flex-direction:column}
   .bma .bma-chart{flex:1;min-height:0;overflow:auto;scrollbar-color:#a7ae99 transparent;scrollbar-width:thin;scrollbar-gutter:stable}
-  .bma .bma-player{grid-area:player;display:flex;flex-direction:column;justify-content:center;padding:clamp(9px,1vw,16px);border:1px solid var(--ma-rule);background:#eeeee3}
+  .bma .bma-player{grid-area:player;display:flex;flex-direction:column;justify-content:flex-start;padding:0;border:0;background:#eeeee3}
   .bma .bma-algorithm{grid-area:code}
   .bma .bma-codebook{flex:1;max-height:none}
   .bma .bma-code code{font-size:.81rem}
