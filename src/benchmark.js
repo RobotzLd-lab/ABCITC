@@ -1,4 +1,4 @@
-import data from '../assets/benchmark/series.js';
+import data from '../assets/benchmark/series.js?v=abcitc1';
 
 export function initBenchmark(){
   const root=document.getElementById('benchmark');
