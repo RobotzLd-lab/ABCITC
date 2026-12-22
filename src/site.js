@@ -150,7 +150,7 @@ function setLanguage(lang) {
   window.siteLang = lang;
   root.lang = lang === 'zh' ? 'zh-CN' : 'en';
   for (const el of document.querySelectorAll('[data-en][data-zh]')) el.textContent = el.dataset[lang];
-  document.querySelector('#lang-label').textContent = tx('中文','EN');
+  langButton.title = tx('切换为中文','Switch to English');
   langButton.setAttribute('aria-label',tx('切换为中文','Switch to English'));
   document.querySelector('#site-nav').setAttribute('aria-label',tx('Sections','网站导航'));
   menu.setAttribute('aria-label',tx('Navigation menu','导航菜单'));
