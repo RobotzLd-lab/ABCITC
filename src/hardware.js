@@ -6,19 +6,19 @@ const offsets = [36, 989, 1940, 2892];
 const platforms = {
   r1pro: {
     name: "Galaxea R1 Pro", short: "R1 Pro", dimension: 18, budget: 3,
-    rates: [18, 44, 54, 92],
+    rates: [18, 44, 54, 92], medians: [54.32, 53.80, 50.43, 31.50],
     title: ["Cabinet shelf", "柜格取放"],
     description: ["Both arms retrieve objects from two lower compartments and place them on the top shelf.", "双臂从两个不同高度的下层隔间取物，再放入最上层柜格。"],
   },
   g1: {
     name: "Unitree G1", short: "G1", dimension: 14, budget: 2,
-    rates: [82, 76, 90, 100],
+    rates: [82, 76, 90, 100], medians: [49.95, 52.18, 49.65, 24.92],
     title: ["Display gap", "屏间取物"],
     description: ["The grippers reach behind two displays, then withdraw the objects through the narrow opening.", "夹爪伸入两块显示屏后方抓取物体，再经夹缝撤出。"],
   },
   agilex_dual_arm: {
     name: "AgileX Dual-Arm", short: "AgileX Dual-Arm", dimension: 12, budget: 2,
-    rates: [36, 58, 72, 90],
+    rates: [36, 58, 72, 90], medians: [26.09, 24.91, 23.55, 16.76],
     title: ["Loading box", "半开箱装载"],
     description: ["Both arms load objects into a box through the opening beneath a lid held at 40°.", "双臂越过箱沿，将两个物体放入开盖角度为 40° 的实验箱。"],
   },
@@ -33,9 +33,10 @@ const words = {
   all: ["Four-up", "四屏并排"], single: ["Single view", "单列特写"],
   play: ["Play", "播放"], pause: ["Pause", "暂停"], scrub: ["Video position", "视频进度"],
   planner: ["Select a planner", "选择规划器"],
-  evidence: ["Planning success", "规划成功率"],
-  rate: ["Success rate", "成功率"],
+  evidence: ["Planning results", "规划结果"], cost: ["Solution cost", "解代价"],
+  rate: ["Success rate", "成功率"], median: ["median cost", "代价中位数"],
   successful: ["successful plans", "成功规划"],
+  approxMedian: ["median read from figure", "据原图估读的中位数"],
   trials: ["50 planning trials per planner", "每种规划器进行 50 次规划试验"],
   figure: ["Open full figure", "查看完整图表"],
   display: ["Playback layout", "播放布局"], metric: ["Result metric", "结果指标"],
@@ -56,6 +57,7 @@ export function initHardware() {
   section.dataset.initialized = "true";
   let key = "r1pro";
   let selected = 3;
+  let metric = "cost";
   let layout = window.matchMedia("(max-width: 620px)").matches ? "single" : "all";
   const lang = () => window.siteLang === "zh" ? 1 : 0;
   const t = name => words[name][lang()];
@@ -98,6 +100,9 @@ export function initHardware() {
         <div class="hw-results">
           <div class="hw-results-head"><h4 data-w="evidence"></h4>
             <a class="hw-fullfig hw-icon" target="_blank" rel="noopener" data-label="figure">${icon("arrow")}</a></div>
+          <div class="hw-toggle hw-metrics" role="group" data-label="metric">
+            <button type="button" data-metric="cost" data-w="cost"></button><button type="button" data-metric="success" data-w="rate"></button>
+          </div>
           <div class="hw-chart"><div class="hw-plot" role="img"></div><div class="hw-stat" aria-live="polite"><span class="hw-stat-planner"></span><strong></strong><span class="hw-stat-title"></span></div></div>
           <p class="hw-trials" data-w="trials"></p>
         </div>
@@ -106,6 +111,7 @@ export function initHardware() {
   section.setAttribute("aria-labelledby", "hardware-heading");
   const video = $("video");
   const chart = $(".hw-plot");
+  const figures = new Map();
   const clock = $(".hw-time");
   const playback = bindVideoPlaylist({
     video, viewport: $(".hw-media"), seek: $(".hw-seek"),
@@ -134,20 +140,51 @@ export function initHardware() {
   function setStat() {
     const p = platforms[key];
     $(".hw-stat-planner").textContent = planners[selected];
-    $(".hw-stat strong").textContent = `${p.rates[selected]}%`;
-    $(".hw-stat-title").textContent = `${p.rates[selected] / 2} / 50 ${t("successful")}`;
+    // The paper reports FIT* and ABCITC* medians. The other two are read from the exported violin plots.
+    const estimated = selected < 2;
+    const cost = estimated ? `≈${Math.round(p.medians[selected] * 10) / 10}` : p.medians[selected].toFixed(2);
+    $(".hw-stat strong").textContent = metric === "cost" ? cost : `${p.rates[selected]}%`;
+    $(".hw-stat-title").textContent = metric === "cost" ? t(estimated ? "approxMedian" : "median") : `${p.rates[selected] / 2} / 50 ${t("successful")}`;
+    chart.querySelector("svg")?.setAttribute("data-active", String(selected));
+  }
+  async function loadFigure(path) {
+    chart.dataset.source = path;
+    const fallback = document.createElement("img");
+    fallback.src = path;
+    fallback.alt = "";
+    chart.replaceChildren(fallback);
+    if (!figures.has(path)) {
+      figures.set(path, fetch(path).then(response => {
+        if (!response.ok) throw new Error(String(response.status));
+        return response.text();
+      }).then(text => new DOMParser().parseFromString(text, "image/svg+xml").documentElement));
+    }
+    try {
+      const figure = await figures.get(path);
+      if (chart.dataset.source !== path || figure.localName !== "svg") return;
+      chart.replaceChildren(document.importNode(figure, true));
+      setStat();
+    } catch {
+      figures.delete(path);
+    }
   }
   function setChart() {
-    const path = asset(key, "success.svg");
-    chart.setAttribute("aria-label", `${platforms[key].name} · ${t("rate")}`);
-    $(".hw-fullfig").href = path;
-    $(".hw-chart").dataset.metric = "success";
+    const path = asset(key, metric === "cost" ? "cost.svg" : "success.svg");
+    chart.setAttribute("aria-label", `${platforms[key].name} · ${t(metric === "cost" ? "cost" : "rate")}`);
+    $(".hw-fullfig").href = metric === "cost" ? asset(key, "cost-source.svg") : path;
+    $(".hw-chart").dataset.metric = metric;
+    if (metric === "cost") {
+      chart.setAttribute("role", "img");
+      if (chart.dataset.source !== path) loadFigure(path);
+    } else {
       chart.setAttribute("role", "group");
       chart.dataset.source = path;
       chart.innerHTML = platforms[key].rates.map((rate, i) =>
         `<button class="hw-rate-row" type="button" data-planner="${i}"><span>${planners[i]}</span><i aria-hidden="true"><b style="--rate:${rate}%"></b></i><strong>${rate}%</strong></button>`
       ).join("");
       setPressed("planner", selected);
+    }
+    setPressed("metric", metric);
     setStat();
   }
   function setView() {
@@ -202,6 +239,7 @@ export function initHardware() {
     if (b.dataset.platform) selectPlatform(b.dataset.platform);
     if (b.dataset.layout) { layout = b.dataset.layout; setView(); }
     if (b.dataset.planner !== undefined) { selected = Number(b.dataset.planner); setView(); }
+    if (b.dataset.metric) { metric = b.dataset.metric; setChart(); }
     if (b.classList.contains("hw-play")) playback.toggle();
   });
   window.addEventListener("site:language", setText);

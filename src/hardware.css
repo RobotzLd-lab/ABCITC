@@ -82,6 +82,7 @@
 #hardware .hw-metrics button { padding: 6px 12px; font-size: 11px; }
 #hardware .hw-chart { flex: 1; }
 #hardware .hw-plot { min-width: 0; }
+#hardware .hw-chart[data-metric="cost"] .hw-plot { width: 100%; max-width: 34rem; aspect-ratio: 576 / 468; }
 #hardware .hw-plot :is(svg,img) { display: block; width: 100%; height: 100%; object-fit: contain; }
 #hardware .hw-chart[data-metric="success"] { display: grid; grid-template-columns: minmax(0,1fr); align-content: center; gap: 9px; min-height: 158px; padding: 12px clamp(9px,1.25vw,20px); }
 #hardware .hw-chart[data-metric="success"] .hw-plot { display: grid; gap: 2px; }
@@ -129,9 +130,27 @@
   #hardware *, #hardware *::before, #hardware *::after { transition: none !important; animation: none !important; }
 }
 
+#hardware .hw-plot svg [id*="-cost-text_"] {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(1.32);
+}
 @media (min-width: 861px) {
   /* Size both columns from the video, including its playback controls. */
   #hardware .hw-results { contain: size; }
+  #hardware .hw-chart[data-metric="cost"] {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    min-height: 0;
+  }
+  #hardware .hw-chart[data-metric="cost"] .hw-plot {
+    aspect-ratio: auto;
+    min-height: 0;
+    max-width: none;
+  }
   #hardware .hw-trials { margin-top: 4px; }
 }
 #hardware .hw-plot svg { overflow: visible; }
+#hardware .hw-plot svg [id*="-cost-text_"]:has(> g[transform*="rotate(-90)"]) {
+  transform: translateX(-9px) scale(1.32);
+}
