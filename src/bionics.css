@@ -48,7 +48,7 @@
 .hero-stats{color:#282d22;border-top:1px solid #c5c9b4;padding:14px 0 21px;margin-top:0;max-width:1080px}
 .hero-stats>div{border-color:#c5c9b4;gap:4px}.hero-stats strong{font-size:clamp(22px,2.15vw,35px)}
 .hero-stats>div>span{color:#59614f;font-size:13px}
-#method,#hardware,#benchmark{border-top:1px solid #cdd0bf}
+#method,#hardware,#benchmark,#recordings{border-top:1px solid #cdd0bf}
 #hardware{--hw-accent:#a1691a!important}#benchmark{--bm-accent:#976719}
 #benchmark .bm-kicker,.section-kicker{color:#86601e}
 #benchmark .bm-kicker::before,.section-kicker::before{display:inline-block;content:"";width:9px;height:10px;background:#b98528;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);margin-right:7px}
@@ -63,8 +63,8 @@
 #benchmark .paired-figure h3{font-weight:640;letter-spacing:-.035em;margin:0 0 2px;font-size:clamp(19px,2vw,26px)}
 #benchmark .paired-figure .bm-chart-note{margin:.25rem 0}
 #benchmark .bm-cursor{stroke:#59644d;stroke-width:1;stroke-dasharray:4 4;opacity:.75}
-#hardware .hw-head{position:relative}
-#hardware .hw-head::before{content:"";display:block;position:absolute;top:-19px;left:0;width:31px;height:13px;background:linear-gradient(90deg,#b98935 33%,#d7b66d 33% 68%,#b4b99b 68%);clip-path:polygon(0 50%,10% 3%,28% 3%,37% 50%,28% 97%,10% 97%,0 50%,36% 50%,45% 3%,62% 3%,72% 50%,62% 97%,45% 97%,36% 50%,71% 50%,80% 3%,92% 3%,100% 50%,92% 97%,80% 97%,71% 50%)}
+#hardware .hw-head,#recordings .rc-head{position:relative}
+#hardware .hw-head::before,#recordings .rc-head::before{content:"";display:block;position:absolute;top:-19px;left:0;width:31px;height:13px;background:linear-gradient(90deg,#b98935 33%,#d7b66d 33% 68%,#b4b99b 68%);clip-path:polygon(0 50%,10% 3%,28% 3%,37% 50%,28% 97%,10% 97%,0 50%,36% 50%,45% 3%,62% 3%,72% 50%,62% 97%,45% 97%,36% 50%,71% 50%,80% 3%,92% 3%,100% 50%,92% 97%,80% 97%,71% 50%)}
 .resources{background:#edeedc}.resources-grid{background:#fafaf2;border-color:#c8cab7}
 .resources .paper-card{border-color:#c8cab7}.algorithm-sheet{padding:clamp(20px,2.8vw,42px)}
 .algorithm-sheet p{max-width:33em;color:#5e6557;font-size:15px;line-height:1.6}
