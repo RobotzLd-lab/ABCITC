@@ -167,7 +167,17 @@ Each entry is the upper median of 100 runs per planner and case. Runs without a 
 
 </details>
 
-[Explore success curves for all eight planners](https://robotzld-lab.github.io/ABCITC/#benchmark) · [View the plotted data](https://github.com/RobotzLd-lab/ABCITC/blob/gh-pages/assets/benchmark/series.js)
+<p align="center">
+  <a href="figures/readme/simulation.png"><img src="figures/readme/simulation.png" width="920" alt="Figure 4. Planning success and path cost over time in 4, 8, 16 and 32 dimensions."></a>
+  <br><em>Figure 4. Planning success and path cost over time in 4, 8, 16 and 32 dimensions.</em>
+</p>
+
+<p align="center">
+  <a href="figures/readme/medians.png"><img src="figures/readme/medians.png" width="920" alt="Table 5. Upper medians over 100 runs per planner and condition."></a>
+  <br><em>Table 5. Upper medians over 100 runs per planner and condition.</em>
+</p>
+
+[Explore the interactive results for all eight planners](https://robotzld-lab.github.io/ABCITC/#benchmark) · [View the plotted data](https://github.com/RobotzLd-lab/ABCITC/blob/gh-pages/assets/benchmark/series.js)
 
 ### Physical robots
 
@@ -184,6 +194,16 @@ Each entry is the upper median of 100 runs per planner and case. Runs without a 
 | [Galaxea R1 Pro](experiments/robots/sim_r1pro/README_measurement_scene.md) · Transfer objects between shelves | 3 s | 18% | 44% | 54% | **92% (46/50)** |
 
 The largest gain came on the R1 Pro. Both arms had to clear the shelf partitions while withdrawing the objects and again while placing them above. ABCITC\* found 19 more paths in 50 trials than FIT\*, a **38 percentage point** increase.
+
+<details open>
+<summary>Complete robot experiment figure</summary>
+
+<p align="center">
+  <a href="figures/readme/robots.png"><img src="figures/readme/robots.png" width="920" alt="Figure 5. Robot motion sequences, recorded solution costs and planning success rates."></a>
+  <br><em>Figure 5. Robot motion sequences, recorded solution costs and planning success rates.</em>
+</p>
+
+</details>
 
 [Watch the three robot demonstrations](https://robotzld-lab.github.io/ABCITC/#hardware) · [Open the saved planning scenes](configs/robots/)
 
@@ -223,7 +243,7 @@ Check the saved request and launcher settings first. Planning time and attempt c
 
 *Artificial Bee Colony Sampling with Bidirectional Connection for Robot Motion Planning.*
 
-The workflow, Four Rooms example, benchmark layouts and robot sequences come from Figures 1, 2, 3 and 5 of the manuscript. The first-solution times come from Table 5. The opening animation illustrates the method using the project’s [English walkthrough](https://robotzld-lab.github.io/ABCITC/assets/film/abcitc-colony-en.mp4).
+Figures 1–5 and Table 5 are from the manuscript. The opening animation illustrates the method using the project’s [English walkthrough](https://robotzld-lab.github.io/ABCITC/assets/film/abcitc-colony-en.mp4).
 
 [Algorithm sheets (PDF)](manuscript/algorithms-review.pdf) · [Pseudocode (LaTeX)](manuscript/planner_algorithms.tex) · [Project website](https://robotzld-lab.github.io/ABCITC/)
 
