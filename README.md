@@ -1,21 +1,33 @@
 <h1 align="center">ABCITC*</h1>
 <p align="center"><strong>Artificial Bee Colony Sampling with Bidirectional Connection for Robot Motion Planning</strong></p>
+
 <p align="center">
-  <a href="https://robotzld-lab.github.io/ABCITC/"><img src="https://img.shields.io/badge/Project-Website-244d42" alt="Project website"></a>
-  <a href="https://robotzld-lab.github.io/ABCITC/#benchmark"><img src="https://img.shields.io/badge/Benchmarks-12_conditions-875b15" alt="12 benchmark conditions"></a>
-  <a href="https://robotzld-lab.github.io/ABCITC/#hardware"><img src="https://img.shields.io/badge/Robots-3_platforms-244d42" alt="3 robot platforms"></a>
-  <a href="https://robotzld-lab.github.io/ABCITC/?lang=zh"><img src="https://img.shields.io/badge/项目主页-中文-875b15" alt="中文项目主页"></a>
+  <a href="https://robotzld-lab.github.io/ABCITC/"><img src="figures/readme/website.svg" alt="Project website"></a>
+  <a href="https://robotzld-lab.github.io/ABCITC/#benchmark"><img src="figures/readme/benchmarks.svg" alt="Interactive experiments"></a>
+  <a href="https://robotzld-lab.github.io/ABCITC/#hardware"><img src="figures/readme/video.svg" alt="Robot videos"></a>
+  <a href="manuscript/algorithms-review.pdf"><img src="figures/readme/algorithms.svg" alt="Pseudocode"></a>
+  <br>
+  <a href="#how-it-works"><img src="figures/readme/method.svg" alt="3 bee roles"></a>
+  <a href="#planner-and-code"><img src="figures/readme/code.svg" alt="C++ / OMPL"></a>
+  <a href="#simulation"><img src="figures/readme/simulation.svg" alt="12 simulation tasks"></a>
+  <a href="#physical-robots"><img src="figures/readme/robots.svg" alt="3 robot platforms"></a>
 </p>
 
-<p align="center"><a href="https://robotzld-lab.github.io/ABCITC/#method"><img src="assets/film/poster-en.webp" width="900" alt="Watch the ABCITC sampling and connection walkthrough"></a></p>
+<p align="center">
+  <a href="https://robotzld-lab.github.io/ABCITC/#method"><img src="figures/readme/batch-cycle.gif" width="920" alt="ABCITC connects two trees, tracks where samples came from and assigns the next batch to promising regions."></a>
+  <br>
+  <em>One planning cycle, illustrated. <a href="https://robotzld-lab.github.io/ABCITC/#method">Watch the full walkthrough</a> · <a href="https://robotzld-lab.github.io/ABCITC/?lang=zh#method">中文讲解</a></em>
+</p>
 
-A sample near a narrow opening can sit unused until a later batch connects it to the search tree. Should that first batch count as a failure? **ABCITC\*** tracks where samples came from and waits for search evidence before updating the regions that generated them. A bidirectional connection phase gives the planner an early opportunity to find a feasible path.
+A sample lands in a narrow doorway. The search tree stops just short of it. Two batches later, a new edge connects the tree to that sample and opens a route into the next room. **Which region should get the credit?**
 
-[Installation](#installation) · [Simple usage](#simple-usage) · [How it works](#how-it-works) · [Experiments](#experiments) · [Code](#code) · [FAQ](#faq) · [Citation](#citation)
+ABCITC\* remembers where each sample came from. A sample that the forward search has yet to use stays pending. When a later batch makes it reachable, the region that produced it can earn credit and attract more samples. At the start of each query, the planner also gives two trees a limited time to connect from opposite ends of the problem.
 
-## Installation
+[Installation](#dependencies-and-installation) · [Simple usage](#simple-usage) · [Method](#how-it-works) · [Experiments](#experiments) · [Planner and code](#planner-and-code) · [FAQ](#faq) · [Manuscript](#manuscript) · [Citation](#citation)
 
-This repository supplies a source overlay for a matching OMPL workspace. The included build references target OMPL 1.5.2 with local extensions. Use Python 3 for export, CMake and a C++17 toolchain for the planner, and Boost.Test for the planner tests. The robot examples also require ROS 1, MoveIt, the matching robot descriptions and a configured workspace.
+## Dependencies and installation
+
+### Get the project
 
 ```sh
 git clone https://github.com/RobotzLd-lab/ABCITC.git
@@ -24,10 +36,15 @@ python3 tools/verify_package.py
 python3 tools/export_source_tree.py --output ../abcitc-overlay
 ```
 
-Export checks the files against [the manifest](manifest.json) and creates a new directory. It refuses to overwrite an existing one.
+Python 3 is enough for these commands. The first checks the [source inventory](manifest.json) and planner headers. The second restores the directory layout for integration into an existing workspace. Choose a new output directory each time.
 
-1. Merge the exported `ompl/src/ompl/geometric/planners/informedtrees/` files into the matching OMPL source tree, including the FIT* components. Compare the supplied CMake files with the workspace before merging them.
-2. Merge the exported OMPL test and its CMake entry. In the complete OMPL checkout, configure and run the focused test.
+### Build the planner in OMPL
+
+The repository contains the planner and its dependencies as a **source overlay**. The [build references](integration/build_reference/ompl/) target a locally extended OMPL 1.5.2 workspace. Use a C++17 toolchain, CMake and Boost.Test.
+
+1. Merge the exported `ompl/src/ompl/geometric/planners/informedtrees/` directory into your matching checkout. Include the FIT\* components used by the batch-size policy.
+2. Merge the exported planner test and its [CMake registration](integration/build_reference/ompl/tests/CMakeLists.txt). Review local build settings before applying the reference files.
+3. From the root of the complete OMPL checkout, run the focused test suite.
 
 ```sh
 cmake -S . -B build -DOMPL_BUILD_TESTS=ON
@@ -35,15 +52,30 @@ cmake --build build --target test_abcitcstar -j2
 ctest --test-dir build -R abcitcstar --output-on-failure
 ```
 
-3. For MoveIt, merge the [planner registration](integration/moveit/ompl_interface/src/planning_context_manager.cpp) and the exported robot packages. Rebuild the OMPL plugin against the same library used at runtime. Select `ABCITCstar` as the planner ID.
+### Set up the robot examples
 
-For AgileX Dual-Arm, the external robot description package must be available as `modular_agilex_dual_arm_description`, with `urdf/modular_agilex_dual_arm.urdf` and the robot name `modular_agilex_dual_arm` matching the supplied SRDF. The package is not bundled.
+Use ROS 1 and MoveIt with the corresponding robot description packages. Merge the [MoveIt registration](integration/moveit/ompl_interface/src/planning_context_manager.cpp) and exported robot packages, then rebuild the plugin against the same OMPL library loaded at runtime. Select `ABCITCstar` as the planner ID.
+
+For AgileX Dual-Arm, the external package `modular_agilex_dual_arm_description` must supply `urdf/modular_agilex_dual_arm.urdf`. Its robot name must match `modular_agilex_dual_arm` in the [SRDF](configs/robots/sim_agilex_dual_arm/config/modular_agilex_dual_arm.srdf).
 
 ## Simple usage
 
-With an OMPL geometric `SimpleSetup` configured with a validity checker, start and goal, install the planner before solving.
+### Explore a query in the browser
+
+Open the [method animation](https://robotzld-lab.github.io/ABCITC/#method) to follow a sample across batches. In the [benchmark explorer](https://robotzld-lab.github.io/ABCITC/#benchmark), select **Dividing Walls** and **32D**. Follow the success curves to see how quickly each planner finds a feasible path.
+
+For a local preview, run the following command from the repository root and open [localhost:8000](http://127.0.0.1:8000/).
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+### Use ABCITC\* in C++
+
+The following function takes an OMPL `SimpleSetup` with a state validity checker, start and goal already configured. It gives the connection attempt up to one second of a three-second query.
 
 ```cpp
+#include <memory>
 #include <ompl/geometric/SimpleSetup.h>
 #include <ompl/geometric/planners/informedtrees/ABCITCstar.h>
 
@@ -52,63 +84,151 @@ ompl::base::PlannerStatus plan(ompl::geometric::SimpleSetup &setup)
     auto planner = std::make_shared<ompl::geometric::ABCITCstar>(
         setup.getSpaceInformation());
     planner->setConnectionScoutTime(1.0);
-    planner->setConnectionScoutRange(0.03);
+    planner->setConnectionScoutRange(0.10);
     setup.setPlanner(planner);
     return setup.solve(3.0);
 }
 ```
 
-The connection budget is part of the total planning time. Robot presets can override the C++ defaults.
+If the trees meet early, the remaining time goes to graph search. The range is a fraction of the maximum extent of the state space. The example uses the robot experiments’ range setting.
 
 ## How it works
 
-1. **Connect.** Grow trees from the start and goal. A complete, validated connection supplies an incumbent. If the attempt times out, the search can reuse a bounded number of states from the two branches.
-2. **Search.** The forward search validates motions. A reverse search guides the order in which the planner examines candidate edges.
-3. **Allocate the next batch.** The sampler records sample origins and credits regions as evidence arrives. Employed bees compare candidate centers, onlookers allocate samples to productive regions, and scouts replace stagnant regions.
+### From two trees to one search graph
 
-[Watch the method](https://robotzld-lab.github.io/ABCITC/#method) · [Read the pseudocode](manuscript/algorithms-review.pdf) · [LaTeX source](manuscript/planner_algorithms.tex)
+<p align="center">
+  <a href="figures/readme/workflow.png"><img src="figures/readme/workflow.png" width="920" alt="The initial connection, graph search, delayed credit and bee-colony sampler form one planning loop."></a>
+</p>
+
+The start and goal trees grow toward each other. If they meet, the planner imports the verified path and uses its length to restrict where it samples next. If time runs out, it can retain selected branches from both trees. A branch attached only to the goal still needs a verified route from the start.
+
+The reverse search checks candidate motions sparsely to estimate how promising they are. The forward search validates them fully. When a full check invalidates a reverse-tree edge, the planner repairs the reverse search with denser checks.
+
+### When does a sample earn credit?
+
+| Search event | What the sampler records |
+|---|---|
+| Batch *k* generates a sample in region A | Its origin, birth batch and the current lifetime of A |
+| The batch ends before the forward search uses it | The sample stays pending and the evaluation count stays unchanged |
+| A later forward search reaches it through verified edges | Region A can earn credit for reaching new space |
+| A cheaper verified route reaches the same state | A can earn additional credit without a second evaluation count |
+| A pending sample is pruned | The sampler discards the record without scoring it |
+
+A replacement region receives a new lifetime identifier. This keeps a delayed reward tied to the region that generated the sample.
+
+### How the colony allocates the next batch
+
+| Role | Decision |
+|---|---|
+| **Employed bees** | Compare the current region center with a candidate using equal numbers of evaluated trials. |
+| **Onlookers** | Allocate more samples to regions with stronger evidence of useful contributions. |
+| **Scouts** | Replace stagnant regions and give the search new locations to explore. |
+
+The first batch uses base samples throughout. Later batches retain a share of base sampling so the search can still discover routes outside the active regions.
+
+<p align="center">
+  <a href="figures/readme/four-rooms.png"><img src="figures/readme/four-rooms.png" width="920" alt="Four successive snapshots of the same Four Rooms query, with search trees above and onlooker sampling density below."></a>
+</p>
+
+**Four Rooms, left to right.** The purple line traces the best feasible path so far. The heat maps show where onlookers placed samples during each stage. The first concentration follows the upper rooms. A second concentration appears near the lower-left turn as the route changes.
 
 ## Experiments
 
 ### Simulation
 
-[Explore the curves](https://robotzld-lab.github.io/ABCITC/#benchmark) for Dividing Walls, Wall Gap and Random Rectangles in 4, 8, 16 and 32 dimensions. Compare time to first solution separately from path cost over time. The [plot data](assets/benchmark/series.js) cover eight planners.
+<p align="center">
+  <a href="https://robotzld-lab.github.io/ABCITC/#benchmark"><img src="figures/readme/scenes.png" width="890" alt="Wall Gap has one opening, Dividing Walls has two successive barriers, and Random Rectangles has scattered obstacles."></a>
+</p>
+
+**How long does it take to find a first feasible path?** Across three environments and four dimensions, ABCITC\* achieved the shortest median time in all 12 cases among the four planners in Table 5. The reduction relative to FIT\* ranged from **10.67% to 47.45%**.
+
+The largest difference occurred in **32D Dividing Walls**. ABCITC\* found its first path in a median of **137.2 ms**, compared with **261.1 ms** for FIT\*. In **32D Random Rectangles**, the corresponding times were **1.0064 s** and **1.4189 s**.
+
+<details>
+<summary><strong>First-solution times for all 12 cases</strong> · seconds, lower is better</summary>
+
+| Environment | Dimensions | AIT* | EIT* | FIT* | ABCITC* | Time saved vs. FIT* |
+|---|---:|---:|---:|---:|---:|---:|
+| Wall Gap | 4 | 0.0339 | 0.0165 | 0.0160 | **0.0141** | 12.09% |
+| Wall Gap | 8 | 0.0660 | 0.0207 | 0.0196 | **0.0173** | 11.80% |
+| Wall Gap | 16 | 0.1291 | 0.0305 | 0.0362 | **0.0214** | 40.70% |
+| Wall Gap | 32 | 0.0858 | 0.0355 | 0.0344 | **0.0278** | 19.29% |
+| Dividing Walls | 4 | 0.3216 | 0.0702 | 0.0623 | **0.0485** | 22.16% |
+| Dividing Walls | 8 | 0.4372 | 0.0928 | 0.0821 | **0.0604** | 26.40% |
+| Dividing Walls | 16 | 0.6427 | 0.1772 | 0.1483 | **0.0903** | 39.09% |
+| Dividing Walls | 32 | 0.9864 | 0.3075 | 0.2611 | **0.1372** | 47.45% |
+| Random Rectangles | 4 | 0.4667 | 0.2013 | 0.1628 | **0.1454** | 10.67% |
+| Random Rectangles | 8 | ∞ | 0.3695 | 0.3435 | **0.2662** | 22.52% |
+| Random Rectangles | 16 | 1.5173 | 0.5654 | 0.5300 | **0.4547** | 14.21% |
+| Random Rectangles | 32 | ∞ | 1.4419 | 1.4189 | **1.0064** | 29.07% |
+
+Each entry is the upper median of 100 runs per planner and case. Runs without a solution at the deadline count as ∞. The percentages use the unrounded times reported in the manuscript.
+
+</details>
+
+[Explore success curves for all eight planners](https://robotzld-lab.github.io/ABCITC/#benchmark) · [View the plotted data](assets/benchmark/series.js)
 
 ### Physical robots
 
-| [R1 Pro](https://robotzld-lab.github.io/ABCITC/#hardware) | [G1](https://robotzld-lab.github.io/ABCITC/#hardware) | [AgileX Dual-Arm](https://robotzld-lab.github.io/ABCITC/#hardware) |
-|:--:|:--:|:--:|
-| ![Cabinet shelf](assets/hardware/r1pro-hero.webp) | ![Display gap](assets/hardware/g1-hero.webp) | ![Loading box](assets/hardware/agilex_dual_arm-hero.webp) |
-| Cabinet shelf · 18 DOF | Display gap · 14 DOF | Loading box · 12 DOF |
+<p align="center">
+  <a href="https://robotzld-lab.github.io/ABCITC/#hardware"><img src="figures/readme/sequences.png" width="900" alt="AgileX Dual-Arm loads a partially open box, Unitree G1 reaches between displays, and Galaxea R1 Pro transfers objects between shelves."></a>
+</p>
 
-The [hardware results](src/hardware.js) report 50 planning trials per planner and task. Rates below refer to successful plans within the stated time budget.
+**How often did the planner find a path before the deadline?** Each planner attempted each task 50 times. The sequences above illustrate individual executions. The percentages below measure planning success under the time limits in the table.
 
-| Task | Budget | AIT* | EIT* | FIT* | ABCITC* |
+| Platform and task | Limit | AIT* | EIT* | FIT* | ABCITC* |
 |---|---:|---:|---:|---:|---:|
-| R1 Pro | 3 s | 18% | 44% | 54% | **92%** |
-| G1 | 2 s | 82% | 76% | 90% | **100%** |
-| AgileX Dual-Arm | 2 s | 36% | 58% | 72% | **90%** |
+| [AgileX Dual-Arm](experiments/robots/sim_agilex_dual_arm/README_measurement_scene.md) · Load a box under a 40° lid | 2 s | 36% | 58% | 72% | **90% (45/50)** |
+| [Unitree G1](experiments/robots/sim_g1/README_measurement_scene.md) · Retrieve objects through a display gap | 2 s | 82% | 76% | 90% | **100% (50/50)** |
+| [Galaxea R1 Pro](experiments/robots/sim_r1pro/README_measurement_scene.md) · Transfer objects between shelves | 3 s | 18% | 44% | 54% | **92% (46/50)** |
 
-For plan-only experiments in an integrated simulation workspace, see [R1 Pro](experiments/robots/sim_r1pro/README_measurement_scene.md), [G1](experiments/robots/sim_g1/README_measurement_scene.md) and [AgileX Dual-Arm](experiments/robots/sim_agilex_dual_arm/README_measurement_scene.md). The saved requests have their own time limits and attempt counts. Match those settings before comparing runs.
+The largest gain came on the R1 Pro. Both arms had to clear the shelf partitions while withdrawing the objects and again while placing them above. ABCITC\* found 19 more paths in 50 trials than FIT\*, a **38 percentage point** increase.
 
-## Code
+[Watch the three robot demonstrations](https://robotzld-lab.github.io/ABCITC/#hardware) · [Open the saved planning scenes](configs/robots/)
 
-| Entry | Purpose |
+## Planner and code
+
+### Robot experiment settings
+
+The robot experiments allocated one second to connection within each task’s total time. They used a configured batch size of 199, a connection range fraction of 0.10 and one initial sparse collision check. See the [AgileX Dual-Arm](configs/robots/sim_agilex_dual_arm/config/ompl_planning.yaml), [G1](configs/robots/sim_g1/config/ompl_planning.yaml) and [R1 Pro](configs/robots/sim_r1pro/config/ompl_planning.yaml) configurations.
+
+### Repository guide
+
+| Start here | What to look for |
 |---|---|
-| [ABCITCstar.h](ABCITCstar.h) · [implementation](ABCITCstar.cpp) | Public planner and bidirectional connection |
-| [ABCITCSearch.cpp](ABCITCSearch.cpp) | Internal graph search, pruning and batch management |
-| [ABCSampler.cpp](abcitcstar/src/ABCSampler.cpp) | Sample provenance, delayed credit and regional allocation |
-| [Graph and queues](abcitcstar/) · [FIT*](dependencies/) | Search components and dependencies |
-| [Robot inputs](configs/robots/) · [experiments](experiments/robots/) | MoveIt presets, scenes and launch scripts |
-| [Tests](tests/) · [licenses](licenses/) | Planner and integration checks, upstream notices |
+| [ABCITCstar.h](ABCITCstar.h) · [ABCITCstar.cpp](ABCITCstar.cpp) | Public controls, connection attempts and branch reuse |
+| [ABCITCSearch.cpp](ABCITCSearch.cpp) | Forward validation, reverse search and graph refinement |
+| [ABCSampler.h](abcitcstar/ABCSampler.h) · [ABCSampler.cpp](abcitcstar/src/ABCSampler.cpp) | Sample origins, pending evaluations and regional credit |
+| [RandomGeometricGraph.cpp](abcitcstar/src/RandomGeometricGraph.cpp) | Admission of new samples and graph neighborhoods |
+| [FIT* components](dependencies/) · [integration](integration/) | Batch-size policy, build references and MoveIt registration |
+| [Planner tests](tests/ompl/tests/geometric/informedtrees/abcitcstar.cpp) · [robot tests](tests/robots/) | Query resets, blocked connections and saved scenes |
+| [OMPL](licenses/ompl/LICENSE) · [MoveIt](licenses/moveit/LICENSE.txt) | Upstream license notices |
 
 ## FAQ
 
-**Can I build from the repository root?** Use the export step first. The repository includes the changed components and build references. The rest of OMPL and the robot workspace must come from a compatible checkout.
+**Why wait for a later batch to score a sample?**
 
-**Can I inspect the results without ROS?** Yes. The [bilingual project page](https://robotzld-lab.github.io/ABCITC/) runs in a browser. For a local preview, run `python3 -m http.server 8000 --bind 127.0.0.1` in this directory and open [localhost](http://127.0.0.1:8000/).
+A sample can be valid yet have no reachable neighbor. Scoring it immediately would penalize the region before the forward search had a chance to use it.
+
+**What happens when the two trees fail to meet?**
+
+Graph search continues. By default, it can reuse up to 64 nonroot states from each tree. Those branches predate the bee regions and earn no regional credit.
+
+**Can I reproduce the robot trials by running a launcher with its defaults?**
+
+Check the saved request and launcher settings first. Planning time and attempt counts can vary by snapshot. Use the task-specific limits above and record the effective MoveIt parameters for each run.
+
+## Manuscript
+
+*Artificial Bee Colony Sampling with Bidirectional Connection for Robot Motion Planning.*
+
+The workflow, Four Rooms example, benchmark layouts and robot sequences come from Figures 1, 2, 3 and 5 of the manuscript. The first-solution times come from Table 5. The opening animation illustrates the method using the project’s [English walkthrough](assets/film/abcitc-colony-en.mp4).
+
+[Algorithm sheets (PDF)](manuscript/algorithms-review.pdf) · [Pseudocode (LaTeX)](manuscript/planner_algorithms.tex) · [Project website](https://robotzld-lab.github.io/ABCITC/)
 
 ## Citation
+
+To cite the software, use the repository entry below.
 
 ```bibtex
 @misc{abcitc,
@@ -116,5 +236,3 @@ For plan-only experiments in an integrated simulation workspace, see [R1 Pro](ex
   url = {https://github.com/RobotzLd-lab/ABCITC}
 }
 ```
-
-See the [OMPL](licenses/ompl/LICENSE) and [MoveIt](licenses/moveit/LICENSE.txt) notices and individual source headers for licensing terms.

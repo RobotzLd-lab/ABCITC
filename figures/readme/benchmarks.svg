@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="222" height="30" viewBox="0 0 222 30" role="img" aria-label="Interactive experiments">
+<rect width="222" height="30" rx="6" fill="#20493f"/>
+<path d="M11 15l4-7h8l4 7-4 7h-8z" fill="none" stroke="#ffdb85" stroke-width="1.6"/>
+<circle cx="19" cy="15" r="2.5" fill="#ffdb85"/>
+<text x="35" y="20" font-family="Verdana,Arial,sans-serif" font-size="13" font-weight="600" fill="#fff">Interactive experiments</text></svg>
