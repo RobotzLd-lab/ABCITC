@@ -141,17 +141,33 @@ The first batch uses base samples throughout. Later batches retain a share of ba
   <a href="https://robotzld-lab.github.io/ABCITC/#benchmark"><img src="figures/readme/scenes.png" width="890" alt="Wall Gap has one opening, Dividing Walls has two successive barriers, and Random Rectangles has scattered obstacles."></a>
 </p>
 
-**How long does ABCITC\* take to find a feasible path?** Each cell gives the upper median time in seconds over 100 runs. Runs that reached the time limit without a path count as infinity.
+**How long does it take to find a first feasible path?** Across three environments and four dimensions, ABCITC\* achieved the shortest median time in all 12 cases among the four planners in Table 5. The reduction relative to FIT\* ranged from **10.67% to 47.45%**.
 
-| Environment | 4D | 8D | 16D | 32D |
-|---|---:|---:|---:|---:|
-| Wall Gap | 0.0141 | 0.0173 | 0.0214 | 0.0278 |
-| Dividing Walls | 0.0485 | 0.0604 | 0.0903 | 0.1372 |
-| Random Rectangles | 0.1454 | 0.2662 | 0.4547 | 1.0064 |
+The largest difference occurred in **32D Dividing Walls**. ABCITC\* found its first path in a median of **137.2 ms**, compared with **261.1 ms** for FIT\*. In **32D Random Rectangles**, the corresponding times were **1.0064 s** and **1.4189 s**.
 
-In **32D Dividing Walls**, ABCITC* found a first path in a median of **137.2 ms**. By the one-second deadline, 95 of the 100 queries had a solution.
+<details>
+<summary><strong>First-solution times for all 12 cases</strong> · seconds, lower is better</summary>
 
-[Explore all 12 conditions](https://robotzld-lab.github.io/ABCITC/#benchmark) · [View the first-solution data](https://github.com/RobotzLd-lab/ABCITC/blob/gh-pages/assets/benchmark/series.js)
+| Environment | Dimensions | AIT* | EIT* | FIT* | ABCITC* | Time saved vs. FIT* |
+|---|---:|---:|---:|---:|---:|---:|
+| Wall Gap | 4 | 0.0339 | 0.0165 | 0.0160 | **0.0141** | 12.09% |
+| Wall Gap | 8 | 0.0660 | 0.0207 | 0.0196 | **0.0173** | 11.80% |
+| Wall Gap | 16 | 0.1291 | 0.0305 | 0.0362 | **0.0214** | 40.70% |
+| Wall Gap | 32 | 0.0858 | 0.0355 | 0.0344 | **0.0278** | 19.29% |
+| Dividing Walls | 4 | 0.3216 | 0.0702 | 0.0623 | **0.0485** | 22.16% |
+| Dividing Walls | 8 | 0.4372 | 0.0928 | 0.0821 | **0.0604** | 26.40% |
+| Dividing Walls | 16 | 0.6427 | 0.1772 | 0.1483 | **0.0903** | 39.09% |
+| Dividing Walls | 32 | 0.9864 | 0.3075 | 0.2611 | **0.1372** | 47.45% |
+| Random Rectangles | 4 | 0.4667 | 0.2013 | 0.1628 | **0.1454** | 10.67% |
+| Random Rectangles | 8 | ∞ | 0.3695 | 0.3435 | **0.2662** | 22.52% |
+| Random Rectangles | 16 | 1.5173 | 0.5654 | 0.5300 | **0.4547** | 14.21% |
+| Random Rectangles | 32 | ∞ | 1.4419 | 1.4189 | **1.0064** | 29.07% |
+
+Each entry is the upper median of 100 runs per planner and case. Runs without a solution at the deadline count as ∞. The percentages use the unrounded times reported in the manuscript.
+
+</details>
+
+[Explore success curves for all eight planners](https://robotzld-lab.github.io/ABCITC/#benchmark) · [View the plotted data](https://github.com/RobotzLd-lab/ABCITC/blob/gh-pages/assets/benchmark/series.js)
 
 ### Physical robots
 
@@ -159,13 +175,15 @@ In **32D Dividing Walls**, ABCITC* found a first path in a median of **137.2 ms*
   <a href="https://robotzld-lab.github.io/ABCITC/#hardware"><img src="figures/readme/sequences.png" width="900" alt="AgileX Dual-Arm loads a partially open box, Unitree G1 reaches between displays, and Galaxea R1 Pro transfers objects between shelves."></a>
 </p>
 
-**How often did the planner find a path before the deadline?** ABCITC* ran 50 planning trials per task. The sequences above illustrate individual executions. The percentages below measure planning success under the time limits in the table. The five-second captions describe the illustrated motion sequences.
+**How often did the planner find a path before the deadline?** Each planner attempted each task 50 times. The sequences above illustrate individual executions. The five-second captions refer to those sequences. The percentages below measure planning success under the time limits in the table.
 
-| Platform and task | Limit | ABCITC* success |
-|---|---:|---:|
-| [AgileX Dual-Arm](experiments/robots/sim_agilex_dual_arm/README_measurement_scene.md) · Load a box under a 40° lid | 2 s | **90% (45/50)** |
-| [Unitree G1](experiments/robots/sim_g1/README_measurement_scene.md) · Retrieve objects through a display gap | 2 s | **100% (50/50)** |
-| [Galaxea R1 Pro](experiments/robots/sim_r1pro/README_measurement_scene.md) · Transfer objects between shelves | 3 s | **92% (46/50)** |
+| Platform and task | Limit | AIT* | EIT* | FIT* | ABCITC* |
+|---|---:|---:|---:|---:|---:|
+| [AgileX Dual-Arm](experiments/robots/sim_agilex_dual_arm/README_measurement_scene.md) · Load a box under a 40° lid | 2 s | 36% | 58% | 72% | **90% (45/50)** |
+| [Unitree G1](experiments/robots/sim_g1/README_measurement_scene.md) · Retrieve objects through a display gap | 2 s | 82% | 76% | 90% | **100% (50/50)** |
+| [Galaxea R1 Pro](experiments/robots/sim_r1pro/README_measurement_scene.md) · Transfer objects between shelves | 3 s | 18% | 44% | 54% | **92% (46/50)** |
+
+The largest gain came on the R1 Pro. Both arms had to clear the shelf partitions while withdrawing the objects and again while placing them above. ABCITC\* found 19 more paths in 50 trials than FIT\*, a **38 percentage point** increase.
 
 [Watch the three robot demonstrations](https://robotzld-lab.github.io/ABCITC/#hardware) · [Open the saved planning scenes](configs/robots/)
 
