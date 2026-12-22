@@ -12,6 +12,7 @@ const platforms = {
   },
   g1: {
     name: "Unitree G1", short: "G1", dimension: 14, budget: 2,
+    comparison: "quad-12s.mp4", playbackRate: 1,
     rates: [82, 76, 90, 100], medians: [49.95, 52.18, 49.65, 24.92],
     title: ["Display gap", "屏间取物"],
     description: ["The grippers reach behind two displays, then withdraw the objects through the narrow opening.", "夹爪伸入两块显示屏后方抓取物体，再经夹缝撤出。"],
@@ -119,7 +120,6 @@ export function initHardware() {
     next: () => loadPlatform(platformOrder[(platformOrder.indexOf(key) + 1) % platformOrder.length]),
     showTime: elapsed => { clock.textContent = elapsed; },
   });
-  video.defaultPlaybackRate = playbackRate;
 
   function setPressed(attr, value) {
     $$(`button[data-${attr}]`).forEach(b => b.setAttribute("aria-pressed", String(b.getAttribute(`data-${attr}`) === String(value))));
@@ -218,9 +218,12 @@ export function initHardware() {
     video.pause();
     key = id;
     video.poster = asset(key, "quad.webp");
-    playback.setSource(asset(key, "quad.mp4"));
+    const platform = platforms[id];
+    const rate = platform.playbackRate ?? playbackRate;
+    video.defaultPlaybackRate = rate;
+    playback.setSource(asset(key, platform.comparison ?? "quad.mp4"));
     video.preload = "metadata";
-    video.playbackRate = playbackRate;
+    video.playbackRate = rate;
     setText();
     if (manual) playback.play();
     else playback.refresh();

@@ -101,16 +101,16 @@ section[id]{scroll-margin-top:4px}
 .resources{background:#eeefe8;padding:clamp(54px,6.5vw,100px) 0}
 .section-kicker{color:#9b4025;margin:0 0 12px}
 .resources h2{font-size:clamp(36px,4.3vw,66px);font-weight:550;letter-spacing:-.065em;line-height:1.02;margin:0 0 32px}
-.resources-grid{display:grid;grid-template-columns:1.12fr 1fr;border:1px solid #c7ccc2;border-radius:8px;overflow:hidden;background:#f9faf5}
+.resources-grid{border:1px solid #c7ccc2;border-radius:8px;overflow:hidden;background:#f9faf5}
 .resources h3{font-size:21px;line-height:1.2;letter-spacing:-.035em;margin:0}
 .paper-card,.record-card{min-width:0;padding:clamp(19px,2.8vw,42px)}
-.paper-card{border-right:1px solid #c7ccc2}.paper-title{font-size:clamp(18px,1.65vw,26px);letter-spacing:-.035em;line-height:1.35;margin:20px 0 9px;max-width:28em}
+.paper-title{font-size:clamp(18px,1.65vw,26px);letter-spacing:-.035em;line-height:1.35;margin:20px 0 9px;max-width:28em}
 .pending,.record-caption p{color:#5a6359;font-size:14px;line-height:1.5}
 .resource-status{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:20px 0}
 .resource-status>span,.resource-status small{font-size:13px}
 .resource-status>span{border:1px solid #cad0c6;border-radius:3px;padding:4px 8px;color:#455047}.resource-status small{color:#616b62;margin-left:4px}
 .citation{border-top:1px solid #d4d9d1;padding-top:14px}
-.citation summary{font-weight:600;font-size:14px}.citation summary span:last-child{font:12px var(--mono);float:right;color:#687166;line-height:1.6}
+.citation h4{font-weight:600;font-size:14px;margin:0}.citation h4 span:last-child{font:12px var(--mono);float:right;color:#687166;line-height:1.6}
 .citation pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;font-size:13px}
 .citation button{border:1px solid #aeb7aa;border-radius:4px;background:transparent;padding:5px 9px;font-size:13px}.citation #copy-status{font-size:13px;margin-left:8px}
 .record-card{display:flex;flex-direction:column;justify-content:center;gap:18px}
@@ -139,7 +139,7 @@ html #overview,html #method,html #hardware,html #benchmark,html #paper{scroll-ma
   #filmstrip{height:clamp(225px,56vw,320px)}.film-identity{display:flex;align-items:baseline}.film-identity>span{margin-top:0}
   .hero-stats{grid-template-columns:repeat(2,1fr);gap:16px 0;padding:18px 0 24px}
   .hero-stats>div:nth-child(3){border-left:0;padding-left:0}.hero-stats strong{font-size:31px}.hero-stats>div>span{font-size:13px}
-  .resources-grid{grid-template-columns:1fr}.paper-card{border:0;border-bottom:1px solid #c7ccc2}.site-footer .wrap{gap:13px}.site-footer .wrap>span{display:none}
+  .site-footer .wrap{gap:13px}.site-footer .wrap>span{display:none}
 }
 @media(max-width:390px){.hero-links{gap:6px}.cta{font-size:13px;padding:0 10px}.film-identity{display:block}.film-caption{padding-block:7px}.film-short{font-size:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

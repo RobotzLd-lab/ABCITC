@@ -66,9 +66,6 @@
 #hardware .hw-head,#recordings .rc-head{position:relative}
 #hardware .hw-head::before,#recordings .rc-head::before{content:"";display:block;position:absolute;top:-19px;left:0;width:31px;height:13px;background:linear-gradient(90deg,#b98935 33%,#d7b66d 33% 68%,#b4b99b 68%);clip-path:polygon(0 50%,10% 3%,28% 3%,37% 50%,28% 97%,10% 97%,0 50%,36% 50%,45% 3%,62% 3%,72% 50%,62% 97%,45% 97%,36% 50%,71% 50%,80% 3%,92% 3%,100% 50%,92% 97%,80% 97%,71% 50%)}
 .resources{background:#edeedc}.resources-grid{background:#fafaf2;border-color:#c8cab7}
-.resources .paper-card{border-color:#c8cab7}.algorithm-sheet{padding:clamp(20px,2.8vw,42px)}
-.algorithm-sheet p{max-width:33em;color:#5e6557;font-size:15px;line-height:1.6}
-.algorithm-sheet>div{display:flex;gap:10px;flex-wrap:wrap}.algorithm-sheet a{padding:6px 10px;border:1px solid #afb59c;border-radius:4px;font-size:14px;text-decoration:none}.algorithm-sheet a:hover{background:#e9ecd9}
 .identity-link{font-size:13px;text-underline-offset:3px}
 @media(max-width:980px){.film-identity{display:flex}.film-identity>span{margin-top:0}.topbar-inner{gap:12px}#site-nav{gap:15px;margin-right:5px}}
 @media(max-width:760px){.hero{background-size:auto 345px}.hero-grid{padding-top:29px;gap:0}.hero h1{font-size:clamp(73px,16vw,98px);margin-bottom:11px}.hero-title-long{font-size:clamp(20px,4vw,25px);max-width:26em}.hero-kicker{margin-bottom:12px;font-size:11px}
