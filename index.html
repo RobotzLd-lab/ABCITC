@@ -16,7 +16,8 @@
   <link rel="stylesheet" href="./src/benchmark.css?v=eight1">
   <link rel="stylesheet" href="./src/recordings.css?v=vis1">
   <link rel="stylesheet" href="./src/bionics.css?v=vis1">
-  <script type="module" src="./src/site.js?v=vis1"></script>
+  <script type="module" src="./src/site.js?v=lab1"></script>
+  <link rel="stylesheet" href="./src/lab.css?v=center1">
 </head>
 <body>
   <a href="#overview" class="skip-link" data-en="Skip to research" data-zh="跳至研究内容">Skip to research</a>
@@ -31,7 +32,8 @@
         <a href="#recordings" data-en="Visualization" data-zh="可视化">Visualization</a>
         <a href="#paper" data-en="Resources" data-zh="资源">Resources</a>
       </nav>
-      <div class="header-actions"><button id="lang" aria-label="切换为中文" class="lang-control" type="button"><svg viewBox="0 0 48 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+      <div class="header-actions"><a class="nav-code" target="_blank" rel="noopener" aria-label="GitHub · ABCITC*" href="https://github.com/RobotzLd-lab/ABCITC"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" stroke="none" d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg><span data-en="Code" data-zh="代码">Code</span></a>
+        <button id="lang" aria-label="切换为中文" class="lang-control" type="button"><svg viewBox="0 0 48 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
         <g>
           <circle cx="24" cy="20" r="15.5"/>
           <ellipse cx="24" cy="20" rx="6" ry="15.5"/>
@@ -39,7 +41,9 @@
         </g>
         <path fill="var(--lang-bg)" d="M5 1.5h11a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3h-2v3l-4-3H5a3 3 0 0 1-3-3v-11a3 3 0 0 1 3-3ZM32 19h11a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3h-4l-4 3v-3h-3a3 3 0 0 1-3-3V22a3 3 0 0 1 3-3Z"/>
         <path stroke-width="2" d="m6 14.5 4.5-10 4.5 10M8 11h5M37.5 22v2m-5 0h10m-2 0q-1 5-7 8.5m1-6.5q2 4 7 6.5"/>
-      </svg></button><button id="menu" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><i></i><i></i></button></div>
+      </svg></button>
+        <a class="nav-paper" href="./manuscript/ABCITC.pdf" target="_blank" rel="noopener" data-en="Paper PDF" data-zh="论文 PDF">Paper PDF</a>
+        <button id="menu" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><i></i><i></i></button></div>
     </div>
     <div class="scroll-progress" aria-hidden="true"></div>
   </header>

@@ -1,4 +1,4 @@
-import {FILM_STAGES,filmPhase,phaseText,renderStats,renderColonyFrame} from './colony-film.js';
+import {chapters,FILM_STAGES,filmPhase,phaseText,renderStats,renderColonyFrame} from './colony-film.js?v=lab1';
 
 const titles = {
   zh: ['初始化与连接','从首批样本建立区域','结算已有反馈','雇佣蜂比较中心','侦察蜂替换停滞区域','观察蜂分配名额','逐槽撒点并接入搜索'],
@@ -17,6 +17,7 @@ const strokes = {
   shrink:'<path d="M3 7h4V3m6 0v4h4M7 17v-4H3m14 0h-4v4"/>',
 };
 const icon = key => '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+strokes[key]+'</svg>';
+
 const duration = FILM_STAGES.at(-1).end;
 const clock = seconds => Math.floor(seconds/60)+':'+String(Math.floor(seconds%60)).padStart(2,'0');
 const language = () => window.siteLang==='zh'?'zh':'en';
@@ -32,7 +33,7 @@ export function createFilmPlayer(host,{method=false,onChapterChange}={}) {
     <div class="cf-controls">
       <div class="cf-transport"><button type="button" class="cf-prev">${icon('prev')}</button>
         <button type="button" class="cf-play"></button><button type="button" class="cf-next">${icon('next')}</button></div>
-      <div class="cf-track"><div aria-hidden="true" class="cf-ticks">${FILM_STAGES.slice(1).map(s=>'<i style="left:'+s.start/duration*100+'%"></i>').join('')}</div>
+      <div class="cf-track"><div aria-hidden="true" class="cf-ticks">${chapters.slice(1).map(start=>'<i style="left:'+start/duration*100+'%"></i>').join('')}</div>
         <input type="range" min="0" max="${duration}" step="0.05" value="0" class="cf-seek"></div>
       <output class="cf-clock"></output><button type="button" class="cf-speed">2×</button><button type="button" class="cf-expand"></button>
     </div>
@@ -43,7 +44,7 @@ export function createFilmPlayer(host,{method=false,onChapterChange}={}) {
   const ctx=canvas.getContext('2d',{alpha:false});
   const stats=find('.cf-stats').getContext('2d');
   let pointer=null,resumeAfterScrub=false;
-  let lang=language(),stage=-1,lastProgress=-1,position=0,running=false,rate=2,lastClock='',raf=0;
+  let lang=language(),stage=-1,lastProgress=-1,position=0,running=false,rate=1.5,lastClock='',raf=0;
   let lastTick=null,lastFrame=-1;
   function label(el,name){el.setAttribute('aria-label',name);el.title=name;}
   function controls(){
@@ -69,6 +70,8 @@ export function createFilmPlayer(host,{method=false,onChapterChange}={}) {
       lastFrame=frameNumber;
     }
     const idx=FILM_STAGES.findLastIndex(s=>s.start<=t);
+    const step=chapters.findLastIndex(start=>start<=t);
+    prev.disabled=step===0;next.disabled=step===chapters.length-1;
     const changed=stage!==idx||force;
     const part=filmPhase(idx,t);
     if(changed||part!==lastProgress) find('.cf-caption p').textContent=phaseText(lang,idx,part);
@@ -77,7 +80,7 @@ export function createFilmPlayer(host,{method=false,onChapterChange}={}) {
       stage=idx;
       find('.cf-caption strong').textContent=titles[lang][idx];
       canvas.setAttribute('aria-label','ABCITC* · '+titles[lang][idx]);
-      prev.disabled=idx===0;next.disabled=idx===FILM_STAGES.length-1;
+
       onChapterChange?.(idx);
     }
     // Notify the architecture only when a relevant pseudocode segment changes.
@@ -106,6 +109,7 @@ export function createFilmPlayer(host,{method=false,onChapterChange}={}) {
     window.dispatchEvent(new CustomEvent('bee:play-film',{detail:host}));
     if(position>=duration)seekTo(0);
     running=true;
+    if(method)paint(true);
     controls();
     raf=requestAnimationFrame(frame);
   }
@@ -125,7 +129,11 @@ export function createFilmPlayer(host,{method=false,onChapterChange}={}) {
     if(playNow)start();
   }
   canvas.addEventListener('click',toggle);overlay.addEventListener('click',toggle);play.addEventListener('click',toggle);
-  prev.addEventListener('click',()=>seekChapter(stage-1));next.addEventListener('click',()=>seekChapter(stage+1));
+  function jump(delta){
+    const i=chapters.findLastIndex(start=>start<=position);
+    seekTo(chapters[i+delta]);start();
+  }
+  prev.addEventListener('click',()=>jump(-1));next.addEventListener('click',()=>jump(1));
   range.addEventListener('pointerdown',event=>{
     if(event.button!==0||pointer!==null)return;
     pointer=event.pointerId;
@@ -155,6 +163,9 @@ export function createFilmPlayer(host,{method=false,onChapterChange}={}) {
     if(Number.isFinite(e.detail.time)){seekTo(e.detail.time);start();}
     else seekChapter(e.detail.stage);
   });
+  if(method)new IntersectionObserver(([entry])=>{
+    if(!entry.isIntersecting && !document.fullscreenElement)pause();
+  }).observe(host);
   paint(true);controls();
   return {seekChapter};
 }
