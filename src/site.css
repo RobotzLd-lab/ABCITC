@@ -143,3 +143,8 @@ html #overview,html #method,html #hardware,html #benchmark,html #paper{scroll-ma
 }
 @media(max-width:390px){.hero-links{gap:6px}.cta{font-size:13px;padding:0 10px}.film-identity{display:block}.film-caption{padding-block:7px}.film-short{font-size:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+.project-video{padding:clamp(54px,6.5vw,100px) 0;scroll-margin-top:clamp(70px,8vw,85px)}
+.project-video h2{font-size:clamp(36px,4.3vw,66px);font-weight:550;letter-spacing:-.065em;line-height:1.02;margin:0 0 24px}
+.project-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#151a19;border-radius:8px}
+.video-credit{margin:10px 0 0;color:#575e55;font-size:13px}
