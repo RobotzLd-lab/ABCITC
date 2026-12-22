@@ -206,15 +206,15 @@ document.querySelector('#copy-citation').addEventListener('click',async () => {
   }
 });
 
-const hardwareReady = import('./hardware.js?v=full3').then(module => module.initHardware());
+const hardwareReady = import('./hardware.js?v=headings1').then(module => module.initHardware());
 await Promise.all([
-  Promise.all([import('./method.js'),import('./film-player.js')]).then(([module,film])=>{
+  Promise.all([import('./method.js?v=headings1'),import('./film-player.js')]).then(([module,film])=>{
     module.initMethod();
     film.createFilmPlayer(document.getElementById('bee-method-player'),{method:true});
   }),
   hardwareReady,
-  import("./recordings.js?v=vis1").then(m=>m.initRecordings()),
-  import('./benchmark.js?v=eight1').then(m=>m.initBenchmark()),
+  import("./recordings.js?v=headings1").then(m=>m.initRecordings()),
+  import('./benchmark.js?v=headings1').then(m=>m.initBenchmark()),
 ]);
 // Anchor navigation can occur before modules finish populating their sections.
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'});

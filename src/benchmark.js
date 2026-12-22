@@ -155,7 +155,7 @@ export function initBenchmark() {
       <td>${median(row[0], 4)}</td><td>${current.series[i].s.at(-1)?.[1] ?? 0}%</td><td>${median(row[1], 4)}</td><td>${median(row[2], 4)}</td></tr>`).join('');
     resize?.disconnect();
     section.innerHTML = `<div class="wrap bm-wrap">
-      <header class="bm-heading"><div class="bm-kicker">${t.section}</div><h2 id="bm-heading">${t.title}</h2><p>${t.intro}</p></header>
+      <header class="bm-heading section-heading"><div><p class="section-label">${t.section}</p><h2 id="bm-heading">${t.title}</h2></div><p class="section-summary">${t.intro}</p></header>
       <details class="bm-matrix" ${matrixOpen ? 'open' : ''}><summary id="bm-matrix-toggle">${t.matrix}<span>${t.gainMetric}</span></summary>
         <div class="bm-matrix-inner"><table aria-label="${t.gainMetric}"><thead><tr><th scope="col">${t.scene}</th>
           ${[4,8,16,32].map(d=>`<th scope="col">${d}D</th>`).join('')}</tr></thead><tbody>${matrixRows}</tbody></table><p><strong>${t.chooseCell}</strong> ${t.matrixNote}</p></div>

@@ -10,14 +10,15 @@
   <link rel="preload" as="font" href="./assets/fonts/instrument-sans.woff" type="font/woff" crossorigin>
   <link rel="preload" as="image" href="./assets/hardware/r1pro-hero.webp">
   <link rel="stylesheet" href="./src/site.css?v=flat-labels">
-  <link rel="stylesheet" href="./src/method.css">
+  <link rel="stylesheet" href="./src/method.css?v=headings1">
   <link rel="stylesheet" href="./src/film-player.css">
   <link rel="stylesheet" href="./src/hardware.css?v=full3">
   <link rel="stylesheet" href="./src/benchmark.css?v=eight1">
   <link rel="stylesheet" href="./src/recordings.css?v=vis1">
   <link rel="stylesheet" href="./src/bionics.css?v=vis1">
-  <script type="module" src="./src/site.js?v=oldui1"></script>
+  <script type="module" src="./src/site.js?v=headings1"></script>
   <link rel="stylesheet" href="./src/navigation.css?v=center1">
+  <link rel="stylesheet" href="./src/section-heading.css">
 </head>
 <body>
   <a href="#overview" class="skip-link" data-en="Skip to research" data-zh="跳至研究内容">Skip to research</a>
@@ -87,7 +88,12 @@
     <section id="recordings"></section>
     <section class="project-video" id="video" aria-labelledby="project-video-title">
       <div class="wrap">
-        <h2 id="project-video-title" data-en="Supplemental video" data-zh="补充视频">Supplemental video</h2>
+        <header class="section-heading">
+          <div>
+            <p class="section-label" data-en="Supplementary materials" data-zh="补充材料">Supplementary materials</p>
+            <h2 id="project-video-title" data-en="Supplemental video" data-zh="补充视频">Supplemental video</h2>
+          </div>
+        </header>
         <video controls playsinline preload="none" width="1920" height="1080"
                aria-labelledby="project-video-title" poster="./assets/recordings/abcitc-project-video.webp?v=agilex">
           <source src="./assets/recordings/abcitc-project-video.mp4?v=agilex" type="video/mp4">
@@ -97,8 +103,12 @@
     </section>
     <section class="resources" id="paper" aria-labelledby="paper-title">
       <div class="wrap">
-        <p class="section-kicker" data-en="Research materials" data-zh="研究资料">Research materials</p>
-        <h2 id="paper-title" data-en="Paper & citation" data-zh="论文与引用">Paper &amp; citation</h2>
+        <header class="section-heading">
+          <div>
+            <p class="section-label" data-en="Research materials" data-zh="研究资料">Research materials</p>
+            <h2 id="paper-title" data-en="Paper &amp; citation" data-zh="论文与引用">Paper &amp; citation</h2>
+          </div>
+        </header>
         <div class="resources-grid">
           <article class="paper-card">
             <h3 data-en="Paper" data-zh="论文">Paper</h3>

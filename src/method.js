@@ -88,7 +88,7 @@ export function initMethod(){
   let language=window.siteLang==='zh'?'zh':'en', stage=0, phase=0;
   const mobile=window.matchMedia('(max-width:760px)');
   const reduced=window.matchMedia('(prefers-reduced-motion:reduce)');
-  root.innerHTML='<div class="wrap bml bma"><header class="bma-head"><div><p class="bma-kicker"></p><h2 id="bml-title"></h2></div><p class="bma-intro"></p></header>'+
+  root.innerHTML='<div class="wrap bml bma"><header class="bma-head section-heading"><div><p class="bma-kicker section-label"></p><h2 id="bml-title"></h2></div><p class="bma-intro section-summary"></p></header>'+
     '<div class="bma-layout"><section class="bma-flow" data-expanded="true" aria-labelledby="bma-flow-title"><header class="bma-flowhead"><h3 id="bma-flow-title"></h3><span class="bma-node-help"></span><button type="button" class="bma-collapse" aria-expanded="true" aria-controls="bma-chart"></button></header>'+
     '<div class="bma-chart" id="bma-chart"></div></section>'+
     '<div class="bma-detail"><section id="bee-method-player" class="bma-player" tabindex="-1" aria-label="ABCITC*"></section>'+

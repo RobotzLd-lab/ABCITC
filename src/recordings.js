@@ -17,6 +17,7 @@ const scenes = [
 ];
 const words = {
   heading: ["Visualization", "规划可视化"],
+  section: ["Planner recordings", "规划实录"],
   choose: ["Choose a scene", "选择场景"],
   costs: ["First solution cost", "首次可行路径代价"],
   comparison: ["Four-planner comparison", "四种规划器同屏"],
@@ -37,10 +38,10 @@ export function initRecordings() {
   const t = id => words[id][language()];
   section.innerHTML = `
     <div class="rc-wrap">
-      <div class="rc-head">
-        <h2 id="rc-heading" data-rc-word="heading"></h2>
-        <span class="rc-app" data-rc-word="comparison"></span>
-      </div>
+      <header class="rc-head section-heading">
+        <div><p class="section-label" data-rc-word="section"></p><h2 id="rc-heading" data-rc-word="heading"></h2></div>
+        <span class="section-summary" data-rc-word="comparison"></span>
+      </header>
       <div class="rc-layout">
         <div class="rc-catalog">
           <h4 id="rc-choose" data-rc-word="choose"></h4>

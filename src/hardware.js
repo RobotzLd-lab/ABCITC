@@ -27,6 +27,7 @@ const platformOrder = Object.keys(platforms);
 const playbackRate = 2;
 const words = {
   heading: ["Real-world experiments", "实机实验"],
+  section: ["Hardware experiments", "实机验证"],
   platform: ["Choose a robot", "选择机器人"],
   budget: ["planning budget", "规划时间预算"],
   dim: ["configuration space", "构型空间"],
@@ -65,9 +66,9 @@ export function initHardware() {
   const $$ = selector => [...section.querySelectorAll(selector)];
   section.innerHTML = `
     <div class="hw-wrap">
-      <div class="hw-head">
-        <h2 id="hardware-heading" data-w="heading"></h2>
-      </div>
+      <header class="hw-head section-heading">
+        <div><p class="section-label" data-w="section"></p><h2 id="hardware-heading" data-w="heading"></h2></div>
+      </header>
       <p class="hw-choose" id="hw-choose" data-w="platform"></p>
       <div class="hw-platforms" role="group" aria-labelledby="hw-choose">
         ${Object.entries(platforms).map(([id, p]) => `<button class="hw-robot-card" type="button" data-platform="${id}"><img loading="lazy" decoding="async" src="${asset(id, "frame-4.webp")}" alt=""><span class="hw-robot-copy"><strong>${p.name}</strong><span data-task-for="${id}"></span></span><i class="hw-selected-mark" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12"><path d="m2 6.2 2.6 2.6L10 3.3" fill="none" stroke="currentColor" stroke-width="1.7" /></svg></i></button>`).join("")}
