@@ -17,7 +17,6 @@ import measurement_r1pro_scene as measurement
 
 
 PROFILES = {
-    'fit': ('FITstar', {}),
     'robot_connect_02': ('ABCITCstar', dict(success_first=1, endpoint_scouts=0,
                                         initial_sparse_collision_checks=1, connection_scouts=1,
                                         connection_scout_time=1.0, connection_scout_range=0.02)),
@@ -55,9 +54,6 @@ def main():
     original = get_params(query).params
     base = dict(zip(original.keys, original.values))
     originals = {'ABCITCstar': original}
-    for planner in {PROFILES[p][0] for p in args.profiles} - {'FITstar', 'ABCITCstar'}:
-        query.planner_config = planner
-        originals[planner] = get_params(query).params
     base.update(abc_enabled='1', batch_size='199', differential_scouts='1',
                 coordinate_scouts='1', interpolation_scouts='0')
     uri = rosnode.get_api_uri(rosgraph.Master(rospy.get_name()), '/move_group')

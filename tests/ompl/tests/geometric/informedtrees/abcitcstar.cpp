@@ -8,8 +8,7 @@
 #include "ompl/base/spaces/SE3StateSpace.h"
 #include "ompl/base/terminationconditions/IterationTerminationCondition.h"
 #include "ompl/geometric/planners/informedtrees/ABCITCstar.h"
-#include "ompl/geometric/planners/informedtrees/FITstar.h"
-#include "ompl/geometric/planners/informedtrees/fitstar/AdaptiveBatchSize.h"
+#include "ompl/geometric/planners/informedtrees/abcitcstar/AdaptiveBatchSize.h"
 namespace ob=ompl::base; namespace og=ompl::geometric; namespace abc=og::abcitcstar;
 BOOST_AUTO_TEST_CASE(MoveItCanConfigureSearchBudget)
 {
@@ -166,11 +165,11 @@ BOOST_AUTO_TEST_CASE(CertifiedPathResumeAndReset)
     planner.clear(); BOOST_CHECK_EQUAL(planner.getABCStatistics().batches,0u);
     BOOST_CHECK_EQUAL(planner.getBatchSize(),40u);
 }
-BOOST_AUTO_TEST_CASE(DisabledMatchesFITSamplingAndHasNoRegionManager)
+BOOST_AUTO_TEST_CASE(DisabledSamplingIsReproducibleWithoutRegions)
 {
     Problem p; ob::Cost cost(std::numeric_limits<double>::infinity());
-    abc::RandomGeometricGraph guided(p.si,cost); og::fitstar::RandomGeometricGraph original(p.si,cost);
-    guided.setABCEnabled(false);
+    abc::RandomGeometricGraph guided(p.si,cost); abc::RandomGeometricGraph original(p.si,cost);
+    guided.setABCEnabled(false); original.setABCEnabled(false);
     ob::PlannerInputStates a,b; a.use(p.problem); b.use(p.problem);
     guided.setup(p.problem,&a); original.setup(p.problem,&b); guided.setLocalSeed(91); original.setLocalSeed(91);
     BOOST_REQUIRE(guided.addStates(31,ob::plannerNonTerminatingCondition()));
@@ -347,29 +346,22 @@ BOOST_AUTO_TEST_CASE(ScoutsCountEvaluatedWorkAndIsolateOldLife)
 
 BOOST_AUTO_TEST_CASE(AdaptiveAreaBelongsToEachQueryAndHandlesStraightPaths)
 {
-    using namespace og::fitstar;
-    unsigned int batch=199;
-    double area=0., minimum=0.;
-    ob::Cost cost(2.);
-    AdaptiveBatchSize first(LOG,cost,1.,batch,area,minimum,199,20,2,"test");
-    first.adjustBatchSize(LOG);
+    double area=0., otherArea=0., straightArea=0.;
+    auto batch=[](double cost,double &initial) {
+        return abc::adaptiveBatchSize(cost,1.,199,initial,199,20,2);
+    };
+    BOOST_CHECK_EQUAL(batch(std::numeric_limits<double>::infinity(),area),199u);
+    BOOST_CHECK_EQUAL(area,0.);
+    const auto first=batch(2.,area);
     BOOST_CHECK_GT(area,0.);
     const auto initial=area;
-    cost=ob::Cost(1.2);
-    AdaptiveBatchSize next(LOG,cost,1.,batch,area,minimum,199,20,2,"test");
-    const auto reduced=next.adjustBatchSize(LOG);
+    const auto reduced=batch(1.2,area);
     BOOST_CHECK_EQUAL(area,initial);
-    BOOST_CHECK_LE(reduced,199u);
+    BOOST_CHECK_LT(reduced,first);
     BOOST_CHECK_GE(reduced,20u);
-    double otherArea=0.;
-    cost=ob::Cost(4.);
-    AdaptiveBatchSize other(LOG,cost,1.,batch,otherArea,minimum,199,20,2,"other");
-    other.adjustBatchSize(LOG);
+    batch(4.,otherArea);
     BOOST_CHECK_GT(otherArea,area);
-    double straightArea=0.;
-    cost=ob::Cost(1.);
-    AdaptiveBatchSize straight(LOG,cost,1.,batch,straightArea,minimum,199,20,2,"straight");
-    const auto straightBatch=straight.adjustBatchSize(LOG);
+    const auto straightBatch=batch(1.,straightArea);
     BOOST_CHECK_GE(straightBatch,20u);
     BOOST_CHECK_LE(straightBatch,199u);
 }

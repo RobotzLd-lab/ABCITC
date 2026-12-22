@@ -41,15 +41,13 @@
 
 #include "ompl/base/objectives/PathLengthOptimizationObjective.h"
 #include "ompl/geometric/PathGeometric.h"
-#include "ompl/geometric/planners/informedtrees/fitstar/AdaptiveBatchSize.h"
+#include "ompl/geometric/planners/informedtrees/abcitcstar/AdaptiveBatchSize.h"
 
 #include <fstream>
 #include <sys/stat.h>
 
 using namespace std::string_literals;
 using namespace ompl::geometric::abcitcstar;
-using ompl::geometric::fitstar::AdaptiveBatchSize;
-using ompl::geometric::fitstar::DecayMethod;
 
 namespace ompl
 {
@@ -835,10 +833,9 @@ namespace ompl
             {
                 lastsolutionCost_ = solutionCost_;
                 const double lowerBound = graph_.minPossibleCost().value();
-                AdaptiveBatchSize policy(DecayMethod::LOG, solutionCost_, lowerBound, batchSize_,
-                                         S_max_initial_, S_min_initial_, maxSamples_, minSamples_,
-                                         spaceInfo_->getStateDimension(), getName());
-                setBatchSize(policy.adjustBatchSize(DecayMethod::LOG));
+                setBatchSize(abcitcstar::adaptiveBatchSize(solutionCost_.value(), lowerBound, batchSize_,
+                                                          S_max_initial_, maxSamples_, minSamples_,
+                                                          spaceInfo_->getStateDimension()));
             }
 
             // Add new states, also prunes states if enabled. The method returns true if all states have been added.
@@ -1015,7 +1012,7 @@ namespace ompl
 
                1. The best edge in the forward search has a closed target (i.e. there is a path to an edge in the
                   forward queue). Since we expand the reverse queue ordered by effort in the case that the suboptimality
-                  factor is infite, and multiquery planning is enabled, this is the lowest effort path.
+                  factor is infinite, and multiquery planning is enabled, this is the lowest effort path.
 
                2. We already found a possible path, and there is no way that a lower effort path exists.
 
@@ -1281,24 +1278,24 @@ namespace ompl
                 {
                     OMPL_INFORM("\033[32m%s (%u iterations): Found an exact solution of cost %.4f.\033[0m", name_.c_str(), iteration_,
                                 solutionCost_.value());
-                    const char* Afilename_cost_fit = "/tmp/result_cost_abcitc.csv";
+                    const char* Afilename_cost_abcitc = "/tmp/result_cost_abcitc.csv";
                     struct stat sb4;
-                    std::ofstream myFile_cost_fit;
+                    std::ofstream myFile_cost_abcitc;
 
                       // Check if file for COST was created
 
-                    if (stat(Afilename_cost_fit, &sb4) == 0) {
+                    if (stat(Afilename_cost_abcitc, &sb4) == 0) {
                         OMPL_INFORM("File exists and load new COST - ABCITC*");
-                        myFile_cost_fit.open("/tmp/result_cost_abcitc.csv", std::ios::out | std::ios::app | std::ios::binary); 
-                        myFile_cost_fit << solutionCost_.value() << ",";
+                        myFile_cost_abcitc.open("/tmp/result_cost_abcitc.csv", std::ios::out | std::ios::app | std::ios::binary);
+                        myFile_cost_abcitc << solutionCost_.value() << ",";
                     }
                     else {
                         OMPL_INFORM("File does not exisit ->create new file - ABCITC*");
-                        myFile_cost_fit.open("/tmp/result_cost_abcitc.csv");
-                        myFile_cost_fit << solutionCost_.value() << ",";
+                        myFile_cost_abcitc.open("/tmp/result_cost_abcitc.csv");
+                        myFile_cost_abcitc << solutionCost_.value() << ",";
                     }
 
-                    myFile_cost_fit.close();
+                    myFile_cost_abcitc.close();
                     break;
                 }
                 case ompl::base::PlannerStatus::StatusType::APPROXIMATE_SOLUTION:

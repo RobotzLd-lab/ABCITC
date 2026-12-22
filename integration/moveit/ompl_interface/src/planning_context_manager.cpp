@@ -42,49 +42,7 @@
 // OMPL version
 #include <ompl/config.h>
 
-#include <ompl/geometric/planners/AnytimePathShortening.h>
-#include <ompl/geometric/planners/rrt/RRT.h>
-#include <ompl/geometric/planners/rrt/pRRT.h>
-#include <ompl/geometric/planners/rrt/RRTConnect.h>
-#include <ompl/geometric/planners/rrt/TRRT.h>
-#include <ompl/geometric/planners/rrt/LazyRRT.h>
-#include <ompl/geometric/planners/est/EST.h>
-#include <ompl/geometric/planners/sbl/SBL.h>
-#include <ompl/geometric/planners/sbl/pSBL.h>
-#include <ompl/geometric/planners/kpiece/KPIECE1.h>
-#include <ompl/geometric/planners/kpiece/BKPIECE1.h>
-#include <ompl/geometric/planners/kpiece/LBKPIECE1.h>
-#include <ompl/geometric/planners/rrt/RRTstar.h>
-#include <ompl/geometric/planners/lidingxx/LIDINGXX.h>
-#include <ompl/geometric/planners/prm/PRM.h>
-#include <ompl/geometric/planners/prm/PRMstar.h>
-#include <ompl/geometric/planners/fmt/FMT.h>
-#include <ompl/geometric/planners/fmt/BFMT.h>
-#include <ompl/geometric/planners/pdst/PDST.h>
-#include <ompl/geometric/planners/stride/STRIDE.h>
-#include <ompl/geometric/planners/rrt/BiTRRT.h>
-#include <ompl/geometric/planners/rrt/LBTRRT.h>
-#include <ompl/geometric/planners/est/BiEST.h>
-#include <ompl/geometric/planners/est/ProjEST.h>
-#include <ompl/geometric/planners/prm/LazyPRM.h>
-#include <ompl/geometric/planners/prm/LazyPRMstar.h>
-#include <ompl/geometric/planners/prm/SPARS.h>
-#include <ompl/geometric/planners/prm/SPARStwo.h>
-// TODO: remove when ROS Melodic and older are no longer supported
-// #if OMPL_VERSION_VALUE >= 1005000
-#include <ompl/geometric/planners/informedtrees/AITstar.h>
-#include <ompl/geometric/planners/informedtrees/ABITstar.h>
 #include <ompl/geometric/planners/informedtrees/ABCITCstar.h>
-#include <ompl/geometric/planners/informedtrees/BITstar.h>
-#include <ompl/geometric/planners/informedtrees/EITstar.h>
-#include <ompl/geometric/planners/informedtrees/EIRMstar.h>
-#include <ompl/geometric/planners/informedtrees/FITstar.h>
-#include <ompl/geometric/planners/informedtrees/DITstar.h>
-#include <ompl/geometric/planners/informedtrees/FDITstar.h>
-#include <ompl/geometric/planners/informedtrees/MSTstar.h>
-#include <ompl/geometric/planners/informedtrees/MITstar.h>
-#include <ompl/geometric/planners/informedtrees/GITstar.h>
-// #endif
 
 #include <moveit/ompl_interface/parameterization/joint_space/joint_model_state_space_factory.h>
 #include <moveit/ompl_interface/parameterization/joint_space/joint_model_state_space.h>
@@ -210,37 +168,6 @@ ompl_interface::MultiQueryPlannerAllocator::allocatePersistentPlanner(const ob::
 {
   return nullptr;
 };
-// TODO: remove when ROS Melodic and older are no longer supported
-// namespace is scoped instead of global because of GCC bug 56480
-#if OMPL_VERSION_VALUE >= 1005000
-namespace ompl_interface
-{
-template <>
-inline ompl::base::Planner*
-MultiQueryPlannerAllocator::allocatePersistentPlanner<ompl::geometric::PRM>(const ob::PlannerData& data)
-{
-  return new og::PRM(data);
-};
-template <>
-inline ompl::base::Planner*
-MultiQueryPlannerAllocator::allocatePersistentPlanner<ompl::geometric::PRMstar>(const ob::PlannerData& data)
-{
-  return new og::PRMstar(data);
-};
-template <>
-inline ompl::base::Planner*
-MultiQueryPlannerAllocator::allocatePersistentPlanner<ompl::geometric::LazyPRM>(const ob::PlannerData& data)
-{
-  return new og::LazyPRM(data);
-};
-template <>
-inline ompl::base::Planner*
-MultiQueryPlannerAllocator::allocatePersistentPlanner<ompl::geometric::LazyPRMstar>(const ob::PlannerData& data)
-{
-  return new og::LazyPRMstar(data);
-};
-}  // namespace ompl_interface
-#endif
 
 ompl_interface::PlanningContextManager::PlanningContextManager(moveit::core::RobotModelConstPtr robot_model,
                                                                constraint_samplers::ConstraintSamplerManagerPtr csm)
@@ -284,47 +211,7 @@ void ompl_interface::PlanningContextManager::registerPlannerAllocatorHelper(cons
 
 void ompl_interface::PlanningContextManager::registerDefaultPlanners()
 {
-  registerPlannerAllocatorHelper<og::AnytimePathShortening>("geometric::AnytimePathShortening");
-  registerPlannerAllocatorHelper<og::BFMT>("geometric::BFMT");
-  registerPlannerAllocatorHelper<og::BiEST>("geometric::BiEST");
-  registerPlannerAllocatorHelper<og::BiTRRT>("geometric::BiTRRT");
-  registerPlannerAllocatorHelper<og::BKPIECE1>("geometric::BKPIECE");
-  registerPlannerAllocatorHelper<og::EST>("geometric::EST");
-  registerPlannerAllocatorHelper<og::FMT>("geometric::FMT");
-  registerPlannerAllocatorHelper<og::KPIECE1>("geometric::KPIECE");
-  registerPlannerAllocatorHelper<og::LazyPRM>("geometric::LazyPRM");
-  registerPlannerAllocatorHelper<og::LazyPRMstar>("geometric::LazyPRMstar");
-  registerPlannerAllocatorHelper<og::LazyRRT>("geometric::LazyRRT");
-  registerPlannerAllocatorHelper<og::LBKPIECE1>("geometric::LBKPIECE");
-  registerPlannerAllocatorHelper<og::LBTRRT>("geometric::LBTRRT");
-  registerPlannerAllocatorHelper<og::PDST>("geometric::PDST");
-  registerPlannerAllocatorHelper<og::PRM>("geometric::PRM");
-  registerPlannerAllocatorHelper<og::PRMstar>("geometric::PRMstar");
-  registerPlannerAllocatorHelper<og::ProjEST>("geometric::ProjEST");
-  registerPlannerAllocatorHelper<og::RRT>("geometric::RRT");
-  registerPlannerAllocatorHelper<og::RRTConnect>("geometric::RRTConnect");
-  registerPlannerAllocatorHelper<og::LIDINGXX>("geometric::LIDINGXX");
-  registerPlannerAllocatorHelper<og::RRTstar>("geometric::RRTstar");
-  registerPlannerAllocatorHelper<og::SBL>("geometric::SBL");
-  registerPlannerAllocatorHelper<og::SPARS>("geometric::SPARS");
-  registerPlannerAllocatorHelper<og::SPARStwo>("geometric::SPARStwo");
-  registerPlannerAllocatorHelper<og::STRIDE>("geometric::STRIDE");
-  registerPlannerAllocatorHelper<og::TRRT>("geometric::TRRT");
-  // TODO: remove when ROS Melodic and older are no longer supported
-  // #if OMPL_VERSION_VALUE >= 1005000
-  registerPlannerAllocatorHelper<og::AITstar>("geometric::AITstar");
-  registerPlannerAllocatorHelper<og::ABITstar>("geometric::ABITstar");
   registerPlannerAllocatorHelper<og::ABCITCstar>("geometric::ABCITCstar");
-  registerPlannerAllocatorHelper<og::BITstar>("geometric::BITstar");
-  registerPlannerAllocatorHelper<og::EITstar>("geometric::EITstar");
-  registerPlannerAllocatorHelper<og::EIRMstar>("geometric::EIRMstar");
-  registerPlannerAllocatorHelper<og::FITstar>("geometric::FITstar");
-  registerPlannerAllocatorHelper<og::DITstar>("geometric::DITstar");
-  registerPlannerAllocatorHelper<og::FDITstar>("geometric::FDITstar");
-  registerPlannerAllocatorHelper<og::MSTstar>("geometric::MSTstar");
-  registerPlannerAllocatorHelper<og::MITstar>("geometric::MITstar");
-  registerPlannerAllocatorHelper<og::GITstar>("geometric::GITstar");
-  // #endif
 }
 
 void ompl_interface::PlanningContextManager::registerDefaultStateSpaces()
@@ -494,8 +381,6 @@ ompl_interface::ModelBasedPlanningContextPtr ompl_interface::PlanningContextMana
   // leading to invalid trajectories. This workaround lets the user prevent this problem by forcing rejection sampling
   // in JointModelStateSpace.
   //
-  // Additionally, check if the requested planner is of the informed planner family (AITstar, ABITstar, BITstar) that
-  // does not support PoseModelStateSpace. If yes, force planning with JointModelStateSpace.
   ModelBasedStateSpaceFactoryPtr factory;
   auto it = pc->second.config.find("enforce_joint_model_state_space");
 
@@ -506,29 +391,7 @@ ompl_interface::ModelBasedPlanningContextPtr ompl_interface::PlanningContextMana
 
   if (it != pc->second.config.end() && boost::lexical_cast<bool>(it->second))
     factory = getStateSpaceFactory(JointModelStateSpace::PARAMETERIZATION_TYPE);
-  else if (planner_type == "geometric::AITstar")
-    factory = getStateSpaceFactory(JointModelStateSpace::PARAMETERIZATION_TYPE);
-  else if (planner_type == "geometric::ABITstar")
-    factory = getStateSpaceFactory(JointModelStateSpace::PARAMETERIZATION_TYPE);
   else if (planner_type == "geometric::ABCITCstar")
-    factory = getStateSpaceFactory(JointModelStateSpace::PARAMETERIZATION_TYPE);
-  else if (planner_type == "geometric::BITstar")
-    factory = getStateSpaceFactory(JointModelStateSpace::PARAMETERIZATION_TYPE);
-  else if (planner_type == "geometric::EITstar")
-    factory = getStateSpaceFactory(JointModelStateSpace::PARAMETERIZATION_TYPE);
-  else if (planner_type == "geometric::EIRMstar")
-    factory = getStateSpaceFactory(JointModelStateSpace::PARAMETERIZATION_TYPE);
-  else if (planner_type == "geometric::FITstar")
-    factory = getStateSpaceFactory(JointModelStateSpace::PARAMETERIZATION_TYPE);
-  else if (planner_type == "geometric::DITstar")
-    factory = getStateSpaceFactory(JointModelStateSpace::PARAMETERIZATION_TYPE);
-  else if (planner_type == "geometric::FDITstar")
-    factory = getStateSpaceFactory(JointModelStateSpace::PARAMETERIZATION_TYPE);
-  else if (planner_type == "geometric::MSTstar")
-    factory = getStateSpaceFactory(JointModelStateSpace::PARAMETERIZATION_TYPE);
-  else if (planner_type == "geometric::GITstar")
-    factory = getStateSpaceFactory(JointModelStateSpace::PARAMETERIZATION_TYPE);
-  else if (planner_type == "geometric::MITstar")
     factory = getStateSpaceFactory(JointModelStateSpace::PARAMETERIZATION_TYPE);
   else
     factory = getStateSpaceFactory(pc->second.group, req);

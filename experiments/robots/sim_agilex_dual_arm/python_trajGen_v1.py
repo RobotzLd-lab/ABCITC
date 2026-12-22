@@ -118,7 +118,7 @@ def message_dict(message):
 
 
 def interpolate_positions(waypoints, dt=0.001, qdmax=0.5):
-    """Use sim_darko's mstraj settings, retiming joint positions at a fixed dt."""
+    """Use mstraj, retiming joint positions at a fixed dt."""
     if not math.isfinite(dt) or dt <= 0 or not math.isfinite(qdmax) or qdmax <= 0:
         raise ValueError("Interpolation dt and qdmax must be finite positive numbers.")
     points = np.asarray(waypoints, dtype=float)
@@ -131,7 +131,7 @@ def interpolate_positions(waypoints, dt=0.001, qdmax=0.5):
     try:
         import roboticstoolbox as rtb
     except ImportError as error:
-        raise RuntimeError("mstraj interpolation requires roboticstoolbox-python, as used by sim_darko.") from error
+        raise RuntimeError("mstraj interpolation requires roboticstoolbox-python.") from error
     trajectory = rtb.tools.mstraj(points, dt=dt, tacc=0, qdmax=qdmax)
     result = np.asarray(trajectory.q, dtype=float)
     if result.ndim != 2 or result.shape[1] != points.shape[1] or not len(result) or not np.isfinite(result).all():
@@ -198,7 +198,7 @@ def export_trajectory(display, output_root, metadata=None, dt=0.001, qdmax=0.5):
             suffix += 1
             output = output_root / (stem + "_%d" % suffix)
 
-    # The 'path' topic follows sim_darko's RobotTrajectory bag format.
+    # The 'path' topic follows the RobotTrajectory bag format.
     # DisplayTrajectory additionally keeps the full starting state and segments.
     with rosbag.Bag(str(output / "trajectory.bag"), "w") as bag:
         time = genpy.Time.from_sec(stamp.timestamp())
@@ -443,10 +443,10 @@ def build_scene(objects, frame_id="base_footprint"):
 
 
 class MoveItPlanner:
-    """参考 sim_darko 的规划类，保留 sim_agilex_dual_arm 的导出和预计状态机制。"""
+    """保留 sim_agilex_dual_arm 的导出和预计状态机制。"""
 
     def __init__(self, scene_file_name=None, arm_group="both_arms", hand_group=None,
-                 eef_link=None, execute=False, output_dir=None, planner="RRTConnect",
+                 eef_link=None, execute=False, output_dir=None, planner="ABCITCstar",
                  planning_time=1.5, planning_attempts=50, scene_frame="base_footprint",
                  dt=0.001, qdmax=0.5, load_scene=False, scene_objects=None):
         import moveit_commander
@@ -855,7 +855,7 @@ class MoveItPlanner:
         return True
 
     def send_trajectory(self, host, port, file_path=None, timeout=5.0):
-        """Optional legacy DARKO TCP interface: filename bytes then pickled matrix."""
+        """Optional legacy TCP interface: filename bytes then pickled matrix."""
         if not host or not 0 < int(port) < 65536:
             raise ValueError("Configure the trajectory receiver host and port first.")
         if file_path is None:
@@ -929,7 +929,7 @@ if __name__ == '__main__':
     HAND_GROUP = "both_grippers"
     EEF_LINK = None                 # 双臂没有唯一末端，挂载逐项指定左右末端
     SCENE_FRAME = "base_footprint"
-    PLANNER = "RRTConnect"
+    PLANNER = "ABCITCstar"
     PLANNING_TIME = 5.0
     PLANNING_ATTEMPTS = 10
     OUTPUT_DIR = None               # None：本包 saved_trajectories，每次独立新目录

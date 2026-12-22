@@ -185,7 +185,7 @@ def plan_transfer(start, goal, joint_names, seconds):
     settings = SetPlannerParamsRequest()
     settings.pipeline_id = 'ompl'
     settings.group = 'both_arms_torso'
-    settings.planner_config = 'RRTConnect'
+    settings.planner_config = 'ABCITCstar'
     settings.replace = False
     settings.params = PlannerParams(keys=['longest_valid_segment_fraction'], values=['0.0002'])
     rospy.ServiceProxy('/set_planner_params', SetPlannerParams)(settings)
@@ -199,7 +199,7 @@ def plan_transfer(start, goal, joint_names, seconds):
     r = request.motion_plan_request
     r.start_state = start
     r.group_name = 'both_arms_torso'
-    r.planner_id = 'RRTConnect'
+    r.planner_id = 'ABCITCstar'
     r.allowed_planning_time = seconds
     r.num_planning_attempts = 1
     r.max_velocity_scaling_factor = .1

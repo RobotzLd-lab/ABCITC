@@ -256,7 +256,7 @@ void ABCSampler::begin(std::size_t count,const std::vector<std::shared_ptr<State
         if(plan_[n].region>=0) continue;
         double total=0;
         for(std::size_t i=0;i<regions_.size();++i) if(assigned[i]<cap) total+=options_.delta+std::max(0.,regions_[i].quality);
-        if(total<=0) continue; // Too few separated regions: excess remains original FIT* sampling.
+        if(total<=0) continue; // Too few separated regions: use base samples for the remaining slots.
         double draw=rng_.uniformReal(0,total);
         for(std::size_t i=0;i<regions_.size();++i)
             if(assigned[i]<cap && (draw-=options_.delta+std::max(0.,regions_[i].quality))<=0)

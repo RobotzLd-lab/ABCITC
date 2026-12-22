@@ -4,7 +4,7 @@
 arm_group: left_arm
 hand_group: left_gripper
 eef_link: left_link6
-planner: RRTConnect
+planner: ABCITCstar
 planning_time: 5.0
 planning_attempts: 10
 output_dir: ../saved_trajectories

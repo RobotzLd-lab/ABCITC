@@ -27,7 +27,7 @@ import measurement_agilex_dual_arm_scene as measurement
 class RecordingTests(unittest.TestCase):
     def test_abcitc_ablation_updates_only_requested_group_parameters(self):
         for success_first in (0, 1):
-            args = Namespace(planners=['ABCITCstar', 'FITstar', 'EITstar', 'AITstar'],
+            args = Namespace(planners=['ABCITCstar'],
                              abcitc_connection_scouts=0, abcitc_success_first=success_first,
                              service_timeout=10)
             with patch.object(measurement.rospy, 'wait_for_service'), \

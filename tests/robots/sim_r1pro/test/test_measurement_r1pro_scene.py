@@ -86,7 +86,7 @@ class MeasurementTests(unittest.TestCase):
         request = MotionPlanRequest(planner_id='ABCITCstar', group_name='both_arms_torso',
                                     allowed_planning_time=5, num_planning_attempts=10)
         original = copy.deepcopy(request)
-        planner = MODULE.MoveItPlanner(request, 'AITstar')
+        planner = MODULE.MoveItPlanner(request, 'ABCITCstar')
         received = []
         def service(req):
             received.append(copy.deepcopy(req.motion_plan_request))
@@ -99,7 +99,7 @@ class MeasurementTests(unittest.TestCase):
         self.assertTrue(planner.check_traj())
         self.assertTrue(planner.check_traj())
         expected = copy.deepcopy(original)
-        expected.planner_id = 'AITstar'
+        expected.planner_id = 'ABCITCstar'
         self.assertEqual(received, [expected, expected])
         self.assertEqual(request, original)
 
@@ -147,7 +147,7 @@ class MeasurementTests(unittest.TestCase):
             plot.assert_called_once_with(directory, MODULE.Test_planner, False, cost_source='native')
 
     def test_plots_export_default_planners_including_empty_costs(self):
-        self.assertEqual(MODULE.Test_planner, ["ABCITCstar", "FITstar", "EITstar", "AITstar"])
+        self.assertEqual(MODULE.Test_planner, ["ABCITCstar"])
         with tempfile.TemporaryDirectory() as temp:
             directory = Path(temp)
             for i, planner in enumerate(MODULE.Test_planner):
@@ -175,17 +175,17 @@ class MeasurementTests(unittest.TestCase):
             self.assertAlmostEqual(rates['ABCITC*'], 1/3)
             self.assertTrue(all(math.isnan(rate) for label,rate in rates.items() if label != 'ABCITC*'))
 
-    def test_new_cost_plot_uses_successful_returned_costs_for_two_planners(self):
+    def test_new_cost_plot_uses_successful_returned_costs_for_abcitc(self):
         with tempfile.TemporaryDirectory() as temp:
             directory = Path(temp)
             (directory/'metadata.json').write_text(json.dumps({'cost_plot_source':'returned'}))
             (directory/'trial_details.csv').write_text(
-                'Planner,Success,ReturnedTrajectoryCostL1\nFITstar,True,0.5\n'
+                'Planner,Success,ReturnedTrajectoryCostL1\n'
                 'ABCITCstar,True,12.0\nABCITCstar,False,99.0\n')
             (directory/'result_cost_abcitc.csv').write_text('200.0,\n')
             with mock.patch('matplotlib.axes.Axes.scatter', autospec=True) as scatter:
-                MODULE.plot_results(directory, ['FITstar','ABCITCstar'])
-            self.assertCountEqual([list(c.args[2]) for c in scatter.call_args_list], [[.5],[12.]])
+                MODULE.plot_results(directory, ['ABCITCstar'])
+            self.assertCountEqual([list(c.args[2]) for c in scatter.call_args_list], [[12.]])
 
     def test_native_override_uses_only_first_cost_in_each_trial_row(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -211,7 +211,7 @@ class MeasurementTests(unittest.TestCase):
             def service(name, service_type):
                 if name == '/get_planner_params':
                     def params(q):
-                        values = {'type': 'geometric::' + q.planner_config}
+                        values = {'type': 'geometric::' + q.planner_config, 'connection_scouts': '1'}
                         return SimpleNamespace(params=SimpleNamespace(keys=list(values),values=list(values.values())))
                     return params
                 self.assertEqual(name, '/plan_kinematic_path')

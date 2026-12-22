@@ -24,7 +24,7 @@ from python_g1 import GROUP_JOINTS
 class MeasurementTests(unittest.TestCase):
     def test_abcitc_ablation_updates_only_requested_group_parameters(self):
         for success_first in (0, 1):
-            args = Namespace(planners=['ABCITCstar', 'FITstar', 'EITstar', 'AITstar'],
+            args = Namespace(planners=['ABCITCstar'],
                              abcitc_connection_scouts=0, abcitc_success_first=success_first,
                              service_timeout=10)
             with mock.patch.object(MODULE.rospy, 'wait_for_service'), \
@@ -124,7 +124,7 @@ class MeasurementTests(unittest.TestCase):
 
     def test_each_trial_copies_same_request(self):
         request = MotionPlanRequest(group_name='both_arms', allowed_planning_time=3.)
-        planner = MODULE.MoveItPlanner(request, 'AITstar')
+        planner = MODULE.MoveItPlanner(request, 'ABCITCstar')
         received = []
         def plan(argument):
             received.append(copy.deepcopy(argument.motion_plan_request))
@@ -134,7 +134,7 @@ class MeasurementTests(unittest.TestCase):
         self.assertTrue(planner.check_traj())
         self.assertTrue(planner.check_traj())
         self.assertEqual(received[0], received[1])
-        self.assertEqual(received[0].planner_id, 'AITstar')
+        self.assertEqual(received[0].planner_id, 'ABCITCstar')
         self.assertEqual(request.planner_id, '')
 
     def test_plot_rules_identical_and_exports_succeed(self):

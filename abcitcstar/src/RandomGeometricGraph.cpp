@@ -1064,7 +1064,7 @@ namespace ompl
             double RandomGeometricGraph::computeRadius(std::size_t numInformedSamples) const
             {
                 // Compute and return the radius. Note to self: double / int -> double. You looked it up. It's fine.
-                // RRT*
+                // Radius for tree connections
                 // return radiusFactor_ *
                 //        std::pow(2.0 * (1.0 + 1.0 / dimension_) *
                 //                     (sampler_->getInformedMeasure(solutionCost_) / unitNBallMeasure_) *
@@ -1078,7 +1078,7 @@ namespace ompl
                 //                     (std::log(static_cast<double>(numInformedSamples)) / numInformedSamples),
                 //                 1.0 / dimension_);
 
-                // PRM*
+                // Radius for graph connections
                 return radiusFactor_ * 2.0 *
                        std::pow((1.0 + 1.0 / dimension_) *
                                     (sampler_->getInformedMeasure(solutionCost_) / unitNBallMeasure_) *

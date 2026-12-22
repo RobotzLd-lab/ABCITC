@@ -1,2 +1,2 @@
-# Same mstraj dependency used by sim_darko, pinned to the tested environment.
+# mstraj dependency, pinned to the tested environment.
 roboticstoolbox-python==1.1.1

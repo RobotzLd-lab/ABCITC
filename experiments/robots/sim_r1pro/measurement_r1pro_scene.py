@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""R1Pro counterpart of measurement_darko_scene.py, using RViz's single request.
+"""R1 Pro planning trials, using RViz's single request.
 
 Independent plan-only trials per planner; success CSVs, native cost logs,
 and solution-cost/success-rate PDF/SVG figures. Never inserts waypoints or executes motion.
@@ -24,10 +24,10 @@ from moveit_msgs.srv import (
 )
 
 
-Test_planner = ["ABCITCstar", "FITstar", "EITstar", "AITstar"]
+Test_planner = ["ABCITCstar"]
 iter_num = 50
 HERE = Path(__file__).resolve().parent
-# Like Darko's `if True`: True runs trials then plots; False only plots saved data.
+# True runs trials then plots; False only plots saved data.
 # RViz/MoveIt itself is started separately with the launch file.
 RUN_BENCHMARK = True
 # For RUN_BENCHMARK=False, select a result directory, or None for the latest run.
@@ -35,11 +35,6 @@ PLOT_DIRECTORY = None
 DEFAULT_SNAPSHOT = HERE / 'config' / 'measurement_r1pro_scene.bag'
 PLANNER_FILES = {
     'ABCITCstar': ('ABCITC', '/tmp/result_cost_abcitc.csv'),
-    'FITstar': ('FIT', '/tmp/result_cost_fit.csv'),
-    'EITstar': ('EIT', '/tmp/result_cost_eit.csv'),
-    'AITstar': ('AIT', '/tmp/result_cost_ait.csv'),
-    # Allow --plot-only to read historical runs made before AITstar replaced it.
-    'RRTConnect': ('RRTConnect', None),
 }
 
 
@@ -180,7 +175,7 @@ class MoveItPlanner:
         self.last_result = None
 
     def check_traj(self):
-        # Same plan-only trial as Darko's check_traj(), using exactly the request
+        # Plan only, using exactly the request
         # sent by RViz instead of reconstructing it with different tolerances.
         self.last_result = self.plan_service(GetMotionPlanRequest(
             motion_plan_request=copy.deepcopy(self.request))).motion_plan_response
@@ -260,7 +255,7 @@ def plot_results(directory, planners, show=False, cost_source=None):
             with cost_path.open(newline='') as handle:
                 rows = list(csv.reader(handle))
             for row in rows:
-                # Preserve the Darko script's first-value and >1 cost filter.
+                # Preserve the first-value and >1 cost filter.
                 if row and row[0] and math.isfinite(float(row[0])) and float(row[0]) > 1:
                     values.append(float(row[0]))
         costs.append(values)
@@ -286,21 +281,18 @@ def plot_results(directory, planners, show=False, cost_source=None):
                                                   if counts[-1] is not None else 'summary of'))
     labels = [p.replace('star', '*') for p in planners]
     # Use the same algorithm order and colors in both figures.
-    plot_order = ['AITstar', 'EITstar', 'FITstar', 'ABCITCstar']
+    plot_order = ["ABCITCstar"]
     indices = sorted(range(len(planners)),
                      key=lambda i: plot_order.index(planners[i])
                      if planners[i] in plot_order else len(plot_order) + i)
     planner_colors = {
         'ABCITCstar': '#E76254',
-        'FITstar': '#F6C89F',
-        'EITstar': '#8ECFC9',
-        'AITstar': '#A9D6E5',
     }
     label_fontsize, tick_fontsize, annotation_fontsize = 18, 15, 10
     width_scale = 2 / 3
     # Both canvases are 7 inches tall; shared margins align their x-axes.
     vertical_margins = {'bottom': .13, 'top': .97}
-    # Match sim_darko/data_from_measurement/solution_cost.pdf: 576 x 504 pt.
+    # Export solution_cost.pdf: 576 x 504 pt.
     fig, ax = plt.subplots(figsize=(8, 7))
     rng = np.random.default_rng(0)
     for position, i in enumerate(indices, start=1):
@@ -353,8 +345,7 @@ def plot_results(directory, planners, show=False, cost_source=None):
     fig.subplots_adjust(**vertical_margins)
     fig.savefig(directory/'solution_cost.pdf')
     fig.savefig(directory/'solution_cost.svg')
-    # Match sim_darko/data_from_measurement/success_rate.pdf: 216 x 504 pt.
-    # Fit four categories inside the fixed canvas instead of widening it.
+    # Export success_rate.pdf: 216 x 504 pt.
     fig2, ax = plt.subplots(figsize=(3, 7))
     fig2.subplots_adjust(left=.26, right=.95, **vertical_margins)
     bar_colors = [planner_colors.get(planners[i], '#B8DDD0') for i in indices]

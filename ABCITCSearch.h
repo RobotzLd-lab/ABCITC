@@ -218,7 +218,7 @@ namespace ompl
             const abcitcstar::ABCSampler *getABCSampler() const { return graph_.getABCSampler(); }
         protected:
             // ---
-            // The settings that turn ABCITC* into EIRM*.
+            // Multiquery settings for ABCITC*.
             // ---
 
             /** \brief Set wheter multiquery is enabled or not. */
@@ -404,7 +404,6 @@ namespace ompl
             double S_max_initial_{0.0};
 
             /** \brief Min area of the sampled ellipse */
-            double S_min_initial_{0.0};
 
             /** \brief Max sample numbers */
             const unsigned int maxSamples_{199u};

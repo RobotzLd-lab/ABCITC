@@ -57,7 +57,7 @@ def main():
     import matplotlib.pyplot as plt
     fig, ax = plt.subplots(figsize=(9, 4.5), constrained_layout=True)
     means = [r['rate'] for r in result]
-    ax.bar(range(len(result)), means, color=['#6694b8' if r['profile']=='fit' else '#db9c65' for r in result])
+    ax.bar(range(len(result)), means, color='#b77826')
     ax.errorbar(range(len(result)), means,
                 yerr=[[r['rate']-r['wilson95_low'] for r in result],
                       [r['wilson95_high']-r['rate'] for r in result]],

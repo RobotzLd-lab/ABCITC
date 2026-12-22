@@ -10,7 +10,7 @@ for ((i=0;i<${#args[@]};i++)); do
         --output=*) OUTPUT_DIR="${args[i]#*=}" ;;
         --help|-h)
             echo 'Usage: bash sim_r1pro/run_optimized_abcitc.sh [measurement options]'
-            echo 'Builds matched local OMPL/MoveIt libraries; compares FIT* with ABCITC.'
+            echo 'Builds matched local OMPL/MoveIt libraries; runs ABCITC*.'
             echo 'Defaults: 50 trials each, 5 s, 50 attempts, saved R1Pro scene.'
             echo 'Options: --output DIRECTORY --iterations N --blocks N --planning-time SECONDS --attempts N'
             echo 'Uses independent headless ROS server (R1PRO_ABCITC_PORT, default 11332).'
@@ -18,5 +18,5 @@ for ((i=0;i<${#args[@]};i++)); do
     esac
 done
 bash "$SIM_DIR/run_abcitc_tuning.sh" --output "$OUTPUT_DIR" \
-    --iterations 50 --planning-time 5 --attempts 50 --profiles fit robot_connect_10 "$@"
+    --iterations 50 --planning-time 5 --attempts 50 --profiles robot_connect_10 "$@"
 python3 "$SIM_DIR/summarize_abcitc_tuning.py" "$OUTPUT_DIR"

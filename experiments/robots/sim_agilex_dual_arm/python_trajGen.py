@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Plan/export AgileX Dual-Arm trajectories and run configurable DARKO-style motion workflows."""
+"""Plan/export AgileX Dual-Arm trajectories and run configurable motion workflows."""
 
 import argparse
 import copy
@@ -120,7 +120,7 @@ def message_dict(message):
 
 
 def interpolate_positions(waypoints, dt=0.001, qdmax=0.5):
-    """Use sim_darko's mstraj settings, retiming joint positions at a fixed dt."""
+    """Use mstraj, retiming joint positions at a fixed dt."""
     if not math.isfinite(dt) or dt <= 0 or not math.isfinite(qdmax) or qdmax <= 0:
         raise ValueError("Interpolation dt and qdmax must be finite positive numbers.")
     points = np.asarray(waypoints, dtype=float)
@@ -133,7 +133,7 @@ def interpolate_positions(waypoints, dt=0.001, qdmax=0.5):
     try:
         import roboticstoolbox as rtb
     except ImportError as error:
-        raise RuntimeError("mstraj interpolation requires roboticstoolbox-python, as used by sim_darko.") from error
+        raise RuntimeError("mstraj interpolation requires roboticstoolbox-python.") from error
     trajectory = rtb.tools.mstraj(points, dt=dt, tacc=0, qdmax=qdmax)
     result = np.asarray(trajectory.q, dtype=float)
     if result.ndim != 2 or result.shape[1] != points.shape[1] or not len(result) or not np.isfinite(result).all():
@@ -197,7 +197,7 @@ def export_trajectory(display, output_root, metadata=None, dt=0.001, qdmax=0.5):
             suffix += 1
             output = output_root / (stem + "_%d" % suffix)
 
-    # The 'path' topic follows sim_darko's RobotTrajectory bag format.
+    # The 'path' topic follows the RobotTrajectory bag format.
     # DisplayTrajectory additionally keeps the full starting state and segments.
     with rosbag.Bag(str(output / "trajectory.bag"), "w") as bag:
         time = genpy.Time.from_sec(stamp.timestamp())
@@ -439,10 +439,10 @@ def read_scene(path):
 
 
 class MoveItPlanner:
-    """DARKO-style planning interface with editable AgileX Dual-Arm groups, paths and targets."""
+    """planning interface with editable AgileX Dual-Arm groups, paths and targets."""
 
     def __init__(self, scene_file_name=None, arm_group="left_arm", hand_group=None,
-                 eef_link=None, execute=False, output_dir=None, planner="RRTConnect",
+                 eef_link=None, execute=False, output_dir=None, planner="ABCITCstar",
                  planning_time=1.5, planning_attempts=50, scene_frame="base_footprint",
                  dt=0.001, qdmax=0.5):
         import moveit_commander
@@ -767,7 +767,7 @@ class MoveItPlanner:
         return True
 
     def send_trajectory(self, host, port, file_path=None, timeout=5.0):
-        """Optional legacy DARKO TCP interface: filename bytes then pickled matrix."""
+        """Optional legacy TCP interface: filename bytes then pickled matrix."""
         if not host or not 0 < int(port) < 65536:
             raise ValueError("Configure the trajectory receiver host and port first.")
         if file_path is None:
@@ -828,13 +828,13 @@ class MoveItPlanner:
 
 
 def run_workflow(path, output_dir=None, execute=False, dt=0.001, qdmax=0.5):
-    """Editable equivalent of DARKO main: scene -> start -> attach -> goal -> detach."""
+    """Editable workflow: scene -> start -> attach -> goal -> detach."""
     config = read_yaml(path)
     base = Path(path).expanduser().resolve().parent
     planner = MoveItPlanner(arm_group=config.get("arm_group", "left_arm"),
         hand_group=config.get("hand_group"), eef_link=config.get("eef_link"),
         execute=execute, output_dir=output_dir or resolve_config_path(config.get("output_dir"), base),
-        planner=config.get("planner", "RRTConnect"), planning_time=config.get("planning_time", 1.5),
+        planner=config.get("planner", "ABCITCstar"), planning_time=config.get("planning_time", 1.5),
         planning_attempts=config.get("planning_attempts", 50), scene_frame=config.get("scene_frame", "base_footprint"),
         dt=dt, qdmax=qdmax)
     if config.get("clear_octomap", False):
@@ -899,7 +899,7 @@ def plan_trajectory(args):
 
     config = read_yaml(args.goal_file) if args.goal_file else {}
     group_name = args.group or config.get("group", "left_arm")
-    planner_id = args.planner or config.get("planner", "RRTConnect")
+    planner_id = args.planner or config.get("planner", "ABCITCstar")
     planning_time = config.get("planning_time", 5.0)
     velocity = config.get("velocity_scaling", 0.1)
     acceleration = config.get("acceleration_scaling", 0.1)
@@ -971,7 +971,7 @@ def plan_trajectory(args):
 def argument_parser():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", choices=("rviz", "plan", "workflow"), default="rviz",
-                        help="rviz: export displayed plan; plan: one goal; workflow: DARKO-style start/attach/goal/detach")
+                        help="rviz: export displayed plan; plan: one goal; workflow: start/attach/goal/detach")
     parser.add_argument("--workflow-file", help="Editable workflow YAML; default: config/trajectory_workflow.yaml")
     parser.add_argument("--execute", action="store_true", help="Execute workflow motions through the configured MoveIt controllers")
     parser.add_argument("--output-dir", help="Output root; default: package saved_trajectories/")
@@ -985,7 +985,7 @@ def argument_parser():
     targets.add_argument("--named-target", help="Named pose, e.g. home")
     targets.add_argument("--joint-goal", type=float, nargs="+", help="Joint positions: radians for arms, meters for grippers")
     parser.add_argument("--goal-file", help="YAML group/target/planner settings for plan mode")
-    parser.add_argument("--planner", help="Planner ID; default: RRTConnect")
+    parser.add_argument("--planner", help="Planner ID; default: ABCITCstar")
     parser.add_argument("--scene", help="Optional YAML or MoveIt .scene file, for plan mode")
     return parser
 

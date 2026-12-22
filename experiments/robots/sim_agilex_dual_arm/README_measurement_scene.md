@@ -1,6 +1,6 @@
 # AgileX Dual-Arm 场景算法测量
 
-`measurement_agilex_dual_arm_scene.py` 使用与 G1/R1Pro 相同的算法测量、轨迹 BAG、成功率 CSV、代价日志及绘图逻辑。默认比较 ABCITC*、FIT*、EIT*、AIT*，每种 50 次，只规划。ABCITC 配置沿用 G1 的 `connection_scouts: 1`，需要工作空间中对应的自定义 OMPL。
+`measurement_agilex_dual_arm_scene.py` 使用与 G1/R1Pro 相同的算法测量、轨迹 BAG、成功率 CSV、代价日志及绘图逻辑。默认运行 ABCITC*，共 50 次，只规划。ABCITC 配置沿用 G1 的 `connection_scouts: 1`，需要工作空间中对应的自定义 OMPL。
 
 当前场景为 `scene/guizi2.scene`，坐标系为 `base_footprint`，包含 6 个 Box 和两个圆柱。圆柱按冻结的规划起点转换到场景坐标系；`.scene` 保存几何，attach 关系与允许碰撞矩阵保存在 BAG/JSON 中。每次 `--capture-rviz` 会同步导出 `guizi2.scene`，包含附着物。
 
@@ -42,7 +42,7 @@ rosrun sim_agilex_dual_arm measurement_agilex_dual_arm_scene.py --capture-rviz -
 rosrun sim_agilex_dual_arm measurement_agilex_dual_arm_scene.py --snapshot /path/to/input.bag --restore-snapshot --iterations 50 --planning-time 3 --attempts 1
 
 # 只测量指定算法
-rosrun sim_agilex_dual_arm measurement_agilex_dual_arm_scene.py --capture-rviz --planners RRTConnect AITstar
+rosrun sim_agilex_dual_arm measurement_agilex_dual_arm_scene.py --capture-rviz --planners ABCITCstar
 
 # ABCITC* 消融：关闭双向连接，分别关闭/开启首解优先（每次独立启动）
 ./agilex_dual_arm_sim.sh --no-rviz --exit-after-measurement --abcitc-connection-scouts 0 --abcitc-success-first 0

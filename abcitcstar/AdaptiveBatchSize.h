@@ -32,22 +32,32 @@
  *  POSSIBILITY OF SUCH DAMAGE.
  *********************************************************************/
 
-// Authors: Marlin Strub, Liding Zhang, Xu Liang
+// Authors: Liding Zhang, Xu Liang
 
-#include "ompl/geometric/planners/informedtrees/fitstar/Edge.h"
+#pragma once
+#include <algorithm>
+#include <cmath>
+#include <cstddef>
 
-namespace ompl
+namespace ompl::geometric::abcitcstar
 {
-    namespace geometric
+    // initialArea belongs to this query and is reset by the search on clear.
+    inline unsigned int adaptiveBatchSize(double cost, double lowerBound, unsigned int current,
+                                          double &initialArea, unsigned int maximum,
+                                          unsigned int minimum, std::size_t dimension)
     {
-        namespace fitstar
-        {
-            Edge::Edge(const std::shared_ptr<State> &source, const std::shared_ptr<State> &target)
-              : source(source), target(target)
-            {
-            }
-        }  // namespace fitstar
-
-    }  // namespace geometric
-
-}  // namespace ompl
+        if (!std::isfinite(cost))
+            return current;
+        const double a = cost / 2.0;
+        const double c = lowerBound / 2.0;
+        const double area = std::acos(-1.0) * a * std::sqrt(std::max(0.0, a * a - c * c));
+        if (initialArea <= 0.0)
+            initialArea = area;
+        const double ratio = initialArea > 0.0 ? std::min(1.0, area / initialArea) : 0.0;
+        const double scale = static_cast<double>(minimum + maximum) / std::max<std::size_t>(1, dimension);
+        const double weight = 1.0 / (1.0 + std::exp(-10.0 * (ratio - 0.5)));
+        const double decay = std::log(1.0 + scale * weight) / std::log(1.0 + scale);
+        const auto count = static_cast<unsigned int>(minimum + (maximum - minimum) * decay);
+        return std::max(minimum, std::min(maximum, count));
+    }
+}

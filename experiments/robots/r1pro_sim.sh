@@ -8,7 +8,7 @@ if [[ "${1:-}" == --help || "${1:-}" == -h ]]; then
     echo 'Starts a separate ROS master (R1PRO_PORT, default 11321), RViz and MoveIt.'
     echo 'Restores the saved scene; keeps RViz open after the benchmark. Ctrl+C exits.'
     echo 'RUN_BENCHMARK=False or --plot-only DIRECTORY: save plots without starting RViz.'
-    echo 'Default comparison: ABCITC*, FIT*, EIT*, AIT* (matched local libraries).'
+    echo 'Planner: ABCITC* (matched local libraries).'
     echo '--no-rviz: headless; --exit-after-measurement: close the simulation when done.'
     exit 0
 fi

@@ -9,7 +9,7 @@ if [[ "${1:-}" == --help || "${1:-}" == -h ]]; then
     echo '启动独立 ROS master（AGILEX_DUAL_ARM_PORT，默认 11323）、RViz 和 MoveIt。'
     echo '恢复保存的场景；测量完成后保持 RViz 打开，按 Ctrl+C 退出。'
     echo 'RUN_BENCHMARK=False 或 --plot-only DIRECTORY: 仅从已有数据绘图。'
-    echo '默认比较: ABCITC*、FIT*、EIT*、AIT*（加载匹配的本地库）。'
+    echo '规划器: ABCITC*（加载匹配的本地库）。'
     echo '--no-rviz: 无界面模式；--exit-after-measurement: 测量完成后退出。'
     exit 0
 fi

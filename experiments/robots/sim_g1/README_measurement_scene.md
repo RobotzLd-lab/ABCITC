@@ -1,6 +1,6 @@
-# G1 场景规划算法对比
+# G1 场景 ABCITC* 规划测试
 
-`measurement_g1_scene.py` 默认恢复 `config/measurement_g1_scene.bag` 中捕获的完整 MoveIt 场景和 `both_arms` 请求。起止关节分别对应 `grasp` → `goal1`。四种算法为 ABCITC*、FIT*、EIT*、AIT*，每种默认独立测试 50 次，沿用捕获请求的 5 秒规划时间、10 次规划尝试。仅规划，不执行运动、不插入中间路点。
+`measurement_g1_scene.py` 默认恢复 `config/measurement_g1_scene.bag` 中捕获的完整 MoveIt 场景和 `both_arms` 请求。起止关节分别对应 `grasp` → `goal1`。ABCITC* 默认独立测试 50 次，沿用捕获请求的 5 秒规划时间、10 次规划尝试。仅规划，不执行运动、不插入中间路点。
 
 先加载工作空间并启动 G1 MoveIt：
 

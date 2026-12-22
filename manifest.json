@@ -1,6 +1,11 @@
 {
   "files": [
     {
+      "package_path": "abcitcstar/AdaptiveBatchSize.h",
+      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/abcitcstar/AdaptiveBatchSize.h",
+      "sha256": "b066747ddec5957f075aec5b4d210d34402d29eada49f64a6382ed19a1dba376"
+    },
+    {
       "package_path": "ABCITCstar.cpp",
       "source_path": "ompl/src/ompl/geometric/planners/informedtrees/src/ABCITCstar.cpp",
       "sha256": "aeae36d02470373307ede4623c520b992b7bd831d4f04e641ac3d53edb568869"
@@ -13,12 +18,12 @@
     {
       "package_path": "ABCITCSearch.cpp",
       "source_path": "ompl/src/ompl/geometric/planners/informedtrees/src/ABCITCSearch.cpp",
-      "sha256": "6378957b300f357f554f73b15871c541bd6b7bc428d386d69c6eecd0967b44f1"
+      "sha256": "ff88eb1ddc2a869156994289f332a1096fb758d2fc16ed171b2351d8f5c88f5a"
     },
     {
       "package_path": "ABCITCSearch.h",
       "source_path": "ompl/src/ompl/geometric/planners/informedtrees/ABCITCSearch.h",
-      "sha256": "8081c61d476a1da306b62c375b144f8cb6e5e2a60c1f7fa585bf4ca92d2136a1"
+      "sha256": "8016ca8f2b9630b0e8be16b2d13bff483541beb6d8c5829903c4bd3abc339950"
     },
     {
       "package_path": "abcitcstar/ABCSampler.h",
@@ -63,7 +68,7 @@
     {
       "package_path": "abcitcstar/src/ABCSampler.cpp",
       "source_path": "ompl/src/ompl/geometric/planners/informedtrees/abcitcstar/src/ABCSampler.cpp",
-      "sha256": "4042b9ada3dd553219d4bba7a416cd562cf584a5de184c49ea997b5251f4e64d"
+      "sha256": "60c357a750620827134938dc472ac66f4cac2151516685890960d04e93884b9f"
     },
     {
       "package_path": "abcitcstar/src/Edge.cpp",
@@ -78,7 +83,7 @@
     {
       "package_path": "abcitcstar/src/RandomGeometricGraph.cpp",
       "source_path": "ompl/src/ompl/geometric/planners/informedtrees/abcitcstar/src/RandomGeometricGraph.cpp",
-      "sha256": "69646c8aca5973c3e4bdffc61cf081a4cd4821c89bc5688ff9c1533591fa151e"
+      "sha256": "834c161b37043a2db1401fa45c1d216dfc81ad3915a7148e37694bf0634e5d6d"
     },
     {
       "package_path": "abcitcstar/src/ReverseQueue.cpp",
@@ -143,7 +148,7 @@
     {
       "package_path": "configs/robots/sim_agilex_dual_arm/config/ompl_planning.yaml",
       "source_path": "sim_agilex_dual_arm/config/ompl_planning.yaml",
-      "sha256": "3264afa9fe51f83902fe297f47f24fefa60f72ce44a26abf367d0125cc1fa0e6"
+      "sha256": "17c1c5a72e4892825edaf20eb6ba090df1f66f80ec164f137d2b7e2b8c7963ad"
     },
     {
       "package_path": "configs/robots/sim_agilex_dual_arm/config/ros_controllers.yaml",
@@ -168,12 +173,12 @@
     {
       "package_path": "configs/robots/sim_agilex_dual_arm/config/trajectory_goal.yaml",
       "source_path": "sim_agilex_dual_arm/config/trajectory_goal.yaml",
-      "sha256": "cd77a39cc62ad408957f976fffa9e6ce445f6839c1c39f88e6bde22736d90de7"
+      "sha256": "753683183e889ecaa62c77bfcb0fc10f98af8e977e6c92c73fcfbe1de2e72b9e"
     },
     {
       "package_path": "configs/robots/sim_agilex_dual_arm/config/trajectory_workflow.yaml",
       "source_path": "sim_agilex_dual_arm/config/trajectory_workflow.yaml",
-      "sha256": "5e6d5c941806b54176a15f849919ff3a951a5b8d66c544f7beddef42fd0c312b"
+      "sha256": "60d0ce180d34db34365d3ce5e91b4a3cc856244a0646a6a4f2edaa5414d2f863"
     },
     {
       "package_path": "configs/robots/sim_agilex_dual_arm/scene/agilex_dual_arm.scene",
@@ -248,7 +253,7 @@
     {
       "package_path": "configs/robots/sim_g1/config/ompl_planning.yaml",
       "source_path": "sim_g1/config/ompl_planning.yaml",
-      "sha256": "a8a949013b94c76f84b2e5cbb7ccdd167c441ff560feecb7247319fce64869f1"
+      "sha256": "3ce1085c9e942b876003b466949f3f4eb6e4b655ab5a647d7db5628599f2f914"
     },
     {
       "package_path": "configs/robots/sim_g1/config/ros_controllers.yaml",
@@ -313,7 +318,7 @@
     {
       "package_path": "configs/robots/sim_r1pro/config/ompl_planning.yaml",
       "source_path": "sim_r1pro/config/ompl_planning.yaml",
-      "sha256": "083e59b4faa814e086caf5ae20b38b95d8a4a73c84e414c6eacdaacf7440a56f"
+      "sha256": "970d6237edc6c5e11480942814873970bd0c1b4b88eb8267a01c548d10385ffb"
     },
     {
       "package_path": "configs/robots/sim_r1pro/config/r1pro_urdf.srdf",
@@ -416,104 +421,19 @@
       "sha256": "4682f993a86472ea56571fa397948fb8b1cab2af853a1b325d1598185d92ea97"
     },
     {
-      "package_path": "dependencies/FITstar.cpp",
-      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/src/FITstar.cpp",
-      "sha256": "ec8b3a3a970ab32e340e282f58c93d9e6c2aa3805c9659be679c574126c6426f"
-    },
-    {
-      "package_path": "dependencies/FITstar.h",
-      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/FITstar.h",
-      "sha256": "049b0919a599c6b05c245d4833fc3d3bac26ec6a26467c1cb61de8738e4cc2c4"
-    },
-    {
-      "package_path": "dependencies/fitstar/AdaptiveBatchSize.h",
-      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/fitstar/AdaptiveBatchSize.h",
-      "sha256": "513b2be8fc03d507748d3ac36786868c360b4ba098c1e9ec1b3c62ef8260278b"
-    },
-    {
-      "package_path": "dependencies/fitstar/Direction.h",
-      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/fitstar/Direction.h",
-      "sha256": "f36f2a88d4ac21ed0642d9311378a2d6df8aea9d4c2cdcd7d344244dd58a255b"
-    },
-    {
-      "package_path": "dependencies/fitstar/Edge.h",
-      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/fitstar/Edge.h",
-      "sha256": "2c34894b35d6c52ca228cf18d35748093a85b5e4283e537c5610ce9282db133b"
-    },
-    {
-      "package_path": "dependencies/fitstar/ForwardQueue.h",
-      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/fitstar/ForwardQueue.h",
-      "sha256": "ecbea1bfcd66c49b6792cf51f6d6f338683ea6eb818f5121e584e1600f6f3520"
-    },
-    {
-      "package_path": "dependencies/fitstar/RandomGeometricGraph.h",
-      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/fitstar/RandomGeometricGraph.h",
-      "sha256": "9b4ecf25b79523275660731180bfa8fad6d04d7721241c87688bdc3db353387a"
-    },
-    {
-      "package_path": "dependencies/fitstar/ReverseQueue.h",
-      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/fitstar/ReverseQueue.h",
-      "sha256": "9fe4b8f2fa726b52f4719c14559a9c269f6794447d4435052bd70cd065ed225c"
-    },
-    {
-      "package_path": "dependencies/fitstar/State.h",
-      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/fitstar/State.h",
-      "sha256": "add6017184e80b2a699f39ce02342fa5130555e143d1cb6dc48848b76a977042"
-    },
-    {
-      "package_path": "dependencies/fitstar/Vertex.h",
-      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/fitstar/Vertex.h",
-      "sha256": "ad7a1e94e4f376a3d2c0adb32f3ab5cf28a7341096a53d7a4d090d6fc779e1ab"
-    },
-    {
-      "package_path": "dependencies/fitstar/src/AdaptiveBatchSize.cpp",
-      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/fitstar/src/AdaptiveBatchSize.cpp",
-      "sha256": "66b9d8e18b0a657b0ee83476dc9e5dd3804f182c3246c8871a22ac90e949a7a9"
-    },
-    {
-      "package_path": "dependencies/fitstar/src/Edge.cpp",
-      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/fitstar/src/Edge.cpp",
-      "sha256": "8b200b31bca8bfec8890eb83deef5553e34043ee2abb102af18864645ad45b24"
-    },
-    {
-      "package_path": "dependencies/fitstar/src/ForwardQueue.cpp",
-      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/fitstar/src/ForwardQueue.cpp",
-      "sha256": "ec4de723e2cf05e3b63426f8824a872fafb33ff3e1b6006d70f104ab3bd51a7d"
-    },
-    {
-      "package_path": "dependencies/fitstar/src/RandomGeometricGraph.cpp",
-      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/fitstar/src/RandomGeometricGraph.cpp",
-      "sha256": "b8b1023889fecb08362e7bd4cd12d82d9f1412dfe0e95cc6ce5e8697f5c85b5a"
-    },
-    {
-      "package_path": "dependencies/fitstar/src/ReverseQueue.cpp",
-      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/fitstar/src/ReverseQueue.cpp",
-      "sha256": "801a73c81d481dc4affff8ead418316e5cc8eeb180408e2d018866de741a6901"
-    },
-    {
-      "package_path": "dependencies/fitstar/src/State.cpp",
-      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/fitstar/src/State.cpp",
-      "sha256": "d546b13adc51830f4962bbefdce39bcca34d6e67ee6e068fb08edc68f42669f2"
-    },
-    {
-      "package_path": "dependencies/fitstar/src/Vertex.cpp",
-      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/fitstar/src/Vertex.cpp",
-      "sha256": "52b655d42263916a122fd30647efd317eb175a8b82cafc21ec2c832ff8c1c27f"
-    },
-    {
       "package_path": "experiments/robots/agilex_dual_arm_sim.sh",
       "source_path": "agilex_dual_arm_sim.sh",
-      "sha256": "a8b01b6981b2d7ca09ff02f25eeef308a17ae565e1aef40abd407c63617c9664"
+      "sha256": "635d96c8d434d9b184246fcb936bdf65b5b1288beead514c4ee631ec7fdd00b5"
     },
     {
       "package_path": "experiments/robots/g1_sim.sh",
       "source_path": "g1_sim.sh",
-      "sha256": "b276c9b5bce102d62da1841519b90c881184c5fe90d7e89d6c806c74efec9c17"
+      "sha256": "57c3cd6cb563a43e4137e82f45135ff9ae56c6bfb50cfd1ebaa778ee523de5fe"
     },
     {
       "package_path": "experiments/robots/r1pro_sim.sh",
       "source_path": "r1pro_sim.sh",
-      "sha256": "bb16a9ee9ca64fff0dfb86e7b6b2ceea8f9af053fdcd2bdc8d10720973756811"
+      "sha256": "9b9da5855fce83b933e3b5480196a76bd7a57ae815a521c54caf1abf08b0b775"
     },
     {
       "package_path": "experiments/robots/sim_agilex_dual_arm/CMakeLists.txt",
@@ -533,7 +453,7 @@
     {
       "package_path": "experiments/robots/sim_agilex_dual_arm/README_measurement_scene.md",
       "source_path": "sim_agilex_dual_arm/README_measurement_scene.md",
-      "sha256": "a7e0d7365883fb31a0e521e16dc76a12777def1811ffb2ea151e7c630db25353"
+      "sha256": "91cf25c0ed6fe1f8d2aa4cf64eac4ed0be94c5776bbe12dfc122efc2756518e3"
     },
     {
       "package_path": "experiments/robots/sim_agilex_dual_arm/README_trajectory.md",
@@ -618,7 +538,7 @@
     {
       "package_path": "experiments/robots/sim_agilex_dual_arm/measurement_agilex_dual_arm_scene.py",
       "source_path": "sim_agilex_dual_arm/measurement_agilex_dual_arm_scene.py",
-      "sha256": "9e9e28987cede48d5a22e7a3ab5d15e4667133bb0086bcd93650048efef65119"
+      "sha256": "d3f702c7161bf1cbb69f3ed3f68c8d442f97d59245f45be172a479cf10d52152"
     },
     {
       "package_path": "experiments/robots/sim_agilex_dual_arm/package.xml",
@@ -628,22 +548,22 @@
     {
       "package_path": "experiments/robots/sim_agilex_dual_arm/python_agilex_dual_arm.py",
       "source_path": "sim_agilex_dual_arm/python_agilex_dual_arm.py",
-      "sha256": "81278e74028f5d9dd181d374de996673f37c61f65d452d9eed6987b890dfcbcd"
+      "sha256": "83c1c2dbf514b6c31325c96099d1d74012768d7e538cb9b1f0a2a86d75aafef6"
     },
     {
       "package_path": "experiments/robots/sim_agilex_dual_arm/python_trajGen.py",
       "source_path": "sim_agilex_dual_arm/python_trajGen.py",
-      "sha256": "fbeb0f5a9a0e79f77c81f2fffb749c54ba4f8b623a8e2d22035c28b85e923661"
+      "sha256": "bd184ec0004dcf78a33cee9f1f904ae706a92e65f1aacba65a2671c1df3c088d"
     },
     {
       "package_path": "experiments/robots/sim_agilex_dual_arm/python_trajGen_v1.py",
       "source_path": "sim_agilex_dual_arm/python_trajGen_v1.py",
-      "sha256": "3f628d0043cfaf67d3d6a0a5007462f1b6c8e858a516e3754e4234a39b247f54"
+      "sha256": "c35845e4bacdb831a9f562fc4a514c983a48c52696e921440446f68e4c390fc7"
     },
     {
       "package_path": "experiments/robots/sim_agilex_dual_arm/requirements.txt",
       "source_path": "sim_agilex_dual_arm/requirements.txt",
-      "sha256": "694611eb29441f4dd980abdcef9d82f3fe78d8b796df56437e9ebf20ebfabab0"
+      "sha256": "9a96aacf6e72a27d8b0dd98bb113c4ecada0a32aebb8a920952025a56d3592bd"
     },
     {
       "package_path": "experiments/robots/sim_g1/CMakeLists.txt",
@@ -653,7 +573,7 @@
     {
       "package_path": "experiments/robots/sim_g1/README_measurement_scene.md",
       "source_path": "sim_g1/README_measurement_scene.md",
-      "sha256": "344759859dd48bbab7ac8a01f7abe219b5e9e24e79d55f1c1ee92a08b8da9114"
+      "sha256": "dc1272d21472a1bf262ebde036bd10679970a8bc598dab00af5241816aa2ba22"
     },
     {
       "package_path": "experiments/robots/sim_g1/g1_dual_arm_replay.py",
@@ -728,7 +648,7 @@
     {
       "package_path": "experiments/robots/sim_g1/measurement_g1_scene.py",
       "source_path": "sim_g1/measurement_g1_scene.py",
-      "sha256": "1e7be4b3153d649b04b0230201f1f8b9841b75ed6131d0cb79049f53efe51cec"
+      "sha256": "96e7b9219e62ab29dd6a481f9d0602634032adc3bccbab76787a2121c97ed9c0"
     },
     {
       "package_path": "experiments/robots/sim_g1/package.xml",
@@ -738,7 +658,7 @@
     {
       "package_path": "experiments/robots/sim_g1/python_g1.py",
       "source_path": "sim_g1/python_g1.py",
-      "sha256": "fda286dac305b92ee7299dba49f6b077df369c57e2ab952e1a4198e974705aef"
+      "sha256": "91223b66460cda71d3536ab5e90e3ff61945e1689446d3257fca6f7f50474442"
     },
     {
       "package_path": "experiments/robots/sim_r1pro/CMakeLists.txt",
@@ -748,7 +668,7 @@
     {
       "package_path": "experiments/robots/sim_r1pro/README_measurement_scene.md",
       "source_path": "sim_r1pro/README_measurement_scene.md",
-      "sha256": "b4abc18853a81bc86a2306f534ff50a1a4c81c35f14e6b838cac62dde9b1787a"
+      "sha256": "035aeb5aa36715ec3f773a66890636abafb842f176805e928db14925852b87f0"
     },
     {
       "package_path": "experiments/robots/sim_r1pro/build_local_ompl.sh",
@@ -758,7 +678,7 @@
     {
       "package_path": "experiments/robots/sim_r1pro/carry_cylinders.py",
       "source_path": "sim_r1pro/carry_cylinders.py",
-      "sha256": "d58a678c58b775476066767bea351bd9791e8c9b79d8a01af055399e49730692"
+      "sha256": "b43388f4d82e08a912f8ba19f12c5c8d10b74916c57b21117933ad3cce3b7965"
     },
     {
       "package_path": "experiments/robots/sim_r1pro/launch/default_warehouse_db.launch",
@@ -828,7 +748,7 @@
     {
       "package_path": "experiments/robots/sim_r1pro/measurement_r1pro_scene.py",
       "source_path": "sim_r1pro/measurement_r1pro_scene.py",
-      "sha256": "80d988ec44486e180fba8cca92347d374b2a52ecdf70925de7a9bdb7db3eb727"
+      "sha256": "225717d288e7481d6b8bf2e4afa1d812eb18e6ab2caaf8da0bb63adf69590be6"
     },
     {
       "package_path": "experiments/robots/sim_r1pro/package.xml",
@@ -838,7 +758,7 @@
     {
       "package_path": "experiments/robots/sim_r1pro/python_r1pro.py",
       "source_path": "sim_r1pro/python_r1pro.py",
-      "sha256": "2b74a8043a00d7909629b7c45f62d145a8eefe8cbf1eeca2bdd25464e0d915f5"
+      "sha256": "ddc71c6ae15e84430d83f9a0e07f611a792bab682718932e42c2ff0ba0c9c75a"
     },
     {
       "package_path": "experiments/robots/sim_r1pro/r1pro_sim.sh",
@@ -853,17 +773,17 @@
     {
       "package_path": "experiments/robots/sim_r1pro/run_optimized_abcitc.sh",
       "source_path": "sim_r1pro/run_optimized_abcitc.sh",
-      "sha256": "616ac5d4c4f5a1e0095789dd35d3e1412ab74d57ff5c1603f17490e801cbfd30"
+      "sha256": "77060660e26fe3d32e6db8155890898fcb2734ec51557accceb4c4463947eed6"
     },
     {
       "package_path": "experiments/robots/sim_r1pro/summarize_abcitc_tuning.py",
       "source_path": "sim_r1pro/summarize_abcitc_tuning.py",
-      "sha256": "f4264abf6097f83697ae30c76bd36837387f51a163b31a2c3365c38af693a4bf"
+      "sha256": "ec9040489181c88a8adab7bbcfab8422ca27dbcf6178e321766018105720f075"
     },
     {
       "package_path": "experiments/robots/sim_r1pro/tune_abcitc_scene.py",
       "source_path": "sim_r1pro/tune_abcitc_scene.py",
-      "sha256": "55d4f1922779887f1a4f0236dec1435342cd99070cbb1a04da84b3ab4358a14c"
+      "sha256": "b64baa1dc8f60fac32dbda26ffd5c825aa501efc01e12f89de4eb3a20c544571"
     },
     {
       "package_path": "integration/build_reference/moveit/moveit_planners/ompl/CMakeLists.txt",
@@ -888,7 +808,7 @@
     {
       "package_path": "integration/moveit/ompl_interface/src/planning_context_manager.cpp",
       "source_path": "moveit/moveit_planners/ompl/ompl_interface/src/planning_context_manager.cpp",
-      "sha256": "cafe04297047992bb53a0a412839c85045f544d4a6dc0d961280e28281457506"
+      "sha256": "3b10c16d120669a662d1ef29d2fd6f3b0b39a677a6162d9be79281fac030879a"
     },
     {
       "package_path": "licenses/moveit/LICENSE.txt",
@@ -903,22 +823,22 @@
     {
       "package_path": "tests/ompl/tests/geometric/informedtrees/abcitcstar.cpp",
       "source_path": "ompl/tests/geometric/informedtrees/abcitcstar.cpp",
-      "sha256": "14b4ea837bc06904ba5e5c5890db7294a922afd9798528a0f1b66f5b898f47fa"
+      "sha256": "a02015ac96bd6e1185b2ac776808dea233990f85f769988885bf6b5b526d3160"
     },
     {
       "package_path": "tests/robots/sim_agilex_dual_arm/test/test_measurement_agilex_dual_arm_scene.py",
       "source_path": "sim_agilex_dual_arm/test/test_measurement_agilex_dual_arm_scene.py",
-      "sha256": "722b8a052bdfeefe0dbb405b9db2503bd0e1b8688e785e117223f4a2cea49ee7"
+      "sha256": "2de3aabb05780511f24ef095703503a223aa33d33f9b21efe212dc1b942add70"
     },
     {
       "package_path": "tests/robots/sim_g1/test/test_measurement_g1_scene.py",
       "source_path": "sim_g1/test/test_measurement_g1_scene.py",
-      "sha256": "51b73a880d3447002182850b15b4da6610353234da4226fad4d07ff90e9d7665"
+      "sha256": "19d0377ea4064000d12a7d641b372dd6d722411e313c17e74287c3bbb1090afc"
     },
     {
       "package_path": "tests/robots/sim_r1pro/test/test_measurement_r1pro_scene.py",
       "source_path": "sim_r1pro/test/test_measurement_r1pro_scene.py",
-      "sha256": "c906679b179a91764e296b8589de82ca54db15e826fa0cdaa7cfcd0f06912ac4"
+      "sha256": "0f93335d279f0105f8f23a33d324eb16d810e16eb6196c4cb94409186747b951"
     }
   ]
 }
