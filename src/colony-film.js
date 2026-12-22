@@ -61,7 +61,7 @@ const EN = {
   stalled:'Stalled',seed:'Archive seed',renewed:'New lifetime',slots:'Slots',accepted:'Accepted',ready:'Batch inserted',origin:'Actual origin',example:'Example batch',batch:'Sampling batch',
 };
 
-const C = {paper:'#f5f2e7',ink:'#232d28',muted:'#57635b',line:'#c8cdbd',field:'#f5f7ee', obstacle:'#3f4d45',
+const C = {paper:'#fff',ink:'#181c20',muted:'#4b5359',line:'#c7cacf',field:'#fff', obstacle:'#17191b',
   teal:'#168775',amber:'#bd6b12',gold:'#eda637',purple:'#865aad',blue:'#356c91',red:'#b94838',base:'#60746a'};
 const clamp = (n,a=0,b=1) => Math.min(b,Math.max(a,n));
 const ramp = (n,a,b) => clamp((n-a)/(b-a));
@@ -179,11 +179,11 @@ function ping(ctx,p,color,seconds){
 }
 function paintMap(ctx){
   rect(ctx,map.x,map.y,map.w,map.h,C.field);
-  for(let x=0;x<=100;x+=5)for(let y=0;y<=100;y+=5)dot(ctx,project([x,y]),.9,'#c4ccbb');
+  for(let x=0;x<=100;x+=5)for(let y=0;y<=100;y+=5)dot(ctx,project([x,y]),.83,'#b5b9bd');
   for(const [x1,y1,x2,y2] of obstacles){
     const a=project([x1,y1]),b=project([x2,y2]);rect(ctx,a[0],a[1],b[0]-a[0],b[1]-a[1],C.obstacle);
   }
-  ctx.strokeStyle='#a5b19e';ctx.lineWidth=1;ctx.strokeRect(map.x,map.y,map.w,map.h);
+  ctx.strokeStyle=C.line;ctx.lineWidth=1;ctx.strokeRect(map.x,map.y,map.w,map.h);
 }
 function sourceShape(ctx,source,p,r){
   const col=originColor(source);
@@ -335,7 +335,9 @@ function drawWorld(ctx,time,stage,tr){
 // Bee icon is drawn from small vector ellipses and curves. During role
 // phases it stays in the explanatory panel, outside configuration space.
 function bee(ctx,x,y,t,stage){
-  ctx.save();ctx.translate(x,y+Math.sin(t*3)*1.3);ctx.rotate(stage===4?-.23:stage===5?.07:-.12);
+  ctx.save();
+  ctx.translate(x,y+Math.sin(t*3)*1.3);
+  ctx.rotate(stage===4?-.23:stage===5?Math.PI/2:-.12);
   const ellipse=(a,b,rx,ry,rot,fill,line)=>{ctx.beginPath();ctx.ellipse(a,b,rx,ry,rot,0,2*Math.PI);ctx.fillStyle=fill;ctx.fill();if(line){ctx.strokeStyle=line;ctx.lineWidth=1.2;ctx.stroke();}};
   for(const k of [-1,1]){
     const flutter=.07*Math.sin(t*18+k);
@@ -350,6 +352,75 @@ function bee(ctx,x,y,t,stage){
   for(const k of [-7,0,5]){stroke(ctx,[k,5],[k+3,10],C.ink,1.1);stroke(ctx,[k+3,10],[k+8,12],C.ink,1.1);}
   ctx.restore();
 }
+function flower(ctx,x,y,label,stalled=false){
+  for(let i=0;i<7;i++){
+    const angle=i*2*Math.PI/7;
+    dot(ctx,[x+13*Math.cos(angle),y+13*Math.sin(angle)],9,stalled?'#ded1be':'#edbe82');
+  }
+  dot(ctx,[x,y],10,stalled?'#987d69':'#a76117');
+  for(let i=0;i<5;i++){
+    const angle=i*2*Math.PI/5;
+    dot(ctx,[x+5*Math.cos(angle),y+5*Math.sin(angle)],1.7,'#f9d779');
+  }
+  if(stalled){
+    stroke(ctx,[x-8,y-8],[x+8,y+8],C.red,2);
+    stroke(ctx,[x-8,y+8],[x+8,y-8],C.red,2);
+  }
+  txt(ctx,label,x,y+42,14,C.ink,600,'center');
+}
+
+function drawBeeComparison(ctx,t,stage,tr){
+  const local=t-totalExtra;
+  const left=[24,147,298,322],right=[340,147,301,322];
+  txt(ctx,tr===ZH?'蜜蜂采食示意':'Bee foraging',24,134,16,C.ink,650);
+  txt(ctx,tr===ZH?'规划空间':'Planning space',340,134,16,C.ink,650);
+  for(const box of [left,right]){
+    ctx.strokeStyle='#858b91';
+    ctx.lineWidth=1;
+    ctx.strokeRect(...box);
+  }
+
+  if(stage===3){
+    const current=[105,323],candidate=[228,246];
+    flower(ctx,...current,'μ');
+    flower(ctx,...candidate,'ν');
+    const explore=ease(ramp(local,22.25,25));
+    stroke(ctx,[111,300],[221,226],C.amber,1.4,[4,4]);
+    bee(ctx,...blend([111,300],[221,220],explore),t,stage);
+  }else if(stage===4){
+    const old=[104,237],replacement=[225,352];
+    const move=ease(ramp(local,32.7,36.25));
+    flower(ctx,...old,'B',true);
+    flower(ctx,...replacement,'B′');
+    if(move)stroke(ctx,old,blend(old,replacement,move),C.teal,2,[4,4]);
+    const point=blend([102,215],[229,328],move);
+    bee(ctx,...point,t,stage);
+  }else{
+    const sourceA=[215,240],sourceB=[245,360];
+    flower(ctx,...sourceA,'A');
+    flower(ctx,...sourceB,'B′');
+    for(let i=0;i<6;i++){
+      const move=ease(ramp(local,40.6+i*.72,41.45+i*.72));
+      const target=i===5?[245,339]:[189+(i%3)*22,219+Math.floor(i/3)*26];
+      const from=[79+i*15,372-(i%2)*22];
+      const point=blend(from,target,move);
+      ctx.save();ctx.translate(...point);ctx.scale(.67,.67);
+      bee(ctx,0,0,t+i*.12,stage);
+      ctx.restore();
+    }
+  }
+
+  // Share the existing search geometry and time base with the other chapters.
+  const scale=.46;
+  ctx.save();
+  ctx.translate(right[0]+(right[2]-map.w*scale)/2-map.x*scale,
+                right[1]+(right[3]-map.h*scale)/2-map.y*scale);
+  ctx.scale(scale,scale);
+  drawWorld(ctx,t,stage,tr);
+  ctx.restore();
+  wrapped(ctx,tr.small[stage],26,505,610,19,24,C.muted,600);
+}
+
 function badge(ctx,x,y,label,col){
   txt(ctx,'',x,y,16,col,650);const w=ctx.measureText(label).width+18;
   rect(ctx,x,y-18,w,26,col);txt(ctx,label,x+9,y+1,16,'#fff',650);
@@ -425,19 +496,19 @@ export function renderColonyFrame(ctx,time,{lang='zh'}={}){
   ctx.save();ctx.setTransform(1,0,0,1,0,0);rect(ctx,0,0,w,h,C.paper);
   ctx.translate((w-666*scale)/2,(h-600*scale)/2);ctx.scale(scale,scale);
   ctx.lineCap='round';ctx.lineJoin='round';
-  txt(ctx,'ABCITC*',24,29,23,C.ink,720);
-  txt(ctx,tr.map,642,27,17,C.muted,550,'right');
+  txt(ctx,tr.mark,24,28,16,C.muted,550);
+  txt(ctx,'ABCITC*',642,29,21,C.blue,720,'right');
   stroke(ctx,[24,40],[642,40],C.line);
-  txt(ctx,String(idx+1).padStart(2,'0'),24,78,26,C.amber,650);
-  txt(ctx,tr.steps[idx],76,78,tr===EN?30:33,C.ink,650);
-  if(idx>=3&&idx<=5)bee(ctx,600,69,t,idx);
-  drawWorld(ctx,t,idx,tr);
+  txt(ctx,String(idx+1).padStart(2,'0'),24,78,23,C.blue,650);
+  txt(ctx,tr.steps[idx],70,78,tr===EN?29:32,C.ink,650);
+  if(idx>=3&&idx<=5)drawBeeComparison(ctx,t,idx,tr);
+  else drawWorld(ctx,t,idx,tr);
   const keys=[[31,'base'],[163,'trial'],[328,'guided']];
   keys.forEach(([x,s],i)=>{sourceShape(ctx,s,[x,555],4);txt(ctx,tr.legend[i],x+13,561,15,C.muted,550);});
   txt(ctx,'S  '+tr.source+'      G  '+tr.goal,642,561,15,C.muted,550,'right');
   for(let i=0;i<7;i++){
-    const x=24+i*89;rect(ctx,x,582,84,4,'#d1d7c9');
-    const f=ramp(t,cuts[i],cuts[i+1]);if(f>0)rect(ctx,x,582,84*f,4,i===idx?C.amber:C.teal);
+    const x=24+i*89;rect(ctx,x,582,84,2,'#d5dce3');
+    const f=ramp(t,cuts[i],cuts[i+1]);if(f>0)rect(ctx,x,582,84*f,2,C.blue);
   }
   ctx.restore();
 }

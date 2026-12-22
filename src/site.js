@@ -206,9 +206,9 @@ document.querySelector('#copy-citation').addEventListener('click',async () => {
   }
 });
 
-const hardwareReady = import('./hardware.js?v=g1-12s').then(module => module.initHardware());
+const hardwareReady = import('./hardware.js?v=g1-10s').then(module => module.initHardware());
 await Promise.all([
-  Promise.all([import('./method.js?v=headings1'),import('./film-player.js')]).then(([module,film])=>{
+  Promise.all([import('./method.js?v=headings1'),import('./film-player.js?v=bee-illustration')]).then(([module,film])=>{
     module.initMethod();
     film.createFilmPlayer(document.getElementById('bee-method-player'),{method:true});
   }),

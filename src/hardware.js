@@ -12,7 +12,7 @@ const platforms = {
   },
   g1: {
     name: "Unitree G1", short: "G1", dimension: 14, budget: 2,
-    comparison: "quad-12s.mp4", playbackRate: 1,
+    comparison: "quad-10s.mp4", playbackRate: 1,
     rates: [82, 76, 90, 100], medians: [49.95, 52.18, 49.65, 24.92],
     title: ["Display gap", "屏间取物"],
     description: ["The grippers reach behind two displays, then withdraw the objects through the narrow opening.", "夹爪伸入两块显示屏后方抓取物体，再经夹缝撤出。"],

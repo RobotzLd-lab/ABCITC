@@ -47,3 +47,8 @@
   .cf-stats{width:176px;justify-self:center;border:0}
 }
 @media(max-height:480px){.colony-player:fullscreen .cf-caption{display:none}}
+
+/* Match the supplemental video: white illustration panels and a blue rule. */
+.cf-screen,.cf-caption{background:#fff}
+.colony-player{border-color:#aeb4bb}
+.cf-caption{border-bottom:2px solid #356c91}
