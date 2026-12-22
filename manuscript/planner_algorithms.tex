@@ -1,0 +1,145 @@
+% Drop-in replacement for sections/planner_algorithms.tex (XeLaTeX).
+% Both languages share the same control flow, line numbers and figure notation.
+% \ABCReviewNext and \ABCEquation are optional standalone-review hooks.
+\begingroup
+\providecommand{\ABCReviewNext}{}
+\newcommand{\ABClang}[2]{\ifChinese #1\else #2\fi}
+\newcommand{\ABCfn}[1]{\mathop{\text{\normalfont\ttfamily #1}}\nolimits}
+\newcommand{\ABCkw}[2]{\textbf{\ABClang{#1}{#2}}}
+\newcommand{\ABCalg}[1]{\ABClang{算法}{Alg.}~\ref{#1}}
+\providecommand{\ABCEquation}[1]{\hyperref[#1]{\ABClang{式}{Eq.}~(\ref*{#1})}}
+\newcommand{\ABCbar}{\makebox[.83em][l]{\textcolor{black!42}{\rule[-.36em]{.35pt}{1.43em}}}}
+\newcommand{\ABCnest}[1]{\ifnum#1>0 \ABCbar\fi\ifnum#1>1 \ABCbar\fi
+  \ifnum#1>2 \ABCbar\fi\ifnum#1>3 \ABCbar\fi}
+\newcommand{\ABCrow}[4]{%
+  {\footnotesize\bfseries #1}&\ABCnest{#2}#3&
+  \if\relax\detokenize{#4}\relax\else
+    {\footnotesize\textcolor{black!75}{\(\triangleright\)\nobreakspace #4}}\fi\tabularnewline}
+\newcommand{\ABCformat}{\small\DontPrintSemicolon\LinesNotNumbered
+  \SetAlgoCaptionSeparator{.}\SetAlCapFnt{\bfseries}\SetAlCapNameFnt{\normalfont}
+  \setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.12}}
+\newcommand{\ABCbase}{\mathsf{base}}
+
+\begin{nolinenumbers}
+\begin{algorithm}[H]
+\ABCformat
+\caption{\ABClang{ABCITC* 主规划循环}{ABCITC* motion planning}}\label{alg:planner}
+\Input{\ABClang{查询 $\mathcal Q$（起点、目标、空间、代价及验证器），配置 $\Theta$，终止条件 $P$}
+  {Query $\mathcal Q$ (start, goals, space, cost and validators), settings $\Theta$, stop condition $P$}}
+\Output{\ABClang{已验证的最低代价路径 $\sigma^\star$。时限内无解时返回 $\varnothing$}
+  {Lowest-cost verified path $\sigma^\star$ found by termination, or $\varnothing$}}
+\medskip
+\begin{tabularx}{\hsize}{@{}r@{\hspace{.62em}}X@{\hspace{.36em}}>{\raggedleft\arraybackslash}p{.185\linewidth}@{}}
+\ABCrow{1}{0}{$(\mathcal G,\sigma^\star,m)\gets\ABCfn{InitQuery}(\mathcal Q,\Theta)$}{$c(\varnothing)=\infty$}
+\ABCrow{2}{0}{\ABCkw{若}{if} \ABClang{启用连接，且单次查询尚无解}{connection is enabled for an unsolved single query}}{}
+\ABCrow{3}{1}{$(\pi,\mathcal T_S,\mathcal T_G)\gets\ABCfn{TryBidirectionalConnection}(\mathcal Q,T_C,P)$}{\ABCEquation{eq:range}}
+\ABCrow{4}{1}{\ABCkw{若}{if} \ABClang{$\pi$ 为已验证的起终点路径}{$\pi$ is a verified start--goal path}}{}
+\ABCrow{5}{2}{$\sigma^\star\gets\ABCfn{ImportVerifiedPath}(\mathcal G,\pi)$}{\ABClang{设为当前解}{set incumbent}}
+\ABCrow{6}{1}{\ABCkw{否则若}{else if} \ABClang{连接超时且启用复用}{the connection timed out and reuse is enabled}}{}
+\ABCrow{7}{2}{$\ABCfn{ReuseConnectionScoutBranches}(\mathcal T_S,\mathcal T_G,L_{\mathrm{reuse}})$}{\ABClang{引导后续搜索}{guide later search}}
+\ABCrow{8}{0}{$\mathcal S\gets\ABCfn{InitSampler}(\mathcal Q,\Theta,\sigma^\star)$}{}
+\ABCrow{9}{0}{\ABCkw{当}{while} $\neg P()$ \ABClang{且规划器仍有工作}{and planner work remains}}{}
+\ABCrow{10}{1}{\ABCkw{若}{if} $\ABCfn{ReverseReady}(\mathcal G,\sigma^\star)$}{}
+\ABCrow{11}{2}{$\ABCfn{ReverseStep}(\mathcal G,m)$}{\ABClang{稀疏检查}{sparse checks}}
+\ABCrow{12}{1}{\ABCkw{否则若}{else if} $\ABCfn{ForwardReady}(\mathcal G,\sigma^\star)$}{}
+\ABCrow{13}{2}{$(e,v)\gets\ABCfn{CheckAndRecordEdge}(\mathcal G,\mathcal S)$}{\ABClang{记录搜索机会}{record opportunity}}
+\ABCrow{14}{2}{\ABCkw{若}{if} \ABClang{边 $e$ 有效（$v$ 为真）}{edge $e$ is valid ($v$)}}{}
+\ABCrow{15}{3}{$\pi\gets\ABCfn{RelaxAndRecordReach}(\mathcal G,\mathcal S,e)$}{\ABCEquation{eq:novelty}}
+\ABCrow{16}{3}{\ABCkw{若}{if} $c(\pi)<c(\sigma^\star)$}{}
+\ABCrow{17}{4}{$\ABCfn{CreditVerifiedPath}(\mathcal S,\pi,\sigma^\star)$,\quad $\sigma^\star\gets\pi$}{\ABCEquation{eq:improvement}}
+\ABCrow{18}{2}{\ABCkw{否则若}{else if} \ABClang{反向树依赖无效边 $e$}{the reverse tree depends on invalid edge $e$}}{}
+\ABCrow{19}{3}{$m\gets2m+1$,\quad $\ABCfn{RepairReverse}(\mathcal G,e,m)$}{}
+\ABCrow{20}{1}{\ABCkw{否则}{else}}{}
+\ABCrow{21}{2}{$\mathcal B\gets\ABCfn{FillBatch}(\mathcal S,\mathcal G,\mathcal Q,\sigma^\star,\Theta,P)$}{\ABCalg{alg:sampler}}
+\ABCrow{22}{2}{\ABCkw{若}{if} $|\mathcal B.X|=\mathcal B.N$}{}
+\ABCrow{23}{3}{$\ABCfn{InsertAndRestart}(\mathcal G,\mathcal S,\mathcal B,\sigma^\star)$}{\ABClang{清除待续批次}{clear pending batch}}
+\ABCrow{24}{0}{\ABCkw{返回}{return} $\sigma^\star$}{}
+\end{tabularx}
+\end{algorithm}
+\end{nolinenumbers}
+
+\ABClang{%
+第 3 行在预算 $T_C$ 内尝试双向连接，得到候选路径 $\pi$ 和起点树、目标树。第 5 行将已验证路径作为当前解，交给搜索继续优化。若超时未连通且启用复用，第 7 行复用空间分离、祖先链完整的分支，默认每棵树最多复用 $L_{\mathrm{reuse}}=64$ 个非根状态。第 13 行记录前向使用机会，第 15 行记录首次验证可达及到达代价下降。第 17 行分摊路径奖励，第 23 行在完整批次入图后按配置剪枝并重启搜索。}{%
+Line 3 attempts a bidirectional connection within budget $T_C$, producing a candidate path $\pi$ and the two trees. Line 5 sets the verified path as the incumbent. If the attempt times out and reuse is enabled, line 7 retains spatially separated, ancestor-complete branches, up to $L_{\mathrm{reuse}}=64$ non-root states per tree by default. Line 13 records forward use. Line 15 records verified reaches and reductions in cost to reach. Line 17 assigns path credit. Line 23 inserts a complete batch, prunes as configured and restarts search.}\par
+
+\ABCReviewNext
+\begin{nolinenumbers}
+\begin{algorithm}[H]
+\ABCformat
+\caption{\ABClang{新批次的蜂群区域调度}{Regional bee-colony allocation} (\texttt{PlanBeeBatch})}\label{alg:batch}
+\Input{\ABClang{批次 $t$，目标接纳数 $N_t$，采样器 $\mathcal S$，图 $\mathcal G$，当前路径 $\sigma^\star$，配置 $\Theta$}
+  {Batch $t$, target $N_t$, sampler $\mathcal S$, graph $\mathcal G$, incumbent $\sigma^\star$, settings $\Theta$}}
+\Output{\ABClang{含 $N_t$ 个槽位的采样计划 $\mathcal P_t$，以及更新后的区域状态}
+  {Slot plan $\mathcal P_t$ of size $N_t$, with regions updated in place}}
+\medskip
+\begin{tabularx}{\hsize}{@{}r@{\hspace{.62em}}X@{\hspace{.36em}}>{\raggedleft\arraybackslash}p{.185\linewidth}@{}}
+\ABCrow{1}{0}{$\ABCfn{SettleEligibleFeedback}(\mathcal S,t)$}{\ABCEquation{eq:mature}, \ABCEquation{eq:quality}}
+\ABCrow{2}{0}{\ABCkw{遍历各有效区域}{for each active region} $i\in\mathcal R$}{}
+\ABCrow{3}{1}{\ABCkw{若}{if} \ABClang{试验两侧均已接纳 $b$ 个样本且反馈已结算}{both trial sides have $b$ accepted samples and settled feedback}}{}
+\ABCrow{4}{2}{$\mu_i\gets\ABCfn{EmployedBeeCompare}(i,\mu_i,\nu_i)$}{\ABCEquation{eq:trial}}
+\ABCrow{5}{2}{$\ABCfn{ClearCompletedTrial}(i)$}{}
+\ABCrow{6}{1}{\ABCkw{若}{if} $a_i\ge L$}{\ABClang{停滞计数}{stagnation count}}
+\ABCrow{7}{2}{$z\gets\ABCfn{ScoutBeeFindSeed}(i,\mathcal S,\sigma^\star)$}{\ABClang{搜索种子档案}{seed archive}}
+\ABCrow{8}{2}{\ABCkw{若}{if} $z\ne\varnothing$}{}
+\ABCrow{9}{3}{$\ABCfn{ScoutBeeReplace}(i,z)$}{\(\ell_i\gets\ell_i+1\)}
+\ABCrow{10}{0}{$\epsilon_t\gets\ABCfn{BaseFraction}(\mathcal S,\sigma^\star,\Theta)$}{\ABCEquation{eq:explore}}
+\ABCrow{11}{0}{$\ABCfn{PrepareRegions}(t,\mathcal S,\mathcal G,\sigma^\star)$}{}
+\ABCrow{12}{0}{$\ABCfn{EmployedBeePropose}(\mathcal R,\sigma^\star)$}{\ABCEquation{eq:perturb}}
+\ABCrow{13}{0}{$(B_t,G_t,T_t,C_t)\gets\ABCfn{Budget}(N_t,\epsilon_t,\mathcal R)$}{\ABCEquation{eq:budget}}
+\ABCrow{14}{0}{$\mathcal P_t\gets[\ABCbase]^{N_t}$}{\ABClang{预留 $B_t$ 个基础槽}{reserve $B_t$ base slots}}
+\ABCrow{15}{0}{$\ABCfn{EmployedBeeAssignTrials}(\mathcal P_t,\mathcal R,b,T_t,C_t)$}{\ABClang{两侧等额}{matched quotas}}
+\ABCrow{16}{0}{\ABCkw{当}{while} $\ABCfn{GuidedSlotsUsed}(\mathcal P_t)<G_t$}{}
+\ABCrow{17}{1}{$A\gets\ABCfn{RegionsWithCapacity}(\mathcal R,\mathcal P_t,C_t)$}{}
+\ABCrow{18}{1}{\ABCkw{若}{if} $A=\varnothing$,\quad \ABCkw{跳出循环}{break}}{}
+\ABCrow{19}{1}{$i\gets\ABCfn{OnlookerBeeRecruit}(A,Q,\delta)$}{\ABCEquation{eq:recruit}}
+\ABCrow{20}{1}{$\ABCfn{AssignGuidedSlot}(\mathcal P_t,i,\mu_i)$}{\ABClang{使用当前中心}{current center}}
+\ABCrow{21}{0}{\ABCkw{返回}{return} $\mathcal P_t$}{\ABClang{余下槽位用基础采样}{unused slots stay base}}
+\end{tabularx}
+\end{algorithm}
+\end{nolinenumbers}
+
+\ABClang{%
+第 1 行仅在 $t_{\rm birth}(x)<t$ 且 $n_F(x)>0$ 时首次结算。其余记录可跨批等待。已结算样本仍可贡献新的代价改善，既有评估次数保持不变。第 4 行仅在候选均值严格较大且仍满足分离条件时迁移中心。新结算样本回报非正或局部槽位耗尽时，$a_i$ 增一，新结算样本回报为正时归零。第 7 行寻找在允许域内、距旧中心至少 $r_i$ 且与其他区域分离的种子。第 9 行重置质量、计数和试验并开启新生命周期。旧图节点保留。}{%
+Line 1 first settles a sample when $t_{\rm birth}(x)<t$ and $n_F(x)>0$. Unused samples may wait across batches. An evaluated sample can earn subsequent cost credit without another evaluation count. Line 4 moves the center only when the candidate has a strictly higher mean reward and remains separated. A nonpositive newly settled reward or an exhausted local slot increments $a_i$. A positive newly settled reward resets it. Line 7 requires an admissible seed at least $r_i$ from the old center and separated from other regions. Line 9 resets quality, counters and trial state under a new lifetime. Existing graph states stay in place.}\par
+\ABClang{%
+第 11 行按配置启用首批端点锚定，从第二批起以已验证可达状态和档案种子补充区域。三套实机配置关闭端点锚定，故第一批全部采用基础采样。第 12 行仅为符合条件的区域建立候选试验，默认每侧 $b=2$。有可用区域时预留 $B_t=\lceil\epsilon_t N_t\rceil$ 个基础槽位。第 15、20 行共用区域上限 $C_t$。第 19 行每次按 $\delta+\max(0,Q_i)$ 的权重在剩余区域中抽取。}{%
+Line 11 optionally initializes first-batch endpoint anchors and, from batch two, replenishes regions from verified reaches and archived seeds. All three robot configurations disable endpoint anchors, so their first batch is entirely base sampled. Line 12 opens trials for eligible regions, with $b=2$ per side by default. When regions are available, $B_t=\lceil\epsilon_t N_t\rceil$ slots are reserved for base sampling. Lines 15 and 20 share the per-region cap $C_t$. Line 19 draws each slot using weights $\delta+\max(0,Q_i)$ over the remaining eligible regions.}\par
+
+\ABCReviewNext
+\begin{nolinenumbers}
+\begin{algorithm}[H]
+\ABCformat
+\caption{\ABClang{按实际来源接纳并续填样本}{Resumable admission with actual sample origins} (\texttt{FillBatch})}\label{alg:sampler}
+\Input{\ABClang{采样器 $\mathcal S$，图 $\mathcal G$，查询 $\mathcal Q$，当前路径 $\sigma^\star$，配置 $\Theta$，终止条件 $P$}
+  {Sampler $\mathcal S$, graph $\mathcal G$, query $\mathcal Q$, incumbent $\sigma^\star$, settings $\Theta$, stop condition $P$}}
+\Output{\ABClang{当前批次 $\mathcal B$，包含目标数、槽位、尝试计数和已接纳的样本}
+  {Current batch $\mathcal B$ with target, slots, attempt counts and accepted samples}}
+\medskip
+\begin{tabularx}{\hsize}{@{}r@{\hspace{.62em}}X@{\hspace{.36em}}>{\raggedleft\arraybackslash}p{.185\linewidth}@{}}
+\ABCrow{1}{0}{$\mathcal B\gets\mathcal S.\mathrm{pendingBatch}$}{}
+\ABCrow{2}{0}{\ABCkw{若}{if} $\mathcal B=\varnothing$}{}
+\ABCrow{3}{1}{$(t,N_t)\gets\ABCfn{NextBatchAndSize}(\mathcal S,\mathcal G,\sigma^\star,\Theta)$}{\ABCEquation{eq:batch-size}}
+\ABCrow{4}{1}{$\mathcal P_t\gets\ABCfn{PlanBeeBatch}(t,N_t,\mathcal S,\mathcal G,\sigma^\star,\Theta)$}{\ABCalg{alg:batch}}
+\ABCrow{5}{1}{$\mathcal B\gets\ABCfn{NewBatch}(t,N_t,\mathcal P_t)$}{}
+\ABCrow{6}{0}{\ABCkw{当}{while} $|\mathcal B.X|<\mathcal B.N$ \ABClang{且}{and} $\neg P()$}{}
+\ABCrow{7}{1}{$s\gets\ABCfn{NextUnfilledSlot}(\mathcal B)$}{}
+\ABCrow{8}{1}{\ABCkw{若}{if} \ABClang{$s$ 是引导槽位且局部尝试达到上限}{$s$ is guided and a local attempt limit is reached}}{\ABCEquation{eq:local-limits}}
+\ABCrow{9}{2}{$\ABCfn{ReleaseAndFallBack}(\mathcal B,s,\mathcal S)$,\quad \ABCkw{继续循环}{continue}}{\(\omega_s\gets-1\)}
+\ABCrow{10}{1}{\ABCkw{若}{if} \ABClang{$s$ 仍为引导槽位}{$s$ is guided}}{}
+\ABCrow{11}{2}{$x\gets\ABCfn{TryLocal}(\mathcal B,s,\mathcal Q)$}{\ABClang{记录局部尝试}{count attempt}}
+\ABCrow{12}{1}{\ABCkw{否则}{else}}{}
+\ABCrow{13}{2}{$x\gets\ABCfn{SampleBase}(\mathcal Q,\sigma^\star)$}{}
+\ABCrow{14}{1}{\ABCkw{若}{if} $\ABCfn{Admit}(x,\mathcal G,\mathcal B.X,\sigma^\star,\mathcal Q)$}{\ABCEquation{eq:allow}}
+\ABCrow{15}{2}{$\ABCfn{AcceptWithOrigin}(\mathcal B,x,s)$}{\ABClang{记录实际来源}{actual origin}}
+\ABCrow{16}{1}{\ABCkw{否则若}{else if} \ABClang{$s$ 为引导槽位}{$s$ is guided}}{}
+\ABCrow{17}{2}{$\ABCfn{RecordLocalRejection}(\mathcal S,s)$}{}
+\ABCrow{18}{0}{$\mathcal S.\mathrm{pendingBatch}\gets\mathcal B$}{\ABClang{保留槽位及尝试计数}{retain slot counters}}
+\ABCrow{19}{0}{\ABCkw{返回}{return} $\mathcal B$}{\ABCalg{alg:planner}, \ABClang{行}{ll.}~21--23}
+\end{tabularx}
+\end{algorithm}
+\end{nolinenumbers}
+
+\ABClang{%
+第 9 行记录局部耗尽事件，释放占用的试验配额，并把该槽位转换为基础来源。第 14 行检查状态有效性、相对于图及本批的唯一性和当前剪枝条件。第 15 行随样本保留出生批次和实际来源。引导来源还含区域生命周期，参与中心试验者另记试验编号及旧侧或候选侧。若终止时未填满，本批保留计划、已有样本和计数，恢复时直接续填。}{%
+Line 9 records local exhaustion, releases any reserved trial quota and converts the slot to base sampling. Line 14 checks validity, uniqueness against graph and batch states, and the current pruning predicate. Line 15 retains the birth batch and actual origin. Guided origins also carry the region lifetime and, for a center trial, its identifier and side. If termination interrupts admission, resumption uses the saved plan, accepted states and counters.}\par
+\endgroup

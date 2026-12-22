@@ -1,0 +1,6 @@
+.sim-plot{display:grid;grid-template-columns:26% 1fr;gap:6%;align-items:center;background:white;border-radius:16px;border:1px solid #d0d3c2;padding:3%}
+.sim-plot img,.sim-plot svg{width:100%;display:block}
+.sim-plot svg{font:15px var(--sans);fill:#364839}
+.sim-plot input{width:87%;margin-left:8%;accent-color:#97551b}
+.sim-plot output{display:block;text-align:center;font-weight:600;margin:10px 0}
+@media(max-width:700px){.sim-plot{grid-template-columns:1fr;gap:8px}.sim-plot img{max-width:165px;margin:auto}.sim-plot svg{font-size:17px}}

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-labelledby="title">
+  <title id="title">ABCITC* bee asterisk</title>
+  <defs>
+    <mask id="engrave">
+      <path fill="white" d="M0 0h100v100H0z"/>
+      <g fill="none" stroke="black" stroke-linecap="round">
+        <path stroke-width="3.2" d="M18 28 36 40m46-12L64 40M18 72l17-10m47 10L65 62"/>
+        <path stroke-width="4" d="M38 67q12 6 24 0M39 76q11 5 22 0"/>
+      </g>
+    </mask>
+  </defs>
+  <g fill="#ad731c" mask="url(#engrave)">
+    <path d="M46 45C35 26 18 15 9 20c-10 7 7 24 32 30zM54 45c11-19 28-30 37-25 10 7-7 24-32 30z"/>
+    <path d="M43 51C25 50 8 62 7 72c-1 10 19 7 38-14zM57 51c18-1 35 11 36 21 1 10-19 7-38-14z"/>
+    <path d="M50 52c15 1 17 24 5 34l-5 8-5-8c-12-10-10-33 5-34z"/>
+    <ellipse cx="50" cy="46" rx="8.4" ry="11"/>
+    <path d="M44 36c-3-3-3-7-1-12 1-4 4-7 7-7s6 3 7 7c2 5 2 9-1 12l-6 3z"/>
+    <g fill="none" stroke="#ad731c" stroke-width="3.5" stroke-linecap="round">
+      <path d="m46 23-4-10 1-5m11 15 4-10-1-5"/>
+    </g>
+  </g>
+</svg>
