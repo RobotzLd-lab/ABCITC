@@ -206,14 +206,14 @@ document.querySelector('#copy-citation').addEventListener('click',async () => {
   }
 });
 
-const hardwareReady = import('./hardware.js?v=abcitc1').then(module => module.initHardware());
+const hardwareReady = import('./hardware.js?v=compare2').then(module => module.initHardware());
 await Promise.all([
   Promise.all([import('./method.js'),import('./film-player.js')]).then(([module,film])=>{
     module.initMethod();
     film.createFilmPlayer(document.getElementById('bee-method-player'),{method:true});
   }),
   hardwareReady,
-  import('./benchmark.js?v=abcitc1').then(m=>m.initBenchmark()),
+  import('./benchmark.js?v=compare2').then(m=>m.initBenchmark()),
 ]);
 // Anchor navigation can occur before modules finish populating their sections.
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'});

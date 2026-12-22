@@ -1,31 +1,223 @@
-const robots = {
-  r1pro: ['Galaxea R1 Pro',18,3,46,'Cabinet transfer','柜格取放','Both arms withdraw objects at different heights and lift them past the shelf partitions.','双臂从不同高度的柜格中取出物品，避开隔板放到顶层。'],
-  g1: ['Unitree G1',14,2,50,'Display gap','屏间取物','The grippers pass between two displays, then bring both objects back through the gap.','夹爪从两块显示屏之间伸入，再带着物体经同一缝隙撤出。'],
-  agilex_dual_arm: ['AgileX Dual-Arm',12,2,45,'Loading box','半开箱装载','The grippers and their payloads must clear the rim and a lid held open at 40°.','夹爪与物体都要避开箱沿和开启 40° 的箱盖。']
+import {bindVideoPlaylist} from "./video-playlist.js";
+
+const assetRoot = new URL("../assets/hardware/", import.meta.url);
+const planners = ["AIT*", "EIT*", "FIT*", "ABCITC*"];
+const offsets = [36, 989, 1940, 2892];
+const platforms = {
+  r1pro: {
+    name: "Galaxea R1 Pro", short: "R1 Pro", dimension: 18, budget: 3,
+    rates: [18, 44, 54, 92],
+    title: ["Cabinet shelf", "柜格取放"],
+    description: ["Both arms retrieve objects from two lower compartments and place them on the top shelf.", "双臂从两个不同高度的下层隔间取物，再放入最上层柜格。"],
+  },
+  g1: {
+    name: "Unitree G1", short: "G1", dimension: 14, budget: 2,
+    rates: [82, 76, 90, 100],
+    title: ["Display gap", "屏间取物"],
+    description: ["The grippers reach behind two displays, then withdraw the objects through the narrow opening.", "夹爪伸入两块显示屏后方抓取物体，再经夹缝撤出。"],
+  },
+  agilex_dual_arm: {
+    name: "AgileX Dual-Arm", short: "AgileX Dual-Arm", dimension: 12, budget: 2,
+    rates: [36, 58, 72, 90],
+    title: ["Loading box", "半开箱装载"],
+    description: ["Both arms load objects into a box through the opening beneath a lid held at 40°.", "双臂越过箱沿，将两个物体放入开盖角度为 40° 的实验箱。"],
+  },
 };
-export function initHardware(){
-  const root=document.getElementById('hardware');
-  let key='r1pro';
-  function render(){
-    const zh=window.siteLang==='zh', t=(en,cn)=>zh?cn:en;
-    const [name,d,budget,wins,en,cn,detail,description]=robots[key];
-    const src='./assets/hardware/'+key;
-    root.innerHTML=`<div class="wrap trial">
-      <div class="section-kicker">ABCITC* / ${t('Physical robots','实机实验')}</div>
-      <h2>${t('Planning in confined spaces','受限空间中的运动规划')}</h2>
-      <div class="trial-options">${Object.entries(robots).map(([id,r])=>`<button class="hw-robot-card" data-platform="${id}" aria-pressed="${key===id}">${r[0]}</button>`).join('')}</div>
-      <div class="trial-layout">
-        <video controls muted playsinline loop preload="metadata" poster="${src}-hero.webp" src="${src}-single.mp4" aria-label="${name}"></video>
-        <div><p class="hw-platform-name">${name} · ${d}D</p><h3>${t(en,cn)}</h3><p>${t(detail,description)}</p>
-        <div class="trial-stats"><div><b>${wins*2}%</b>${t('Planning success','规划成功率')}</div><div><b>${wins}/50</b>${t('Paths found','找到路径的次数')}</div><div><b>${budget} s</b>${t('Time per trial','单次时限')}</div></div>
-        <p class="trial-note">${t('Each trial counts as successful if ABCITC* finds a feasible path within the time limit. The video shows one execution.','每轮在时限内找到可行路径即记为规划成功。视频展示一次执行过程。')}</p></div>
-      </div></div>`;
-  }
-  root.addEventListener('click',e=>{
-    const b=e.target.closest('[data-platform]');
-    if(b){key=b.dataset.platform;render();root.querySelector('[aria-pressed=true]').focus({preventScroll:true});}
+const platformOrder = Object.keys(platforms);
+const playbackRate = 2;
+const words = {
+  heading: ["Real-world experiments", "实机实验"],
+  platform: ["Choose a robot", "选择机器人"],
+  budget: ["planning budget", "规划时间预算"],
+  dim: ["configuration space", "构型空间"],
+  all: ["Four-up", "四屏并排"], single: ["Single view", "单列特写"],
+  play: ["Play", "播放"], pause: ["Pause", "暂停"], scrub: ["Video position", "视频进度"],
+  planner: ["Select a planner", "选择规划器"],
+  evidence: ["Planning success", "规划成功率"],
+  rate: ["Success rate", "成功率"],
+  successful: ["successful plans", "成功规划"],
+  trials: ["50 planning trials per planner", "每种规划器进行 50 次规划试验"],
+  figure: ["Open full figure", "查看完整图表"],
+  display: ["Playback layout", "播放布局"], metric: ["Result metric", "结果指标"],
+};
+const glyphs = {
+  play: '<path d="m8 5 11 7-11 7z" fill="currentColor" stroke="none"/>',
+  pause: '<path d="M8 5v14m8-14v14" stroke-width="3"/>',
+  arrow: '<path d="M6 18 18 6M7 6h11v11"/>',
+};
+function icon(name) {
+  return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">${glyphs[name]}</svg>`;
+}
+const asset = (key, name) => new URL(`${key}-${name}`, assetRoot).href;
+
+export function initHardware() {
+  const section = document.getElementById("hardware");
+  if (!section || section.dataset.initialized) return;
+  section.dataset.initialized = "true";
+  let key = "r1pro";
+  let selected = 3;
+  let layout = window.matchMedia("(max-width: 620px)").matches ? "single" : "all";
+  const lang = () => window.siteLang === "zh" ? 1 : 0;
+  const t = name => words[name][lang()];
+  const $ = selector => section.querySelector(selector);
+  const $$ = selector => [...section.querySelectorAll(selector)];
+  section.innerHTML = `
+    <div class="hw-wrap">
+      <div class="hw-head">
+        <h2 id="hardware-heading" data-w="heading"></h2>
+      </div>
+      <p class="hw-choose" id="hw-choose" data-w="platform"></p>
+      <div class="hw-platforms" role="group" aria-labelledby="hw-choose">
+        ${Object.entries(platforms).map(([id, p]) => `<button class="hw-robot-card" type="button" data-platform="${id}"><img loading="lazy" decoding="async" src="${asset(id, "frame-4.webp")}" alt=""><span class="hw-robot-copy"><strong>${p.name}</strong><span data-task-for="${id}"></span></span><i class="hw-selected-mark" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12"><path d="m2 6.2 2.6 2.6L10 3.3" fill="none" stroke="currentColor" stroke-width="1.7" /></svg></i></button>`).join("")}
+      </div>
+      <div class="hw-intro">
+        <div><span class="hw-platform-name"></span><h3 class="hw-task"></h3></div>
+        <p class="hw-description"></p>
+        <div class="hw-specs"><span class="hw-dim"></span><span class="hw-budget"></span></div>
+      </div>
+      <div class="hw-main">
+        <div class="hw-media">
+          <div class="hw-planners planner-labels" role="group" data-label="planner">
+            ${planners.map((name, i) => `<button type="button" data-planner="${i}">${name}</button>`).join("")}
+          </div>
+          <div class="hw-screen">
+            <div class="hw-aperture"><video muted playsinline preload="none" tabindex="-1"></video>
+              <div class="hw-lane" aria-hidden="true"></div>
+              <span class="hw-focus-name" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="hw-playback">
+            <button class="hw-play hw-icon" type="button"></button>
+            <input class="hw-seek" type="range" min="0" max="1000" step="any" value="0" data-label="scrub">
+            <span class="hw-time">0:00</span>
+            <div class="hw-layout" role="group" data-label="display">
+              <button type="button" data-layout="all" data-w="all"></button><button type="button" data-layout="single" data-w="single"></button>
+            </div>
+          </div>
+        </div>
+        <div class="hw-results">
+          <div class="hw-results-head"><h4 data-w="evidence"></h4>
+            <a class="hw-fullfig hw-icon" target="_blank" rel="noopener" data-label="figure">${icon("arrow")}</a></div>
+          <div class="hw-chart"><div class="hw-plot" role="img"></div><div class="hw-stat" aria-live="polite"><span class="hw-stat-planner"></span><strong></strong><span class="hw-stat-title"></span></div></div>
+          <p class="hw-trials" data-w="trials"></p>
+        </div>
+      </div>
+    </div>`;
+  section.setAttribute("aria-labelledby", "hardware-heading");
+  const video = $("video");
+  const chart = $(".hw-plot");
+  const clock = $(".hw-time");
+  const playback = bindVideoPlaylist({
+    video, viewport: $(".hw-media"), seek: $(".hw-seek"),
+    next: () => loadPlatform(platformOrder[(platformOrder.indexOf(key) + 1) % platformOrder.length]),
+    showTime: elapsed => { clock.textContent = elapsed; },
   });
-  window.addEventListener('site:platform',e=>{if(robots[e.detail]){key=e.detail;render();}});
-  window.addEventListener('site:language',render);
-  render();
+  video.defaultPlaybackRate = playbackRate;
+
+  function setPressed(attr, value) {
+    $$(`button[data-${attr}]`).forEach(b => b.setAttribute("aria-pressed", String(b.getAttribute(`data-${attr}`) === String(value))));
+  }
+  function setWords() {
+    $$("[data-w]").forEach(el => el.textContent = t(el.dataset.w));
+    $$("[data-label]").forEach(el => {
+      el.setAttribute("aria-label", t(el.dataset.label));
+      if (el.classList.contains("hw-icon")) el.title = t(el.dataset.label);
+    });
+  }
+  function setPlay() {
+    const action = video.paused ? "play" : "pause";
+    const button = $(".hw-play");
+    button.innerHTML = icon(action);
+    button.setAttribute("aria-label", t(action));
+    button.title = t(action);
+  }
+  function setStat() {
+    const p = platforms[key];
+    $(".hw-stat-planner").textContent = planners[selected];
+    $(".hw-stat strong").textContent = `${p.rates[selected]}%`;
+    $(".hw-stat-title").textContent = `${p.rates[selected] / 2} / 50 ${t("successful")}`;
+  }
+  function setChart() {
+    const path = asset(key, "success.svg");
+    chart.setAttribute("aria-label", `${platforms[key].name} · ${t("rate")}`);
+    $(".hw-fullfig").href = path;
+    $(".hw-chart").dataset.metric = "success";
+      chart.setAttribute("role", "group");
+      chart.dataset.source = path;
+      chart.innerHTML = platforms[key].rates.map((rate, i) =>
+        `<button class="hw-rate-row" type="button" data-planner="${i}"><span>${planners[i]}</span><i aria-hidden="true"><b style="--rate:${rate}%"></b></i><strong>${rate}%</strong></button>`
+      ).join("");
+      setPressed("planner", selected);
+    setStat();
+  }
+  function setView() {
+    const screen = $(".hw-screen");
+    screen.dataset.layout = layout;
+    screen.dataset.planner = String(selected);
+    screen.style.setProperty("--hw-left", `${-100 * (offsets[selected] + 2) / 906}%`);
+    screen.style.setProperty("--hw-lane", `${100 * offsets[selected] / 3840}%`);
+    $(".hw-focus-name").textContent = planners[selected];
+    setPressed("planner", selected);
+    setPressed("layout", layout);
+    setStat();
+  }
+  function setText() {
+    const p = platforms[key];
+    setWords();
+    $$("[data-task-for]").forEach(el => el.textContent = platforms[el.dataset.taskFor].title[lang()]);
+    $(".hw-platform-name").textContent = p.name;
+    $(".hw-task").textContent = p.title[lang()];
+    $(".hw-description").textContent = p.description[lang()];
+    $(".hw-dim").textContent = `${p.dimension}D · ${t("dim")}`;
+    $(".hw-budget").textContent = `${p.budget.toFixed(1)} s · ${t("budget")}`;
+    video.setAttribute("aria-label", `${p.name} · ${p.title[lang()]}`);
+    setPressed("platform", key);
+    setChart();
+    setView();
+    setPlay();
+  }
+  function loadPlatform(id, manual = false) {
+    video.pause();
+    key = id;
+    video.poster = asset(key, "quad.webp");
+    playback.setSource(asset(key, "quad.mp4"));
+    video.preload = "metadata";
+    video.playbackRate = playbackRate;
+    setText();
+    if (manual) playback.play();
+    else playback.refresh();
+  }
+  function selectPlatform(id) {
+    if (!Object.hasOwn(platforms, id)) return;
+    if (key !== id) loadPlatform(id, true);
+    else playback.play();
+  }
+  video.addEventListener("play", setPlay);
+  video.addEventListener("pause", setPlay);
+  video.addEventListener("ended", setPlay);
+  video.addEventListener("click", playback.toggle);
+  section.addEventListener("click", event => {
+    const b = event.target.closest("button");
+    if (!b) return;
+    if (b.dataset.platform) selectPlatform(b.dataset.platform);
+    if (b.dataset.layout) { layout = b.dataset.layout; setView(); }
+    if (b.dataset.planner !== undefined) { selected = Number(b.dataset.planner); setView(); }
+    if (b.classList.contains("hw-play")) playback.toggle();
+  });
+  window.addEventListener("site:language", setText);
+  $(".hw-platforms").addEventListener("keydown", event => {
+    const cards = $$(".hw-robot-card");
+    const position = cards.indexOf(event.target);
+    if (position < 0) return;
+    const targets = { ArrowLeft: (position + 2) % 3, ArrowRight: (position + 1) % 3, Home: 0, End: 2 };
+    if (!Object.hasOwn(targets, event.key)) return;
+    event.preventDefault();
+    const target = cards[targets[event.key]];
+    selectPlatform(target.dataset.platform);
+    target.focus();
+  });
+  window.addEventListener("site:platform", event => {
+    selectPlatform(event.detail);
+  });
+  loadPlatform(key);
 }
