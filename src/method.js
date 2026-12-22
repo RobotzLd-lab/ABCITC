@@ -1,5 +1,3 @@
-import {initLab} from './lab.js';
-import {phaseText,chapters} from './colony-film.js?v=lab1';
 import { architecture } from './method-architecture.js';
 
 const labels = {
@@ -91,92 +89,25 @@ export function initMethod(){
   const mobile=window.matchMedia('(max-width:760px)');
   const reduced=window.matchMedia('(prefers-reduced-motion:reduce)');
   root.innerHTML='<div class="wrap bml bma"><header class="bma-head"><div><p class="bma-kicker"></p><h2 id="bml-title"></h2></div><p class="bma-intro"></p></header>'+
-    '<div class="lab-grid"><dialog class="lab-map"><button class="lab-close" aria-label="Close">×</button><section class="bma-flow" data-expanded="true" aria-labelledby="bma-flow-title"><header class="bma-flowhead"><h3 id="bma-flow-title"></h3><span class="bma-node-help"></span><button type="button" class="bma-collapse" aria-expanded="true" aria-controls="bma-chart"></button></header>'+
-    '<div class="bma-chart" id="bma-chart"></div></section></dialog>'+
-    '<div class="lab-contents"><section id="bee-method-player" class="bma-player" tabindex="-1" aria-label="ABCITC*"></section>'+
+    '<div class="bma-layout"><section class="bma-flow" data-expanded="true" aria-labelledby="bma-flow-title"><header class="bma-flowhead"><h3 id="bma-flow-title"></h3><span class="bma-node-help"></span><button type="button" class="bma-collapse" aria-expanded="true" aria-controls="bma-chart"></button></header>'+
+    '<div class="bma-chart" id="bma-chart"></div></section>'+
+    '<div class="bma-detail"><section id="bee-method-player" class="bma-player" tabindex="-1" aria-label="ABCITC*"></section>'+
     '<section class="bma-algorithm" aria-labelledby="bma-alg-title"><div class="bma-alghead"><h3 id="bma-alg-title"></h3><a class="bma-sheet" href="./manuscript/algorithms-review.pdf" target="_blank" rel="noopener"></a></div>'+
     '<p class="bma-note"></p><div class="bma-codebook" tabindex="0" role="region" aria-labelledby="bma-alg-title"></div></section></div></div></div>';
   const $=selector=>root.querySelector(selector), graph=$('.bma-chart'), panel=$('.bma-flow'), player=$('#bee-method-player');
   const collapse=$('.bma-collapse'), book=$('.bma-codebook'), note=$('.bma-note');
-  const tx=(a,b)=>language==='zh'?b:a;
-  const steps=[
-    ['Connect both trees','双向连接'],['Reuse branches','分支复用'],['Search the graph','图搜索'],['Seed regions','建立食源'],['Settle feedback','结算反馈'],
-    ['Employed bees','雇佣蜂试验'],['Scout bees','侦察蜂替换'],['Onlooker bees','观察蜂招募'],['Fill the batch','填充批次'],['Restart search','入图并重启']
-  ];
-  const metrics=['Tₛ ↔ Tɢ','≤ 64 / tree','G → e','A + B','Qᵢ ← 0.7 Qᵢ + 0.3 R̄','R̄cand > R̄old','aᵢ ≥ L','pᵢ = wᵢ / ∑ wⱼ','|B.X| ≤ Nₜ','|B.X| = Nₜ'];
-  const dialog=$('.lab-map');
-  $('.bma-intro').outerHTML='<div class="lab-switch"><button data-mode="teach"></button><button data-mode="run"></button></div>';
-  player.insertAdjacentHTML('afterend','<div class="lab-story"><div class="lab-label"></div><h3></h3><p></p><strong></strong><div class="lab-steps"></div><button class="lab-open"></button></div>');
-  $('.lab-grid').insertAdjacentHTML('afterend','<div class="lab-run" hidden><div class="lab-film"><div class="lab-crop"><video muted playsinline preload="none" poster="./assets/recordings/rr-comparison.webp" src="./assets/recordings/rr-comparison.mp4"></video></div><div class="lab-actions"><button class="lab-video-play"></button><input type="range" min="0" max="11.333" step=".01" value="0"><output>0.00 s</output></div></div><div><div class="lab-label"></div><h3>ABCITC*</h3><p></p><button class="lab-first"></button><a href="#recordings"></a></div></div>');
-  $('.bma-alghead').insertAdjacentHTML('afterend','<div class="lab-tabs"></div>');
-  const run=$('.lab-run'),video=run.querySelector('video');
-  const seekVideo=$('.lab-film input');
-  function updateVideo(){
-    $('.lab-video-play').textContent=video.paused?tx('▶ Play','▶ 播放'):tx('Ⅱ Pause','Ⅱ 暂停');
-    seekVideo.value=video.currentTime;
-    $('.lab-film output').textContent=video.currentTime.toFixed(2)+' s';
-  }
-  video.onloadedmetadata=()=>{seekVideo.max=video.duration;updateVideo()};
-  for(const event of ['timeupdate','pause','play','ended'])video.addEventListener(event,updateVideo);
-  $('.lab-video-play').onclick=video.onclick=()=>video.paused?video.play():video.pause();
-  seekVideo.oninput=()=>{video.currentTime=+seekVideo.value};
-  $('.lab-first').onclick=()=>{video.pause();video.currentTime=168/30;updateVideo()};
-  function mode(record){
-    $('.lab-grid').hidden=record;run.hidden=!record;
-    for(const b of root.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',String((b.dataset.mode==='run')===record));
-    if(record){window.dispatchEvent(new CustomEvent('bee:play-film',{detail:video}));if(!video.readyState)video.load();}
-    else video.pause();
-  }
-  video.onplay=()=>window.dispatchEvent(new CustomEvent('bee:play-film',{detail:video}));
-  window.addEventListener('bee:play-film',e=>{if(e.detail!==video)video.pause()});
-  new IntersectionObserver(([e])=>{if(!e.isIntersecting&&!document.fullscreenElement)video.pause()}).observe(run);
-  $('.lab-switch').onclick=e=>{if(e.target.dataset.mode)mode(e.target.dataset.mode==='run')};
-  mode(false);
-  $('.lab-open').onclick=()=>{mobileSummary(true);dialog.showModal()};
-  $('.lab-close').onclick=()=>dialog.close();
-  const jump=time=>window.dispatchEvent(new CustomEvent('bee:seek-stage',{detail:{time}}));
-  $('.lab-steps').onclick=e=>{const b=e.target.closest('button');if(b)jump(chapters[+b.dataset.step])};
-  const lineTimes=[[0,0,0,6.35,6.35,11,11,16,16,16,16,20,20,20,20,20,20,20,20,64,64,72,72,72],
-    [33,33,42.67,45.34,45.34,48,50.67,50.67,53.34,56,25,40,56,56,40,58.67,58.67,61.34,58.67,61.34,61.34],
-    [64,64,64,64,64,64,64,64,64,68,68,68,68,68,68,68,68,72,72]];
-  function focusSheet(id){
-    book.querySelectorAll('section').forEach(s=>s.hidden=+s.dataset.algorithm!==id);
-    $('.lab-tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.sheet===id)));
-  }
-  $('.lab-tabs').onclick=e=>{if(e.target.dataset.sheet){window.dispatchEvent(new CustomEvent('bee:play-film'));focusSheet(+e.target.dataset.sheet);book.scrollTop=0}};
-  book.onclick=e=>{const row=e.target.closest('li');if(row){const time=lineTimes[+row.closest('section').dataset.algorithm-1][+row.dataset.line-1];jump(time);highlightCode()}};
-  book.onkeydown=e=>{if(e.target.matches('li')&&['Enter',' '].includes(e.key)){e.preventDefault();e.target.click()}};
   function renderCode(){
     const t=labels[language], zh=language==='zh';
     book.innerHTML=Object.entries(algorithms).map(([id,sheet])=>{
       const heading='<h4 class="bma-algo-title"><span>'+t.alg+' '+id+'</span><strong>'+sheet.fn+'</strong></h4>';
       const io='<dl class="bma-io">'+sheet.io.map((pair,i)=>'<div><dt>'+(i?t.output:t.input)+'</dt><dd>'+pair[zh?1:0]+'</dd></div>').join('')+'</dl>';
-      const rows=sheet.rows.map(([depth,raw],i)=>'<li role="button" tabindex="0" data-line="'+(i+1)+'" style="--depth:'+depth+'"><span class="bma-lineno">'+(i+1)+'</span><code>'+codeHTML(raw,zh)+'</code></li>').join('');
+      const rows=sheet.rows.map(([depth,raw],i)=>'<li data-line="'+(i+1)+'" style="--depth:'+depth+'"><span class="bma-lineno">'+(i+1)+'</span><code>'+codeHTML(raw,zh)+'</code></li>').join('');
       return '<section class="bma-listing" data-algorithm="'+id+'">'+heading+io+'<ol class="bma-code bml-code">'+rows+'</ol></section>';
     }).join('');
     highlightCode();
   }
   function highlightCode(){
     const {algorithm,marked}=currentListing(stage,phase);
-    focusSheet(algorithm);
-    const step=[[0,0,1],[2,2,3],[4,4,4],[5,5,5],[6,6,6],[7,7,7],[8,8,9]][stage][phase];
-    $('.lab-story .lab-label').textContent=tx('STEP ','步骤 ')+String(step+1).padStart(2,'0')+' / 10';
-    $('.lab-story h3').textContent=tx(...steps[step]);
-    const context=[
-      tx('The verified path becomes the starting solution.','验证后的路径会作为当前解。'),
-      tx('This keeps useful branches even when the trees fail to meet.','连接未成功时，仍可保留有用分支。'),
-      tx('Reverse estimates guide forward edge checks.','反向估计引导前向边验证。'),
-      tx('These two centers will guide local sampling.','两个中心将引导局部采样。'),
-      tx('Only feedback from the same source lifetime counts.','只结算属于同一食源生命周期的反馈。'),
-      tx('A move also requires sufficient separation from other centers.','迁移还必须满足与其他中心的间距要求。'),
-      tx('The old vertices remain in the graph.','原有图节点保持不动。'),
-      tx('Trials and recruits share a cap per region.','试验与招募共享单区域上限。'),
-      tx('Exhausted local slots fall back to base sampling.','局部尝试耗尽时回退到基础采样。'),
-      tx('A partial batch remains pending.','未填满的批次会保留到下一次继续。')
-    ];
-    $('.lab-story p').textContent=phaseText(language,stage,phase)+(language==='zh'?'':' ')+((step===6&&phase===2)||(step===0&&phase===1)?'':context[step]);
-    $('.lab-story strong').innerHTML=step===5?'R̄<sub>cand</sub> &gt; R̄<sub>old</sub>':step===1?tx('≤ 64 / tree','每棵树 ≤ 64'):metrics[step];
-    $('.lab-steps').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.step===step)));
     note.textContent=labels[language].notes[stage];
     book.querySelectorAll('.bml-selected').forEach(row=>row.classList.remove('bml-selected'));
     const listing=book.querySelector('[data-algorithm="'+algorithm+'"]');
@@ -203,18 +134,8 @@ export function initMethod(){
   }
   function renderLanguage(){
     const t=labels[language];
-    $('.bma-kicker').textContent=t.kicker+' · 01';$('#bml-title').textContent=t.title;
-    $('[data-mode=teach]').textContent=tx('Teaching scene','教学场景');
-    $('[data-mode=run]').textContent=tx('Recorded run','运行实录');
-    $('.lab-run .lab-label').textContent=tx('Recorded run · Random Rectangles','运行实录 · 随机矩形');
-    $('.lab-first').textContent=tx('First path at video time · 5.60 s','首条可行路径 · 视频时间 · 5.60 秒');
-    seekVideo.setAttribute('aria-label',tx('Recording position','实录进度'));updateVideo();
-    $('.lab-run p').textContent=tx('Watch the search trees grow and the first feasible path appear. Use the video controls to inspect individual moments.','观察搜索树扩展与首条可行路径的出现。拖动视频进度可检查各个时刻。');
-    $('.lab-run a').textContent=tx('Compare all four planners ↘','查看四种规划器同屏实录 ↘');
-    $('.lab-open').textContent=tx('View architecture ↗','查看架构图 ↗');
-    $('.lab-steps').innerHTML=steps.map((p,i)=>'<button data-step="'+i+'"><small>'+String(i+1).padStart(2,'0')+'</small>'+tx(...p)+'</button>').join('');
-    $('.lab-tabs').innerHTML=[1,2,3].map(i=>'<button data-sheet="'+i+'">'+tx('Alg. ','算法 ')+i+'</button>').join('');
-    $('#bma-flow-title').textContent=t.architecture;
+    $('.bma-kicker').textContent=t.kicker;$('#bml-title').textContent=t.title;
+    $('.bma-intro').textContent=t.intro;$('#bma-flow-title').textContent=t.architecture;
     $('.bma-node-help').textContent=t.choose;$('#bma-alg-title').textContent=t.excerpt;
     $('.bma-sheet').textContent=language==='zh'?'伪代码审阅稿（PDF）':'Algorithm sheets (PDF)';
     const focused=document.activeElement;
@@ -225,16 +146,15 @@ export function initMethod(){
     if(focusedStage!==undefined)graph.querySelector('#bml-node-'+focusedStage)?.focus({preventScroll:true});
   }
   function show(next,part){
-    if(stage===next&&phase===part){highlightCode();return;}
-    stage=next;phase=part;
-    highlight();
+    if(stage===next&&phase===part)return;
+    const changed=stage!==next;stage=next;phase=part;
+    if(changed||stage===0)highlight();
     highlightCode();
   }
   function seek(next,showPlayer,time){
-    if(dialog.open)dialog.close();
     show(next,0);
     window.dispatchEvent(new CustomEvent('bee:seek-stage',{detail:{stage:next,time}}));
-    if(showPlayer){
+    if(showPlayer&&mobile.matches){
       mobileSummary(false);
       player.focus({preventScroll:true});
       player.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});
@@ -259,6 +179,5 @@ export function initMethod(){
     show(next,part);
   });
   renderLanguage();
-  initLab(root);
   window.dispatchEvent(new CustomEvent('bee:method-ready',{detail:{host:player,stage}}));
 }

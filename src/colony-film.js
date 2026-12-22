@@ -1,7 +1,6 @@
 // Original vector illustration. Rectangle positions follow the two-dimensional
 // view in the Random Rectangles recording. The tree, batches and credits are
 // constructed for this explanation and do not replay measured planner events.
-export const chapters=[0,11,16,25,33,40,48,56,64,72];
 const cuts = [0, 16, 33, 40, 48, 56, 64, 76];
 const connectionExtra = cuts[1]-7;
 const totalExtra = cuts[2]-15;
@@ -429,16 +428,16 @@ export function renderColonyFrame(ctx,time,{lang='zh'}={}){
   txt(ctx,'ABCITC*',24,29,23,C.ink,720);
   txt(ctx,tr.map,642,27,17,C.muted,550,'right');
   stroke(ctx,[24,40],[642,40],C.line);
-  txt(ctx,String(chapters.findLastIndex(s=>s<=t)+1).padStart(2,'0'),24,78,26,C.amber,650);
+  txt(ctx,String(idx+1).padStart(2,'0'),24,78,26,C.amber,650);
   txt(ctx,tr.steps[idx],76,78,tr===EN?30:33,C.ink,650);
   if(idx>=3&&idx<=5)bee(ctx,600,69,t,idx);
   drawWorld(ctx,t,idx,tr);
   const keys=[[31,'base'],[163,'trial'],[328,'guided']];
   keys.forEach(([x,s],i)=>{sourceShape(ctx,s,[x,555],4);txt(ctx,tr.legend[i],x+13,561,15,C.muted,550);});
   txt(ctx,'S  '+tr.source+'      G  '+tr.goal,642,561,15,C.muted,550,'right');
-  for(let i=0;i<chapters.length;i++){
-    const x=24+i*62;rect(ctx,x,582,57,4,'#d1d7c9');
-    const f=ramp(t,chapters[i],chapters[i+1]??76);if(f>0)rect(ctx,x,582,57*f,4,i===chapters.findLastIndex(s=>s<=t)?C.amber:C.teal);
+  for(let i=0;i<7;i++){
+    const x=24+i*89;rect(ctx,x,582,84,4,'#d1d7c9');
+    const f=ramp(t,cuts[i],cuts[i+1]);if(f>0)rect(ctx,x,582,84*f,4,i===idx?C.amber:C.teal);
   }
   ctx.restore();
 }
