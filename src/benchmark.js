@@ -108,6 +108,7 @@ export function initBenchmark() {
   const section = document.getElementById('benchmark');
   if (!section || section.dataset.explorerReady) return;
   section.dataset.explorerReady = 'true';
+  section.classList.add('bm-eight');
   section.setAttribute('aria-labelledby', 'bm-heading');
   const state = { scene: 'DW', dim: 32, baseline: 1, mode: 'all', time: 1000 };
   let lastBaseline = state.baseline;
@@ -121,14 +122,9 @@ export function initBenchmark() {
   const button = (action, value, active, title) =>
     `<button type="button" data-bm-action="${action}" data-bm-value="${value}" aria-pressed="${active}">${title}</button>`;
   const activeIndices = () => state.mode === 'all' ? plannerIndices : [0, state.baseline];
-  const comparisonIndices = () => state.baseline === 'all' ? plannerIndices : [0, state.baseline];
-  const plannerRows = (indices, value) => indices.map(i =>
-    `<div><dt><i style="--planner:${planners[i][1]}"></i>${planners[i][0]}</dt><dd>${value(i)}</dd></div>`
-  ).join('');
-
   function render() {
-    const tableOpen = section.querySelector('.bm-table')?.open ?? true;
-    const matrixOpen = section.querySelector('.bm-matrix')?.open ?? true;
+    const tableOpen = section.querySelector('.bm-table')?.open ?? false;
+    const matrixOpen = section.querySelector('.bm-matrix')?.open ?? false;
     const focus = section.contains(document.activeElement) ? document.activeElement : null;
     let selector = null;
     if (focus?.dataset.bmAction) selector = `[data-bm-action="${focus.dataset.bmAction}"][data-bm-value="${focus.dataset.bmValue}"]`;
@@ -138,7 +134,6 @@ export function initBenchmark() {
     const title = sceneNames[lang][state.scene];
     current = benchmarks[key()];
     const allBaselines = state.baseline === 'all';
-    const indices = comparisonIndices();
     const rows = plannerIndices.map(i => summaryRow(current, i));
     const baselineTime = allBaselines ? null : current.series[state.baseline].first?.[0];
     const gain = baselineTime
@@ -187,29 +182,49 @@ export function initBenchmark() {
             </div>
           </div>
           <div class="bm-legend">${activeIndices().map(i => `<span><i style="--planner:${planners[i][1]}"></i>${planners[i][0]}</span>`).join('')}</div>
-          <div class="bm-inspect"><label for="bm-time">${t.inspect}</label><input id="bm-time" type="range" min="0" max="1000" step="1" value="${state.time}"><output for="bm-time" id="bm-time-output"></output></div>
-          ${metrics.map(metric => `<figure class="paired-figure"><h3 id="bm-heading-${metric}">${t[metric]}</h3>
-            <div class="bm-plot" data-metric="${metric}" id="bm-plot-${metric}"></div>
-            <figcaption class="bm-chart-note">${metric==='success'?t.successHint:t.costHint+(activeIndices().includes(rrtConnect)?' '+t.rrtNote:'')}</figcaption></figure>`).join('')}
+
+          <div class="bm-panels">${metrics.map(metric => `<figure class="paired-figure"><h3 id="bm-heading-${metric}">${t[metric]}</h3>
+            <div class="bm-plot" tabindex="0" data-metric="${metric}" id="bm-plot-${metric}"></div>
+            <figcaption class="bm-chart-note">${metric==='success'?t.successHint:t.costHint+(activeIndices().includes(rrtConnect)?' '+t.rrtNote:'')}</figcaption></figure>`).join('')}</div>
           <p class="bm-chart-note">${t.sourceNote}</p>
         </div>
-        <aside class="bm-insight" aria-label="${t.first}">
-          <label for="bm-baseline">${t.baseline}</label>
-          <div class="bm-select"><select id="bm-baseline">${options}</select></div>
-          ${allBaselines ? '' : `<div class="bm-gain"><strong>${gain === null ? '∞' : gain.toFixed(2)+'<small>%</small>'}</strong><p>${gain === null ? t.none : t.firstBody}</p></div>`}
-          <div class="bm-reading"><span>${t.first}</span>
-            <dl>${plannerRows(indices, i => rows[i][0] === null ? '∞' : median(rows[i][0],4) + ' s')}</dl>
-          </div>
-          ${metrics.map(metric=>`<div class="bm-reading bm-live"><span id="bm-live-${metric}-title"></span><dl>
-            ${plannerRows(indices, () => '')}</dl>
-          </div>`).join('')}
-        </aside>
+        <aside class="bm-insight" aria-label="${t.details}">
+  <div class="compare-head"><h3>${lang==='zh'?'算法对比':'Planner comparison'}</h3><output id="sample-time"></output></div>
+  <p class="guide">${lang==='zh'?'移动指针同步查看两张图上的数值。':'Move across either chart to inspect a time point.'}</p>
+  <div class="data-box"><table class="live-data">
+    <thead><tr><th>${t.planner}</th><th>${lang==='zh'?'首解 (s)':'First path (s)'}</th><th>${lang==='zh'?'成功率':'Success'}</th><th>${lang==='zh'?'代价':'Cost'}</th></tr></thead>
+    <tbody>${rows.map((r,i)=>`<tr class="${i===0?'ours':state.mode==='pair' && state.baseline===i?'chosen':''}"><th scope="row"><button data-compare="${i}" style="--planner:${planners[i][1]}" aria-pressed="${activeIndices().includes(i)}"><i></i>${planners[i][0]}</button></th><td>${median(r[0],4)}</td><td class="live-success"></td><td class="live-cost"></td></tr>`).join('')}</tbody>
+  </table></div>
+  <div class="gain-box"><div><label for="bm-baseline">${t.baseline}</label><div class="bm-select"><select id="bm-baseline">${options}</select></div></div>
+  ${allBaselines?'':`<div class="delta"><b>${gain===null?'∞':gain.toFixed(2)+'%'}</b><span>${gain===null?t.none:t.firstBody}</span></div>`}</div>
+  <p class="guide">${lang==='zh'?'首解时间取 100 次试验的上中位数。∞ 表示时限内中位数不为有限值，— 表示当前时刻暂无代价。':'First path shows the upper median of 100 runs. ∞ means no finite median by the deadline. A dash marks unavailable cost at the selected time.'}</p>
+</aside>
       </div>
       <details class="bm-table" ${tableOpen ? 'open' : ''}><summary id="bm-table-toggle">${t.details}</summary>
         <div class="bm-table-body"><table><thead><tr><th scope="col">${t.planner}</th><th scope="col">${t.firstTime}</th><th scope="col">${t.success}</th><th scope="col">${t.firstCost}</th><th scope="col">${t.finalCost}</th></tr></thead>
           <tbody>${tableRows}</tbody></table><p>${t.medians}</p></div>
       </details>
     </div>`;
+    {
+      const el=s=>section.querySelector(s);
+      const figures=section.querySelectorAll('.paired-figure');
+      const title=el('.bm-board-head');
+      title.append(el('.bm-chart-nav'));
+      el('.bm-insight').append(el('.bm-figure-link'));
+
+      el('.bm-table').before(el('.bm-matrix'));
+      const notes=document.createElement('details');
+      notes.className='notes';
+      notes.innerHTML='<summary>'+(lang==='zh'?'图表说明':'Reading the charts')+'</summary>';
+      for(const [i,f] of [...figures].entries()){
+        const unit=document.createElement('span');
+        unit.textContent=i?t.costAxis:t.successAxis;
+        f.querySelector('h3').append(unit);
+        notes.append(f.querySelector('figcaption'));
+      }
+      notes.append(el('.bm-board-main>p'));
+      el('.bm-board-main').append(notes);
+    }
     const plots = [...section.querySelectorAll('.bm-plot')];
     const redraw = animate => {
       for (const plot of plots) draw(plot, animate);
@@ -235,11 +250,11 @@ export function initBenchmark() {
     const success = plot.dataset.metric === 'success';
     const width = Math.max(230, Math.round(plot.getBoundingClientRect().width) || 580);
     const narrow = width < 460;
-    const height = narrow ? 235 : 262;
+    const height = success ? 168 : 204;
     const left = narrow ? 34 : 43;
     const right = width - 14;
-    const top = 30;
-    const bottom = height - 46;
+    const top = 10;
+    const bottom = height - (success ? 9 : 46);
     const starts = current.series.flatMap(p => [p.s[0]?.[0], p.c[0]?.[0], p.first?.[0]].filter(Number.isFinite));
     const low = Math.min(...starts) * 0.87;
     const high = current.deadline;
@@ -288,10 +303,7 @@ export function initBenchmark() {
     const g = axes.get('success');
     const time = state.time === 1000 ? g.high : g.low * Math.exp(g.logRange * state.time / 1000);
     const at = shortNumber(time) + ' s';
-    const control = section.querySelector('#bm-time');
-    control.value = state.time;
-    control.setAttribute('aria-valuetext', at);
-    section.querySelector('#bm-time-output').value = at;
+
     const t = copy();
     for (const metric of metrics) {
       const success = metric === 'success';
@@ -299,17 +311,24 @@ export function initBenchmark() {
       const x = axes.get(metric).x(time);
       cursor.setAttribute('x1',x);
       cursor.setAttribute('x2',x);
-      const heading = section.querySelector('#bm-live-'+metric+'-title');
-      heading.textContent=t[metric]+' · '+at;
-      const values = heading.nextElementSibling.querySelectorAll('dd');
-      comparisonIndices().forEach((idx, row) => {
-        const p = current.series[idx];
-        const v = success ? valueAt(p.s, time) : costAt(p, idx, time);
-        values[row].textContent = success ? (v ?? 0) + '%' : median(v, 2);
+      section.querySelector('#sample-time').textContent='t = '+at;
+      section.querySelectorAll('.live-'+metric).forEach((cell,i)=>{
+        const p=current.series[i];
+        const value=success?valueAt(p.s,time):costAt(p,i,time);
+        cell.textContent=success?(value??0)+'%':value==null?'—':value.toFixed(2);
       });
     }
   }
 
+  section.addEventListener('click', e=>{
+    const target=e.target.closest('[data-compare]');
+    if(!target)return;
+    const i=Number(target.dataset.compare);
+    if(!i || (state.mode==='pair' && i===state.baseline))state.mode='all';
+    else{state.baseline=i;lastBaseline=i;state.mode='pair';}
+    render();
+    section.querySelector('[data-compare="'+i+'"]').focus({preventScroll:true});
+  });
   function inspectPointer(e) {
     const plot = e.target.closest('.bm-plot');
     if (!plot) return;
@@ -332,8 +351,11 @@ export function initBenchmark() {
     render();
   });
   section.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') inspectPointer(e); });
-  section.addEventListener('input', e => {
-    if (e.target.id === 'bm-time') { state.time = Number(e.target.value); updateCursor(); }
+  section.addEventListener('keydown', e=>{
+    if(!e.target.matches('.bm-plot'))return;
+    const next={ArrowLeft:state.time-10,ArrowRight:state.time+10,Home:0,End:1000}[e.key];
+    if(next===undefined)return;
+    e.preventDefault();state.time=Math.max(0,Math.min(1000,next));updateCursor();
   });
   section.addEventListener('change', e => {
     if (e.target.id !== 'bm-baseline') return;
