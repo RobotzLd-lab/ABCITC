@@ -1,8 +1,8 @@
-import {FILM_STAGES,filmPhase,phaseText,renderStats,renderColonyFrame} from './colony-film.js?v=continuous-map';
+import {FILM_STAGES,filmPhase,phaseText,renderStats,renderColonyFrame} from './colony-film.js?v=batch-reveal';
 
 const titles = {
-  zh: ['初始化与连接','从首批样本建立区域','结算已有反馈','雇佣蜂比较中心','侦察蜂替换停滞区域','观察蜂分配名额','逐槽撒点并接入搜索'],
-  en: ['Initialize and connect','Establish regions from the first batch','Settle eligible feedback','Employed bees compare centers','Scouts replace a stagnant region','Onlookers allocate slots','Draw points and resume search'],
+  zh: ['初始化与连接','从首批样本建立区域','结算已有反馈','雇佣蜂比较中心','侦察蜂替换停滞区域','观察蜂分配名额','整批撒点并接入搜索'],
+  en: ['Initialize and connect','Establish regions from the first batch','Settle eligible feedback','Employed bees compare centers','Scouts replace a stagnant region','Onlookers allocate slots','Draw a batch and resume search'],
 };
 const labels = {
   zh:{play:'播放',pause:'暂停',replay:'重播',prev:'上一阶段',next:'下一阶段',seek:'影片进度',expand:'全屏播放',shrink:'退出全屏',speed:'播放速度',error:'影片未能载入。',open:'单独打开影片'},

@@ -26,7 +26,7 @@ const ZH = {
     ['回看已接纳的试探点，旧中心和候选中心各两个。','两侧均已结算，可以比较平均收益。','候选收益更高，分离检查通过后迁移中心。'],
     ['区域 B 的停滞计数达到阈值。','从档案中选取有效且充分分离的种子。','在新位置启用区域 B；旧图节点仍留在原处。'],
     ['为基础覆盖保留预算，再安排等额试探槽。','按质量和剩余容量将槽位分给区域。','计划已确定，空间中的新样本尚未生成。'],
-    ['依照槽位来源逐颗生成并接纳有效样本。','颜色记录实际来源，未满的批次暂不入图。','整批接纳后入图，继续验证新连接。']
+    ['本批有效样本在图中同时出现。','颜色记录实际来源，未满的批次暂不入图。','整批接纳后入图，继续验证新连接。']
   ],
   firstBatch:'第 1 批', secondBatch:'第 2 批', reachablePoint:'已验证可达', savedSeed:'源点入档',
   successExample:'连接成功', timeoutExample:'另一种结果 · 超时未连通', incumbent:'当前解',
@@ -49,7 +49,7 @@ const EN = {
     ['Review two accepted trials for each center.','Both sides have settled. Compare their mean rewards.','The candidate earns a higher mean reward and passes the separation check. Move the center to the candidate.'],
     ['Region B reaches its stagnation limit.','Select a valid, separated seed from the archive.','Restart B at the new seed. Existing graph states remain in place.'],
     ['Reserve base coverage, then schedule matched trials.','Recruit regions by quality and remaining capacity.','The slots are assigned. New spatial samples have yet to be drawn.'],
-    ['Draw valid, distinct states one slot at a time.','Record each actual origin. Keep a partial batch pending.','Insert the full batch and resume forward validation.']
+    ['The valid samples for this batch appear together.','Record each actual origin. Keep a partial batch pending.','Insert the full batch and resume forward validation.']
   ],
   firstBatch:'Batch 1', secondBatch:'Batch 2', reachablePoint:'Verified reachable', savedSeed:'Source saved as seed',
   successExample:'Connection succeeds', timeoutExample:'Alternate outcome · timeout', incumbent:'Incumbent',
@@ -63,6 +63,8 @@ const EN = {
 
 const C = {paper:'#fff',ink:'#181c20',muted:'#4b5359',line:'#c7cacf',field:'#fff', obstacle:'#17191b',
   teal:'#168775',amber:'#bd6b12',gold:'#eda637',purple:'#865aad',blue:'#356c91',red:'#b94838',base:'#60746a'};
+const batchRevealAt = 46.4;
+const trialRevealAt = 22.7;
 const clamp = (n,a=0,b=1) => Math.min(b,Math.max(a,n));
 const ramp = (n,a,b) => clamp((n-a)/(b-a));
 const ease = n => n*n*(3-2*n);
@@ -165,7 +167,7 @@ function wrapped(ctx,s,x,y,w,size,leading,color,bold=500){
 }
 function mline(ctx,a,b,color,width=1,progress=1,dash=[]){if(progress>0)stroke(ctx,project(a),project(blend(a,b,clamp(progress))),color,width,dash);}
 function halo(ctx,p,r,color,alpha=1,dashed=false){
-  ctx.save();ctx.globalAlpha*=alpha;const [x,y]=project(p);ctx.beginPath();ctx.ellipse(x,y,r*map.w/100,r*map.h/100,0,0,Math.PI*2);
+  ctx.save();ctx.globalAlpha*=alpha;const [x,y]=project(p);ctx.beginPath();ctx.arc(x,y,r*Math.min(map.w,map.h)/100,0,Math.PI*2);
   ctx.fillStyle=color+'18';ctx.fill();ctx.setLineDash(dashed?[4,4]:[]);ctx.lineWidth=2;ctx.strokeStyle=color;ctx.stroke();ctx.restore();
 }
 function tag(ctx,p,label,color,dx=8,dy=-10){
@@ -209,10 +211,13 @@ function travel(ctx,points,t,color){
   }
 }
 function drawFirstRegions(ctx,t,tr){
-  firstSamples.forEach((p,i)=>{
-    const appear=ramp(t,7.25+i*.12,7.5+i*.12);
-    if(appear>0)sourceShape(ctx,'base',project(p),3*appear);
-  });
+  if(t>=7.25){
+    const age=t-7.25;
+    firstSamples.forEach(p=>{
+      sourceShape(ctx,'base',project(p),3);
+      ping(ctx,p,C.base,age/.55);
+    });
+  }
   firstSearchEdges.forEach(([a,b],i)=>{
     const f=ramp(t,11+i*.48,11.48+i*.48);
     mline(ctx,a,b,i===0?C.teal:'#698c74',2.5,f);
@@ -229,7 +234,7 @@ function drawFirstRegions(ctx,t,tr){
     tag(ctx,B,tr.savedSeed,C.amber,-14,-27);
   }
 }
-function drawConnection(ctx,t,timedOut){
+function drawConnection(ctx,t,timedOut,tr){
   const leftEdges=routeEdges.slice(0,8),rightEdges=routeEdges.slice(8).reverse();
   const reach=ramp(t,1.7,6.35);
   [leftEdges,rightEdges].forEach((set,side)=>{
@@ -265,11 +270,11 @@ function drawWorld(ctx,time,stage,tr){
   ctx.save();ctx.beginPath();ctx.rect(map.x,map.y,map.w,map.h);ctx.clip();paintMap(ctx);
   if(alternate&&returnToPath<1){
     ctx.save();ctx.globalAlpha*=1-returnToPath;
-    drawConnection(ctx,4.55,true);ctx.restore();
+    drawConnection(ctx,4.55,true,tr);ctx.restore();
   }
   if(returnToPath>0){
     ctx.save();ctx.globalAlpha*=returnToPath;
-    drawConnection(ctx,alternate?cuts[1]:t,false);ctx.restore();
+    drawConnection(ctx,alternate?cuts[1]:t,false,tr);ctx.restore();
   }
   if(alternate&&returnToPath>0){
     badge(ctx,map.x+12,map.y+26,tr.continueExample,C.teal);
@@ -318,9 +323,9 @@ function drawWorld(ctx,time,stage,tr){
   }
   if(stage>=2){
     trialPoints.forEach((point,i)=>{
-      const existing=ramp(t,15.6+i*.35,16.6+i*.35);
+      const existing=t>=15.6?1:0;
       if(existing<=0)return;
-      const flight=ramp(t,22.7+i*.52,23.2+i*.52);
+      const flight=ramp(t,trialRevealAt,trialRevealAt+.5);
       const beeAlpha=flight*(1-ramp(t,29.45,30));
       if(beeAlpha<1){
         ctx.save();ctx.globalAlpha*=1-beeAlpha;
@@ -344,25 +349,25 @@ function drawWorld(ctx,time,stage,tr){
     }
   }
   if(stage===5){
-    // A bee is a slot marker in this chapter. Samples are generated next.
+    // These bees illustrate slot assignments. The sample batch appears next.
     guided.forEach((point,i)=>{
-      const f=ramp(t,40.6+i*.72,41.15+i*.72);
+      const f=ramp(t,40.6,41.25);
       if(f<=0)return;
       const origin=i===5?BN:AD;
       mapBee(ctx,blend(origin,point,ease(f)),time+i*.17,5,.3,f*(1-ramp(t,45.45,46)));
     });
   }
   if(stage===6){
-    const f=ramp(t,46.4,54.1)*accepted.length;
-    accepted.forEach(({p,source},i)=>{
-      const life=f-i;if(life<=0)return;
-      sourceShape(ctx,source,project(p),3.5+2*(1-clamp(life)));
-      ping(ctx,p,originColor(source),life/1.8);
-    });
+    if(t>=batchRevealAt){
+      const age=t-batchRevealAt;
+      accepted.forEach(({p,source})=>{
+        sourceShape(ctx,source,project(p),3.5);
+        ping(ctx,p,originColor(source),age/.65);
+      });
+    }
     if(t>54.2){
       const edgeCount=ramp(t,54.2,57.3)*newEdges.length;
       newEdges.forEach(([a,b],i)=>mline(ctx,a,b,'#248c78',1.4,clamp(edgeCount-i)));
-      accepted.forEach(({p,source})=>sourceShape(ctx,source,project(p),3.5));
       travel(ctx,ROUTE,ramp(t,54.9,57.85),C.teal);
     }
   }
@@ -431,14 +436,14 @@ function widget(ctx,tr,stage,time){
     row(y,tr.batch,'t  →  t + 1');row(y+44,tr.reached,t>17.6?tr.settled:'…',C.teal);
     row(y+88,tr.waiting,tr.stay,C.base);
   }else if(stage===3){
-    const used=Math.min(4,Math.max(0,Math.floor((t-22.7)/.52)+1));
+    const used=t>=trialRevealAt?trialPoints.length:0;
     row(y,tr.old,'μ   '+Math.min(2,used)+' / 2',C.teal);row(y+44,tr.candidate,'ν   '+Math.max(0,used-2)+' / 2',C.purple);
     if(t>25.3)row(y+88,tr.mean,'ν > μ',C.purple);
   }else if(stage===4){
     row(y,'B',tr.stalled,C.red);row(y+44,tr.seed,t>33.3?'z  ✓':'…',C.purple);
     row(y+88,tr.renewed,t>35.7?'ℓ3  →  ℓ4':'ℓ3',C.amber);
   }else{
-    const n=stage===5?0:Math.min(20,Math.ceil(ramp(t,46.4,54.1)*20));
+    const n=stage===6&&t>=batchRevealAt?accepted.length:0;
     const assigned=t>=46?20:clamp((t-38.4)/7)*20;
     const nonBase=plan.map((s,i)=>({s,i})).filter(e=>e.s!=='base').sort((a,b)=>(a.s==='trial'?0:1)-(b.s==='trial'?0:1));
     txt(ctx,tr.example+'  ·  N = 20',x,y-4,18,C.ink,600);
