@@ -3,22 +3,29 @@ import {bindVideoPlaylist} from "./video-playlist.js";
 const assetRoot = new URL("../assets/hardware/", import.meta.url);
 const planners = ["AIT*", "EIT*", "FIT*", "HBT*"];
 const offsets = [36, 989, 1940, 2892];
+const frameRate = 30;
+// Match the supplemental video annotations in each website clip's frame indexes.
+// G1 is retimed to 10 s. Collision coordinates use the original 3840 × 2160 footage.
 const platforms = {
   r1pro: {
     name: "Galaxea R1 Pro", short: "R1 Pro", dimension: 18, budget: 3,
-    rates: [18, 44, 54, 92], medians: [54.32, 53.80, 50.43, 31.50],
+    finishFrames: [439, 411, 379, 288], rates: [18, 44, 54, 92], medians: [54.32, 53.80, 50.43, 31.50],
     title: ["Cabinet shelf", "柜格取放"],
     description: ["Both arms retrieve objects from two lower compartments and place them on the top shelf.", "双臂从两个不同高度的下层隔间取物，再放入最上层柜格。"],
   },
   g1: {
     name: "Unitree G1", short: "G1", dimension: 14, budget: 2,
     comparison: "quad-10s.mp4", playbackRate: 1,
+    finishFrames: [252, 230, 188, 152],
+    collision: {planner: 0, start: 103, end: 141, x: 511, y: 705, radius: 153},
     rates: [82, 76, 90, 100], medians: [49.95, 52.18, 49.65, 24.92],
     title: ["Display gap", "屏间取物"],
     description: ["The grippers reach behind two displays, then withdraw the objects through the narrow opening.", "夹爪伸入两块显示屏后方抓取物体，再经夹缝撤出。"],
   },
   agilex_dual_arm: {
     name: "AgileX Dual-Arm", short: "AgileX Dual-Arm", dimension: 12, budget: 2,
+    finishFrames: [339, 335, 279, 195],
+    collision: {planner: 0, start: 202, end: 240, x: 399, y: 790, radius: 167},
     rates: [36, 58, 72, 90], medians: [26.09, 24.91, 23.55, 16.76],
     title: ["Loading box", "半开箱装载"],
     description: ["Both arms load objects into a box through the opening beneath a lid held at 40°.", "双臂越过箱沿，将两个物体放入开盖角度为 40° 的实验箱。"],
@@ -87,6 +94,13 @@ export function initHardware() {
           <div class="hw-screen">
             <div class="hw-aperture"><video muted playsinline preload="none" tabindex="-1"></video>
               <div class="hw-lane" aria-hidden="true"></div>
+              <svg class="hw-annotations" viewBox="0 0 3840 2160" preserveAspectRatio="none" aria-hidden="true">
+                ${offsets.map(left => `<g class="hw-outcome" transform="translate(${left + 100} 375)">
+                  <circle class="hw-complete" r="58"/>
+                  <path class="hw-failed" d="M-47-47 47 47M47-47-47 47"/>
+                </g>`).join("")}
+                <circle class="hw-collision"/>
+              </svg>
               <span class="hw-focus-name" aria-hidden="true"></span>
             </div>
           </div>
@@ -115,10 +129,44 @@ export function initHardware() {
   const chart = $(".hw-plot");
   const figures = new Map();
   const clock = $(".hw-time");
+  const outcomes = $$(".hw-outcome");
+  const collisionRing = $(".hw-collision");
+  let frameCallback;
+
+  function updateAnnotations(frame) {
+    const {finishFrames, collision} = platforms[key];
+    outcomes.forEach((mark, i) => {
+      const result = frame < finishFrames[i] ? "" : collision?.planner === i ? "failed" : "complete";
+      if (mark.dataset.result !== result) mark.dataset.result = result;
+    });
+    collisionRing.toggleAttribute("data-visible", Boolean(collision && frame >= collision.start && frame < collision.end));
+  }
+
+  function updateAtTime(time) {
+    updateAnnotations(Math.floor(time * frameRate + 1e-6));
+  }
+
+  function trackPresentedFrame(_, {mediaTime}) {
+    updateAnnotations(Math.round(mediaTime * frameRate));
+    frameCallback = video.requestVideoFrameCallback(trackPresentedFrame);
+  }
+
+  function startAnnotations(platform) {
+    if (frameCallback !== undefined) video.cancelVideoFrameCallback(frameCallback);
+    if (platform.collision) {
+      const {x, y, radius} = platform.collision;
+      collisionRing.setAttribute("cx", x);
+      collisionRing.setAttribute("cy", y);
+      collisionRing.setAttribute("r", radius);
+    }
+    updateAnnotations(0);
+    if (video.requestVideoFrameCallback) frameCallback = video.requestVideoFrameCallback(trackPresentedFrame);
+  }
   const playback = bindVideoPlaylist({
     video, viewport: $(".hw-media"), seek: $(".hw-seek"),
     next: () => loadPlatform(platformOrder[(platformOrder.indexOf(key) + 1) % platformOrder.length]),
     showTime: elapsed => { clock.textContent = elapsed; },
+    onPosition: video.requestVideoFrameCallback ? undefined : updateAtTime,
   });
 
   function setPressed(attr, value) {
@@ -222,6 +270,7 @@ export function initHardware() {
     const rate = platform.playbackRate ?? playbackRate;
     video.defaultPlaybackRate = rate;
     playback.setSource(asset(key, platform.comparison ?? "quad.mp4"));
+    startAnnotations(platform);
     video.preload = "metadata";
     video.playbackRate = rate;
     setText();
@@ -236,6 +285,7 @@ export function initHardware() {
   video.addEventListener("play", setPlay);
   video.addEventListener("pause", setPlay);
   video.addEventListener("ended", setPlay);
+  video.addEventListener("seeked", () => updateAtTime(video.currentTime));
   video.addEventListener("click", playback.toggle);
   section.addEventListener("click", event => {
     const b = event.target.closest("button");
