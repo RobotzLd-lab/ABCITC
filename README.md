@@ -2,10 +2,10 @@
 <p align="center"><strong>A Honeybee-Inspired Approach to High-DOF Robotic Manipulation in Confined Spaces</strong></p>
 
 <p align="center">
-  <a href="https://robotzld-lab.github.io/HBT/"><img src="figures/readme/website.svg" alt="Project website"></a>
-  <a href="https://robotzld-lab.github.io/HBT/#benchmark"><img src="figures/readme/benchmarks.svg" alt="Interactive experiments"></a>
-  <a href="https://robotzld-lab.github.io/HBT/#hardware"><img src="figures/readme/video.svg" alt="Robot videos"></a>
-  <a href="https://robotzld-lab.github.io/HBT/manuscript/algorithms-review.pdf"><img src="figures/readme/algorithms.svg" alt="Pseudocode"></a>
+  <a href="https://robotzld-lab.github.io/HoneyBee_Tree/"><img src="figures/readme/website.svg" alt="Project website"></a>
+  <a href="https://robotzld-lab.github.io/HoneyBee_Tree/#benchmark"><img src="figures/readme/benchmarks.svg" alt="Interactive experiments"></a>
+  <a href="https://robotzld-lab.github.io/HoneyBee_Tree/#hardware"><img src="figures/readme/video.svg" alt="Robot videos"></a>
+  <a href="https://robotzld-lab.github.io/HoneyBee_Tree/manuscript/algorithms-review.pdf"><img src="figures/readme/algorithms.svg" alt="Pseudocode"></a>
   <br>
   <a href="#how-it-works"><img src="figures/readme/method.svg" alt="3 bee roles"></a>
   <a href="#planner-and-code"><img src="figures/readme/code.svg" alt="C++ / OMPL"></a>
@@ -14,9 +14,9 @@
 </p>
 
 <p align="center">
-  <a href="https://robotzld-lab.github.io/HBT/#method"><img src="figures/readme/batch-cycle.gif" width="920" alt="HBT connects two trees, tracks where samples came from and assigns the next batch to promising regions."></a>
+  <a href="https://robotzld-lab.github.io/HoneyBee_Tree/#method"><img src="figures/readme/batch-cycle.gif" width="920" alt="HBT connects two trees, tracks where samples came from and assigns the next batch to promising regions."></a>
   <br>
-  <em>One planning cycle, illustrated. <a href="https://robotzld-lab.github.io/HBT/#method">Watch the full walkthrough</a> · <a href="https://robotzld-lab.github.io/HBT/?lang=zh#method">中文讲解</a></em>
+  <em>One planning cycle, illustrated. <a href="https://robotzld-lab.github.io/HoneyBee_Tree/#method">Watch the full walkthrough</a> · <a href="https://robotzld-lab.github.io/HoneyBee_Tree/?lang=zh#method">中文讲解</a></em>
 </p>
 
 A sample lands in a narrow doorway. The search tree stops just short of it. Two batches later, a new edge connects the tree to that sample and opens a route into the next room. **Which region should get the credit?**
@@ -30,8 +30,8 @@ Honeybee Tree (HBT\*) remembers where each sample came from. A sample that the f
 ### Get the project
 
 ```sh
-git clone https://github.com/RobotzLd-lab/HBT.git
-cd HBT
+git clone https://github.com/RobotzLd-lab/HoneyBee_Tree.git
+cd HoneyBee_Tree
 python3 tools/verify_package.py
 python3 tools/export_source_tree.py --output ../hbt-overlay
 ```
@@ -62,9 +62,9 @@ For AgileX Dual-Arm, the external package `modular_agilex_dual_arm_description` 
 
 ### Explore a query in the browser
 
-Open the [method animation](https://robotzld-lab.github.io/HBT/#method) to follow a sample across batches. In the [benchmark explorer](https://robotzld-lab.github.io/HBT/#benchmark), select **Dividing Walls** and **32D**. Move the time slider to see how many of the 100 HBT* queries have a feasible path.
+Open the [method animation](https://robotzld-lab.github.io/HoneyBee_Tree/#method) to follow a sample across batches. In the [benchmark explorer](https://robotzld-lab.github.io/HoneyBee_Tree/#benchmark), select **Dividing Walls** and **32D**. Move the time slider to see how many of the 100 HBT* queries have a feasible path.
 
-The [main branch](https://github.com/RobotzLd-lab/HBT/tree/main) contains the source. The [gh-pages branch](https://github.com/RobotzLd-lab/HBT/tree/gh-pages) hosts the bilingual website. To preview the website locally, run the following from your clone and open [localhost:8000](http://127.0.0.1:8000/).
+The [main branch](https://github.com/RobotzLd-lab/HoneyBee_Tree/tree/main) contains the source. The [gh-pages branch](https://github.com/RobotzLd-lab/HoneyBee_Tree/tree/gh-pages) hosts the bilingual website. To preview the website locally, run the following from your clone and open [localhost:8000](http://127.0.0.1:8000/).
 
 ```sh
 git worktree add --detach ../hbt-site origin/gh-pages
@@ -138,7 +138,7 @@ The first batch uses base samples throughout. Later batches retain a share of ba
 ### Simulation
 
 <p align="center">
-  <a href="https://robotzld-lab.github.io/HBT/#benchmark"><img src="figures/readme/scenes.png" width="890" alt="Wall Gap has one opening, Dividing Walls has two successive barriers, and Random Rectangles has scattered obstacles."></a>
+  <a href="https://robotzld-lab.github.io/HoneyBee_Tree/#benchmark"><img src="figures/readme/scenes.png" width="890" alt="Wall Gap has one opening, Dividing Walls has two successive barriers, and Random Rectangles has scattered obstacles."></a>
 </p>
 
 **How long does it take to find a first feasible path?** Across three environments and four dimensions, HBT\* achieved the shortest median time in all 12 cases among the four planners in Table 5. The reduction relative to FIT\* ranged from **10.67% to 47.45%**.
@@ -177,12 +177,12 @@ Each entry is the upper median of 100 runs per planner and case. Runs without a 
   <br><em>Table 5. Upper medians over 100 runs per planner and condition.</em>
 </p>
 
-[Explore the interactive results for all eight planners](https://robotzld-lab.github.io/HBT/#benchmark) · [View the plotted data](https://github.com/RobotzLd-lab/HBT/blob/gh-pages/assets/benchmark/series.js)
+[Explore the interactive results for all eight planners](https://robotzld-lab.github.io/HoneyBee_Tree/#benchmark) · [View the plotted data](https://github.com/RobotzLd-lab/HoneyBee_Tree/blob/gh-pages/assets/benchmark/series.js)
 
 ### Physical robots
 
 <p align="center">
-  <a href="https://robotzld-lab.github.io/HBT/#hardware"><img src="figures/readme/sequences.png" width="900" alt="AgileX Dual-Arm loads a partially open box, Unitree G1 reaches between displays, and Galaxea R1 Pro transfers objects between shelves."></a>
+  <a href="https://robotzld-lab.github.io/HoneyBee_Tree/#hardware"><img src="figures/readme/sequences.png" width="900" alt="AgileX Dual-Arm loads a partially open box, Unitree G1 reaches between displays, and Galaxea R1 Pro transfers objects between shelves."></a>
 </p>
 
 **How often did the planner find a path before the deadline?** Each planner attempted each task 50 times. The sequences above illustrate individual executions. The five-second captions refer to those sequences. The percentages below measure planning success under the time limits in the table.
@@ -205,7 +205,7 @@ The largest gain came on the R1 Pro. Both arms had to clear the shelf partitions
 
 </details>
 
-[Watch the three robot demonstrations](https://robotzld-lab.github.io/HBT/#hardware) · [Open the saved planning scenes](configs/robots/)
+[Watch the three robot demonstrations](https://robotzld-lab.github.io/HoneyBee_Tree/#hardware) · [Open the saved planning scenes](configs/robots/)
 
 ## Planner and code
 
@@ -243,9 +243,9 @@ Check the saved request and launcher settings first. Planning time and attempt c
 
 *A Honeybee-Inspired Approach to High-DOF Robotic Manipulation in Confined Spaces.*
 
-See the [interactive method walkthrough](https://robotzld-lab.github.io/HBT/#method) and the [supplemental video](https://robotzld-lab.github.io/HBT/#video).
+See the [interactive method walkthrough](https://robotzld-lab.github.io/HoneyBee_Tree/#method) and the [supplemental video](https://robotzld-lab.github.io/HoneyBee_Tree/#video).
 
-[Paper PDF](https://robotzld-lab.github.io/HBT/manuscript/HBT.pdf) · [Algorithm sheets (PDF)](https://robotzld-lab.github.io/HBT/manuscript/algorithms-review.pdf) · [Pseudocode (LaTeX)](manuscript/planner_algorithms.tex) · [Project website](https://robotzld-lab.github.io/HBT/)
+[Paper PDF](https://robotzld-lab.github.io/HoneyBee_Tree/manuscript/HBT.pdf) · [Algorithm sheets (PDF)](https://robotzld-lab.github.io/HoneyBee_Tree/manuscript/algorithms-review.pdf) · [Pseudocode (LaTeX)](manuscript/planner_algorithms.tex) · [Project website](https://robotzld-lab.github.io/HoneyBee_Tree/)
 
 ## Citation
 
@@ -254,6 +254,6 @@ To cite the software, use the repository entry below.
 ```bibtex
 @misc{hbt,
   title = {{HBT*}: A Honeybee-Inspired Approach to High-DOF Robotic Manipulation in Confined Spaces},
-  url = {https://github.com/RobotzLd-lab/HBT}
+  url = {https://github.com/RobotzLd-lab/HoneyBee_Tree}
 }
 ```
