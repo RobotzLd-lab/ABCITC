@@ -18,10 +18,21 @@
   <a href="#physical-robots"><img src="figures/readme/robots.svg" alt="3 robot platforms"></a>
 </p>
 
+<table align="center">
+  <tr>
+    <th align="center">Galaxea R1 Pro · 18D</th>
+    <th align="center">Unitree G1 · 14D</th>
+    <th align="center">AgileX Dual-Arm · 12D</th>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://robotzld-lab.github.io/HoneyBee_Tree/assets/hardware/r1pro-single.mp4"><img src="figures/readme/r1pro-demo.gif" width="280" alt="Galaxea R1 Pro: Cabinet transfer"></a></td>
+    <td align="center"><a href="https://robotzld-lab.github.io/HoneyBee_Tree/assets/hardware/g1-single.mp4"><img src="figures/readme/g1-demo.gif" width="280" alt="Unitree G1: Display gap retrieval"></a></td>
+    <td align="center"><a href="https://robotzld-lab.github.io/HoneyBee_Tree/assets/hardware/agilex_dual_arm-single.mp4"><img src="figures/readme/agilex_dual_arm-demo.gif" width="280" alt="AgileX Dual-Arm: Loading a partly open box"></a></td>
+  </tr>
+</table>
+
 <p align="center">
-  <a href="https://robotzld-lab.github.io/HoneyBee_Tree/#video"><img src="figures/readme/hardware-demo.gif" width="900" alt="Galaxea R1 Pro transfers objects in a cabinet, Unitree G1 reaches through a display gap, and AgileX Dual-Arm loads a partly open box."></a>
-  <br>
-  <sub>Three real-robot tasks, shown as a short preview. <a href="https://robotzld-lab.github.io/HoneyBee_Tree/#video">Watch the supplemental video →</a></sub>
+  <a href="https://robotzld-lab.github.io/HoneyBee_Tree/#video">Watch the supplemental video →</a>
 </p>
 
 **Honeybee Tree (HBT\*)** is a C++ motion planner for high-DOF robots working in confined spaces. It gives two endpoint trees a short chance to connect, then alternates graph search with bee-inspired batch sampling. The sampler remembers where each sample came from and credits its region when forward search can actually use it, even if that happens several batches later.

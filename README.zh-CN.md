@@ -18,10 +18,21 @@
   <a href="#实机实验"><img src="figures/readme/robots.svg" alt="3 robot platforms"></a>
 </p>
 
+<table align="center">
+  <tr>
+    <th align="center">Galaxea R1 Pro · 18D</th>
+    <th align="center">Unitree G1 · 14D</th>
+    <th align="center">AgileX Dual-Arm · 12D</th>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://robotzld-lab.github.io/HoneyBee_Tree/assets/hardware/r1pro-single.mp4"><img src="figures/readme/r1pro-demo.gif" width="280" alt="Galaxea R1 Pro: 柜内跨层搬运"></a></td>
+    <td align="center"><a href="https://robotzld-lab.github.io/HoneyBee_Tree/assets/hardware/g1-single.mp4"><img src="figures/readme/g1-demo.gif" width="280" alt="Unitree G1: 显示屏夹缝取物"></a></td>
+    <td align="center"><a href="https://robotzld-lab.github.io/HoneyBee_Tree/assets/hardware/agilex_dual_arm-single.mp4"><img src="figures/readme/agilex_dual_arm-demo.gif" width="280" alt="AgileX Dual-Arm: 半开盖实验箱装载"></a></td>
+  </tr>
+</table>
+
 <p align="center">
-  <a href="https://robotzld-lab.github.io/HoneyBee_Tree/?lang=zh#video"><img src="figures/readme/hardware-demo.gif" width="900" alt="Galaxea R1 Pro 柜内跨层搬运、Unitree G1 穿过显示屏夹缝取物、AgileX Dual-Arm 向半开盖实验箱装物。"></a>
-  <br>
-  <sub>三项实机任务预览。<a href="https://robotzld-lab.github.io/HoneyBee_Tree/?lang=zh#video">观看补充视频 →</a></sub>
+  <a href="https://robotzld-lab.github.io/HoneyBee_Tree/?lang=zh#video">观看完整补充视频 →</a>
 </p>
 
 **Honeybee Tree（HBT\*）** 是面向受限空间高自由度机器人的 C++ 运动规划器。它先尝试限时双向连接，再交替进行图搜索和蜂群引导的批次采样。采样器记录每个样本的来源。即使样本隔了几批才被前向搜索使用，贡献仍可归给最初生成它的区域。
