@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="193" height="33" viewBox="0 0 193 33" role="img" aria-label="3 robot platforms">
+<svg xmlns="http://www.w3.org/2000/svg" width="141" height="22" viewBox="0 0 141 22" role="img" aria-label="3 robot platforms">
   <title>3 robot platforms</title>
-  <rect width="193" height="33" rx="4" fill="#69537e"/>
-  <path d="M4 0H42V33H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4Z" fill="#343e4b"/>
-  <g transform="translate(9 4.5)" color="#f1f5fa" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7.5" width="14" height="11" rx="2.6"/><path d="M12 7.5V4m-2 11.2h4M2.5 12v3m19-3v3"/><circle cx="9.2" cy="11.7" r=".8" fill="currentColor" stroke="none"/><circle cx="14.8" cy="11.7" r=".8" fill="currentColor" stroke="none"/></g>
-  <text x="117.5" y="22.5" fill="#fff" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="400">3 robot platforms</text>
+  <rect width="141" height="22" rx="3" fill="#69537e"/>
+  <path d="M3 0H27V22H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3Z" fill="#343e4b"/>
+  <g transform="translate(5.5 3) scale(.667)" color="#f1f5fa" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7.5" width="14" height="11" rx="2.6"/><path d="M12 7.5V4m-2 11.2h4M2.5 12v3m19-3v3"/><circle cx="9.2" cy="11.7" r=".8" fill="currentColor" stroke="none"/><circle cx="14.8" cy="11.7" r=".8" fill="currentColor" stroke="none"/></g>
+  <text x="84" y="15" fill="#fff" text-anchor="middle" font-family="Verdana, DejaVu Sans, sans-serif" font-size="11" font-weight="400">3 robot platforms</text>
 </svg>

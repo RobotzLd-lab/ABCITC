@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="164" height="33" viewBox="0 0 164 33" role="img" aria-label="Robot videos">
+<svg xmlns="http://www.w3.org/2000/svg" width="117" height="22" viewBox="0 0 117 22" role="img" aria-label="Robot videos">
   <title>Robot videos</title>
-  <rect width="164" height="33" rx="4" fill="#983e50"/>
-  <path d="M4 0H42V33H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4Z" fill="#343e4b"/>
-  <g transform="translate(9 4.5)" color="#f1f5fa" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></g>
-  <text x="103" y="22.5" fill="#fff" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="400">Robot videos</text>
+  <rect width="117" height="22" rx="3" fill="#983e50"/>
+  <path d="M3 0H27V22H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3Z" fill="#343e4b"/>
+  <g transform="translate(5.5 3) scale(.667)" color="#f1f5fa" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></g>
+  <text x="72" y="15" fill="#fff" text-anchor="middle" font-family="Verdana, DejaVu Sans, sans-serif" font-size="11" font-weight="400">Robot videos</text>
 </svg>
