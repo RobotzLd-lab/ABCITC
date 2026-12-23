@@ -228,14 +228,8 @@ function drawFirstRegions(ctx,t,tr){
     diamond(ctx,project(B),5,C.amber);
     tag(ctx,B,tr.savedSeed,C.amber,-14,-27);
   }
-  if(t>=17.2)center(ctx,A,'A · '+tr.reachableCenter,C.teal,ease(ramp(t,17.2,18.15)));
-  if(t>=20.6)center(ctx,B,'B · '+tr.archiveCenter,C.amber,ease(ramp(t,20.6,21.55)));
 }
-function drawWorld(ctx,time,stage,tr){
-  // Keep the later feedback and bee sequences on their original relative timing.
-  const timedOut=stage===0&&time>=timeoutExampleAt;
-  const t=stage>=2?time-totalExtra:stage===1?time-connectionExtra:timedOut?4.55:time;
-  ctx.save();ctx.beginPath();ctx.rect(map.x,map.y,map.w,map.h);ctx.clip();paintMap(ctx);
+function drawConnection(ctx,t,timedOut){
   const leftEdges=routeEdges.slice(0,8),rightEdges=routeEdges.slice(8).reverse();
   const reach=ramp(t,1.7,6.35);
   [leftEdges,rightEdges].forEach((set,side)=>{
@@ -247,8 +241,8 @@ function drawWorld(ctx,time,stage,tr){
       const color=side?'#397a71':'#926d1d';
       ctx.save();
       if(timedOut&&!retained)ctx.globalAlpha=.25;
-      mline(ctx,first,second,color,retained?3.5:stage===0?2.4:1.8,f);
-      dot(ctx,project(blend(first,second,f)),retained?4.5:stage===0?3:2.2,color);
+      mline(ctx,first,second,color,retained?3.5:2.4,f);
+      dot(ctx,project(blend(first,second,f)),retained?4.5:3,color);
       ctx.restore();
     });
   });
@@ -257,60 +251,106 @@ function drawWorld(ctx,time,stage,tr){
     if(t>1.18){cross(ctx,directStop,C.red,5);if(t<3.5)tag(ctx,directStop,tr.blocked,C.red,7,-9);}
   }
   if(t>6.35){
-    const alpha=ramp(t,6.35,6.8)*(stage===0?.95:.55);
-    ctx.save();ctx.globalAlpha*=alpha;
+    ctx.save();ctx.globalAlpha*=ramp(t,6.35,6.8)*.95;
     routeEdges.forEach(([a,b])=>mline(ctx,a,b,'#3b7960',2.8));ctx.restore();
     if(t<8)ping(ctx,ROUTE[8],C.teal,clamp((t-6.1)/1.5));
   }
-  if(stage===0&&time>=connectionSuccessAt){
-    badge(ctx,map.x+12,map.y+26,timedOut?tr.timeoutExample:tr.successExample,timedOut?C.amber:C.teal);
+}
+
+function drawWorld(ctx,time,stage,tr){
+  const t=stage>=2?time-totalExtra:stage===1?time-connectionExtra:time;
+  const initialTime=stage>=2?cuts[2]-connectionExtra:t;
+  const alternate=stage===0&&time>=timeoutExampleAt;
+  const returnToPath=alternate?ramp(time,cuts[1]-1.3,cuts[1]-.45):1;
+  ctx.save();ctx.beginPath();ctx.rect(map.x,map.y,map.w,map.h);ctx.clip();paintMap(ctx);
+  if(alternate&&returnToPath<1){
+    ctx.save();ctx.globalAlpha*=1-returnToPath;
+    drawConnection(ctx,4.55,true);ctx.restore();
   }
-  if(stage===1)drawFirstRegions(ctx,t,tr);
+  if(returnToPath>0){
+    ctx.save();ctx.globalAlpha*=returnToPath;
+    drawConnection(ctx,alternate?cuts[1]:t,false);ctx.restore();
+  }
+  if(alternate&&returnToPath>0){
+    badge(ctx,map.x+12,map.y+26,tr.continueExample,C.teal);
+  }else if(stage===0&&time>=connectionSuccessAt){
+    badge(ctx,map.x+12,map.y+26,alternate?tr.timeoutExample:tr.successExample,alternate?C.amber:C.teal);
+  }
+  if(stage>=1)drawFirstRegions(ctx,initialTime,tr);
   if(stage>=2){
-    branches.forEach(([a,b])=>{mline(ctx,a,b,'#789286',1.1);dot(ctx,project(b),1.8,'#607d6f');});
-    [...firstSearchEdges,...historical].forEach(([a,b])=>{mline(ctx,a,b,'#698c74',1.3);dot(ctx,project(b),2.6,C.base);});
+    // Existing graph states stay on the map. Extend the illustrated search
+    // gradually during feedback instead of introducing a new map at the cut.
+    const edges=branches.length*ramp(t,15,19.1);
+    branches.forEach(([a,b],i)=>{
+      const growth=clamp(edges-i);
+      if(growth<=0)return;
+      mline(ctx,a,b,'#789286',1.1,growth);
+      dot(ctx,project(blend(a,b,growth)),1.8,'#607d6f');
+    });
+    historical.forEach(([a,b],i)=>{
+      const f=ramp(t,15+i*.35,15.6+i*.35);
+      mline(ctx,a,b,'#698c74',1.3,f);
+      if(f>0)dot(ctx,project(blend(a,b,f)),2.6,C.base);
+    });
   }
   const aNow=blend(A,AD,ease(ramp(t,28.2,29.5)));
-  if(stage>=2){
-    center(ctx,aNow,'A',C.teal);
+  if(stage>=1){
+    const ageA=ease(ramp(initialTime,17.2,18.15));
+    const ageB=ease(ramp(initialTime,20.6,21.55));
+    if(ageA>0)center(ctx,aNow,'A',C.teal,ageA);
     const newLife=ease(ramp(t,34.5,36.25));
-    if(newLife<1)center(ctx,B,'B',stage===4?C.red:C.amber,1-newLife);
+    if(ageB>0&&newLife<1)center(ctx,B,'B',t>=30.6?C.red:C.amber,ageB*(1-newLife));
     if(t>=30.6&&t<37.1){cross(ctx,B,C.red,5);if(t<34.2)tag(ctx,B,tr.stalled,C.red,-18,40);}
     if(newLife>0)center(ctx,BN,'B′',C.amber,newLife);
     if(t>=32.7&&t<36.7){
       diamond(ctx,project(BN),5.5,C.purple);ping(ctx,BN,C.purple,(t-32.7)%1);
       if(t<34.9)tag(ctx,BN,tr.seed,C.purple,-16,-16);
+      if(stage===4)mapBee(ctx,BN,time,4,.58,ramp(t,32.7,33.25)*(1-ramp(t,36.05,36.7)));
     }
   }
   if(stage===2){
     dot(ctx,project(unused),4,C.paper,C.base);
     ping(ctx,unused,C.base,((t-15)/1.9)%1);
     tag(ctx,unused,tr.waiting,C.muted,-48,26);
-    trialPoints.forEach((p,i)=>{const a=ramp(t,15.6+i*.35,16.6+i*.35);if(a)dot(ctx,project(p),3+a,C.purple);});
+
     ping(ctx,A,C.teal,((t-15)/1.8)%1);
     if(t>17.6)tag(ctx,A,tr.settled,C.teal,-8,38);
   }
-  if(stage===3){
-    const go=ramp(t,22.25,23.7);
-    if(go>0&&t<29.4){halo(ctx,AD,5.9,C.purple,go,true);diamond(ctx,project(AD),4.3,C.purple);}
-    trialPoints.forEach((p,i)=>{
-      const f=ramp(t,22.7+i*.52,23.2+i*.52);
-      if(f>0){sourceShape(ctx,'trial',project(p),3.6+1.4*(1-f));ping(ctx,p,C.purple,(t-22.7-i*.52)/1.1);}
+  if(stage>=2){
+    trialPoints.forEach((point,i)=>{
+      const existing=ramp(t,15.6+i*.35,16.6+i*.35);
+      if(existing<=0)return;
+      const flight=ramp(t,22.7+i*.52,23.2+i*.52);
+      const beeAlpha=flight*(1-ramp(t,29.45,30));
+      if(beeAlpha<1){
+        ctx.save();ctx.globalAlpha*=1-beeAlpha;
+        sourceShape(ctx,'trial',project(point),3.4*existing);ctx.restore();
+      }
+      if(beeAlpha>0){
+        const origin=i<2?A:AD;
+        mapBee(ctx,blend(origin,point,ease(flight)),time+i*.23,3,.35,beeAlpha);
+      }
     });
-    if(go>0&&t<28.2){
-      tag(ctx,A,'μ',C.teal,-24,38);
-      tag(ctx,AD,'ν · '+tr.candidateLabel,C.purple,5,38);
+  }
+  if(stage===3){
+    const candidate=ramp(t,22.25,23.7)*(1-ramp(t,28.2,29.5));
+    if(candidate>0)halo(ctx,AD,6.4,C.purple,candidate,true);
+    if(t<28.2){
+      tag(ctx,A,'A · '+tr.old,C.teal,-38,43);
+      if(candidate>.5)tag(ctx,AD,'A′ · '+tr.candidateLabel,C.purple,9,23);
+    }else {
+      tag(ctx,aNow,tr.adopted,C.teal,12,41);
+      ping(ctx,AD,C.teal,(t-28.2)/1.4);
     }
-    if(t>=28.2)tag(ctx,aNow,tr.adopted,C.teal,5,38);
-    if(t>=28.3)ping(ctx,AD,C.teal,(t-28.3)/1.4);
   }
   if(stage===5){
-    // These pulses designate regions receiving slots. No new states exist yet.
-    const time=t-40.6;
-    if(time>=0&&time<4.6){
-      const draw=Math.min(5,Math.floor(time/.72));
-      ping(ctx,draw===5?BN:AD,C.amber,(time/.72)%1);
-    }
+    // A bee is a slot marker in this chapter. Samples are generated next.
+    guided.forEach((point,i)=>{
+      const f=ramp(t,40.6+i*.72,41.15+i*.72);
+      if(f<=0)return;
+      const origin=i===5?BN:AD;
+      mapBee(ctx,blend(origin,point,ease(f)),time+i*.17,5,.3,f*(1-ramp(t,45.45,46)));
+    });
   }
   if(stage===6){
     const f=ramp(t,46.4,54.1)*accepted.length;
@@ -332,8 +372,7 @@ function drawWorld(ctx,time,stage,tr){
   ctx.restore();
 }
 
-// Bee icon is drawn from small vector ellipses and curves. During role
-// phases it stays in the explanatory panel, outside configuration space.
+// Bee icon drawn from small vector ellipses and curves.
 function bee(ctx,x,y,t,stage){
   ctx.save();
   ctx.translate(x,y+Math.sin(t*3)*1.3);
@@ -352,96 +391,13 @@ function bee(ctx,x,y,t,stage){
   for(const k of [-7,0,5]){stroke(ctx,[k,5],[k+3,10],C.ink,1.1);stroke(ctx,[k+3,10],[k+8,12],C.ink,1.1);}
   ctx.restore();
 }
-// Local close-up for the three roles. Bees mark trials, seed selection or
-// slot assignments according to the chapter. Base samples stay as grey dots.
-function drawBeeScene(ctx,t,stage,tr){
-  const local=t-totalExtra;
-  const zh=tr===ZH;
+function mapBee(ctx,p,time,role,size,opacity){
   ctx.save();
-  ctx.beginPath();
-  ctx.rect(map.x,map.y,map.w,map.h);
-  ctx.clip();
-  const walls=[[130,96,76,227],[454,349,77,182]];
-  for(let i=0;i<49;i++){
-    const x=39+(i*137)%587,y=110+(i*93)%406;
-    dot(ctx,[x,y],2.8,'#abb0af');
-  }
-  for(const wall of walls)rect(ctx,...wall,C.obstacle);
-
-  const ring=(point,radius,color)=>dot(ctx,point,radius,null,color);
-  function region(point,radius,color,label){
-    ring(point,radius,color);
-    txt(ctx,label,point[0],point[1]+radius+23,18,C.ink,600,'center');
-  }
-  function sampleBee(point,offset=0,scale=.53){
-    ctx.save();
-    ctx.translate(...point);
-    ctx.scale(scale,scale);
-    bee(ctx,0,0,t+offset,stage);
-    ctx.restore();
-  }
-  function arrow(first,last,color){
-    const angle=Math.atan2(last[1]-first[1],last[0]-first[0]);
-    stroke(ctx,first,last,color,2.5);
-    for(const turn of [-.5,.5]){
-      const wing=[last[0]-13*Math.cos(angle+turn),last[1]-13*Math.sin(angle+turn)];
-      stroke(ctx,last,wing,color,2.5);
-    }
-  }
-  let note=tr.small[stage],noteColor=C.muted;
-  if(stage===3){
-    const current=[281,338],candidate=[397,221],radius=59;
-    region(current,radius,C.teal,'A');
-    region(candidate,radius,C.purple,'A′');
-    const trials=[[[263,315],[298,355]],[[379,198],[415,238]]];
-    trials.forEach((positions,side)=>positions.forEach((point,i)=>{
-      const arrival=ramp(local,22.7+(side*2+i)*.52,23.2+(side*2+i)*.52);
-      if(arrival>0){
-        const center=side?candidate:current;
-        sampleBee(blend(center,point,ease(arrival)),i*.23+side);
-      }
-    }));
-    if(local>=28.2){
-      ring(candidate,radius+6,C.red);
-      arrow(current,candidate,C.red);
-      note=zh?'A′ 的平均收益更高，迁移中心':'Higher mean reward at A′ · center moves';
-      noteColor=C.red;
-    }else if(local>=25.3){
-      note=zh?'比较两组试探的平均收益':'Compare mean rewards for the two sets of trials';
-    }
-  }else if(stage===4){
-    const stalled=[283,207],seed=[378,389];
-    region(stalled,55,C.red,'B');
-    stroke(ctx,[273,197],[293,217],C.red,2.5);
-    stroke(ctx,[273,217],[293,197],C.red,2.5);
-    if(local>=32.7){
-      const move=ease(ramp(local,32.7,36.25));
-      const point=blend(stalled,seed,move);
-      region(seed,54,local>=36.25?C.teal:C.purple,'B′');
-      if(move>0)arrow(stalled,point,C.teal);
-      sampleBee(point,0,.77);
-      note=local>=36.25?(zh?'在档案种子处重启区域 B':'Restart region B at the archived seed') : tr.seed;
-    }
-  }else{
-    const high=[385,218],low=[282,391];
-    region(high,65,C.teal,zh?'A · 较高质量':'A · higher quality');
-    region(low,55,C.amber,'B′');
-    const targets=[[363,188],[405,185],[349,221],[389,228],[410,251],[270,378]];
-    for(const [index,target] of targets.entries()){
-      const progress=ramp(local,40.6+index*.72,41.15+index*.72);
-      if(progress>0){
-        const center=index===5?low:high;
-        sampleBee(blend(center,target,ease(progress)),index*.18,.46);
-      }
-    }
-    note=zh?'蜜蜂图标表示已分配的槽位':'Bees show assigned slots';
-  }
-  rect(ctx,34,483,414,33,C.paper);
-  txt(ctx,note,41,505,15,noteColor,600);
+  ctx.translate(...project(p));
+  ctx.scale(size,size);
+  ctx.globalAlpha*=opacity;
+  bee(ctx,0,0,time,role);
   ctx.restore();
-  ctx.strokeStyle='#858b91';
-  ctx.lineWidth=1;
-  ctx.strokeRect(map.x,map.y,map.w,map.h);
 }
 
 function badge(ctx,x,y,label,col){
@@ -524,14 +480,13 @@ export function renderColonyFrame(ctx,time,{lang='zh'}={}){
   stroke(ctx,[24,40],[642,40],C.line);
   txt(ctx,String(idx+1).padStart(2,'0'),24,78,23,C.blue,650);
   txt(ctx,tr.steps[idx],70,78,tr===EN?29:32,C.ink,650);
+  drawWorld(ctx,t,idx,tr);
   if(idx>=3&&idx<=5){
-    drawBeeScene(ctx,t,idx,tr);
-    dot(ctx,[31,555],3.1,'#abb0af');
+    sourceShape(ctx,'base',[31,555],4);
     txt(ctx,tr.legend[0],44,561,15,C.muted,550);
     bee(ctx,183,553,0,idx);
     txt(ctx,idx===3?tr.legend[1]:idx===4?tr.roles[4]:tr.legend[2],214,561,15,C.muted,550);
   }else{
-    drawWorld(ctx,t,idx,tr);
     const keys=[[31,'base'],[163,'trial'],[328,'guided']];
     keys.forEach(([x,s],i)=>{sourceShape(ctx,s,[x,555],4);txt(ctx,tr.legend[i],x+13,561,15,C.muted,550);});
     txt(ctx,'S  '+tr.source+'      G  '+tr.goal,642,561,15,C.muted,550,'right');
