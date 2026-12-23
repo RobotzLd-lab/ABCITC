@@ -15,7 +15,7 @@ export function filmPhase(stage,time){
 }
 
 const ZH = {
-  header: '蜂群如何分配下一批样本', mark: '二维机制示意', map: '随机矩形场景', legend: ['基础样本','雇佣蜂试验','观察蜂招募'],
+  header: '蜂群如何分配下一批样本', mark: '二维机制示意', map: '随机矩形场景', legend: ['基础样本','雇佣蜂','观察蜂','侦察蜂'],
   steps: ['限时双向连接','建立采样区域 A、B','结算成熟反馈','比较两个中心','替换停滞区域','分配下一批槽位','按槽填批并入图'],
   roles: ['双向连接','选择区域中心','批次边界','雇佣蜂','侦察蜂','观察蜂','区域采样器'],
   small: ['成功或未连通后的处理','从首批样本到第二批中心','按生命周期记账','等额试探','停滞替换','按质量招募','批量接纳'],
@@ -38,7 +38,7 @@ const ZH = {
   stalled:'已停滞',seed:'档案种子',renewed:'新生命周期',slots:'槽位',accepted:'已接纳',ready:'整批入图',origin:'实际来源',example:'示例批次', batch:'采样批次',
 };
 const EN = {
-  header:'How the colony allocates a batch',mark:'2D mechanism illustration',map:'Random Rectangles',legend:['Base sample','Employed-bee trial','Onlooker recruitment'],
+  header:'How the colony allocates a batch',mark:'2D mechanism illustration',map:'Random Rectangles',legend:['Base sample','Employed bee','Onlooker bee','Scout bee'],
   steps:['Connect the endpoints','Establish regions A and B','Settle mature evidence','Compare two centers','Replace a stalled region','Allocate the next slots','Fill and insert the batch'],
   roles:['Bidirectional link','Select centers','Batch boundary','Employed bee','Scout bee','Onlooker bee','Regional sampler'],
   small:['Two connection outcomes','From samples to region centers','Lifetime-specific credit','Matched trials','Source replacement','Quality-based recruitment','Batch admission'],
@@ -308,7 +308,7 @@ function drawWorld(ctx,time,stage,tr){
     if(t>=30.6&&t<37.1){cross(ctx,B,C.red,5);if(t<34.2)tag(ctx,B,tr.stalled,C.red,-18,40);}
     if(newLife>0)center(ctx,BN,'B′',C.amber,newLife);
     if(t>=32.7&&t<36.7){
-      diamond(ctx,project(BN),5.5,C.purple);ping(ctx,BN,C.purple,(t-32.7)%1);
+      diamond(ctx,project(BN),5.5,C.blue);ping(ctx,BN,C.blue,(t-32.7)%1);
       if(t<34.9)tag(ctx,BN,tr.seed,C.purple,-16,-16);
       if(stage===4)mapBee(ctx,BN,time,4,.58,ramp(t,32.7,33.25)*(1-ramp(t,36.05,36.7)));
     }
@@ -472,6 +472,27 @@ export function renderStats(ctx,time,stage,lang){
   widget(ctx,tr,stage,time);
 }
 
+function drawLegend(ctx,tr){
+  const entries=[
+    {label:tr.legend[0], symbol:x=>sourceShape(ctx,'base',[x,555],4)},
+    {label:tr.legend[1], symbol:x=>sourceShape(ctx,'trial',[x,555],4)},
+    {label:tr.legend[2], symbol:x=>sourceShape(ctx,'guided',[x,555],4)},
+    {label:tr.legend[3], symbol:x=>diamond(ctx,[x,555],4.5,C.blue)},
+    {label:tr.source, symbol:x=>txt(ctx,'S',x,560,13,C.teal,700,'center')},
+    {label:tr.goal, symbol:x=>txt(ctx,'G',x,560,13,C.amber,700,'center')},
+  ];
+  const fontSize=14;
+  txt(ctx,'',0,0,fontSize,C.muted,550);
+  const widths=entries.map(({label})=>ctx.measureText(label).width+17);
+  const gap=(map.w-10-widths.reduce((sum,width)=>sum+width,0))/(entries.length-1);
+  let x=map.x+5;
+  entries.forEach(({label,symbol},i)=>{
+    symbol(x+4);
+    txt(ctx,label,x+16,560,fontSize,C.muted,550);
+    x+=widths[i]+gap;
+  });
+}
+
 export function renderColonyFrame(ctx,time,{lang='zh'}={}){
   const t=clamp(Number(time)||0,0,cuts[cuts.length-1]);
   const stage=FILM_STAGES.findIndex(s=>t<s.end);
@@ -486,16 +507,7 @@ export function renderColonyFrame(ctx,time,{lang='zh'}={}){
   txt(ctx,String(idx+1).padStart(2,'0'),24,78,23,C.blue,650);
   txt(ctx,tr.steps[idx],70,78,tr===EN?29:32,C.ink,650);
   drawWorld(ctx,t,idx,tr);
-  if(idx>=3&&idx<=5){
-    sourceShape(ctx,'base',[31,555],4);
-    txt(ctx,tr.legend[0],44,561,15,C.muted,550);
-    bee(ctx,183,553,0,idx);
-    txt(ctx,idx===3?tr.legend[1]:idx===4?tr.roles[4]:tr.legend[2],214,561,15,C.muted,550);
-  }else{
-    const keys=[[31,'base'],[163,'trial'],[328,'guided']];
-    keys.forEach(([x,s],i)=>{sourceShape(ctx,s,[x,555],4);txt(ctx,tr.legend[i],x+13,561,15,C.muted,550);});
-    txt(ctx,'S  '+tr.source+'      G  '+tr.goal,642,561,15,C.muted,550,'right');
-  }
+  drawLegend(ctx,tr);
   for(let i=0;i<7;i++){
     const x=24+i*89;rect(ctx,x,582,84,2,'#d5dce3');
     const f=ramp(t,cuts[i],cuts[i+1]);if(f>0)rect(ctx,x,582,84*f,2,C.blue);
