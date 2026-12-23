@@ -47,9 +47,9 @@
 #include "ompl/datastructures/BinaryHeap.h"
 #include "ompl/datastructures/NearestNeighbors.h"
 
-#include "ompl/geometric/planners/informedtrees/abcitcstar/Direction.h"
-#include "ompl/geometric/planners/informedtrees/abcitcstar/Edge.h"
-#include "ompl/geometric/planners/informedtrees/abcitcstar/Vertex.h"
+#include "ompl/geometric/planners/informedtrees/hbtstar/Direction.h"
+#include "ompl/geometric/planners/informedtrees/hbtstar/Edge.h"
+#include "ompl/geometric/planners/informedtrees/hbtstar/Vertex.h"
 
 #include <unordered_map>
 

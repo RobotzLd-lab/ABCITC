@@ -45,7 +45,7 @@
 #include "ompl/base/SpaceInformation.h"
 #include "ompl/base/State.h"
 
-#include "ompl/geometric/planners/informedtrees/abcitcstar/Vertex.h"
+#include "ompl/geometric/planners/informedtrees/hbtstar/Vertex.h"
 
 namespace ompl
 {

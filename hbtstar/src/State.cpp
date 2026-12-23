@@ -34,7 +34,7 @@
 
 // Authors: Marlin Strub, Liding Zhang, Xu Liang
 
-#include "ompl/geometric/planners/informedtrees/abcitcstar/State.h"
+#include "ompl/geometric/planners/informedtrees/hbtstar/State.h"
 
 namespace ompl
 {

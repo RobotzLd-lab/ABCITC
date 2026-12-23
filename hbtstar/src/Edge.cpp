@@ -34,7 +34,7 @@
 
 // Authors: Marlin Strub, Liding Zhang, Xu Liang
 
-#include "ompl/geometric/planners/informedtrees/abcitcstar/Edge.h"
+#include "ompl/geometric/planners/informedtrees/hbtstar/Edge.h"
 
 namespace ompl
 {

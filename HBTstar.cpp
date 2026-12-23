@@ -39,7 +39,7 @@
 #include <memory>
 #include "ompl/base/objectives/PathLengthOptimizationObjective.h"
 #include "ompl/geometric/PathGeometric.h"
-#include "ompl/geometric/planners/informedtrees/abcitcstar/AdaptiveBatchSize.h"
+#include "ompl/geometric/planners/informedtrees/hbtstar/AdaptiveBatchSize.h"
 #include <fstream>
 #include <sys/stat.h>
 #include "ompl/base/goals/GoalSampleableRegion.h"

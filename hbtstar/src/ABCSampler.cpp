@@ -1,4 +1,4 @@
-#include "ompl/geometric/planners/informedtrees/abcitcstar/ABCSampler.h"
+#include "ompl/geometric/planners/informedtrees/hbtstar/ABCSampler.h"
 #include "ompl/base/spaces/RealVectorStateSpace.h"
 #include "ompl/util/Exception.h"
 #include <algorithm>

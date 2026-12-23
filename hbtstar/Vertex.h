@@ -44,8 +44,8 @@
 #include "ompl/base/OptimizationObjective.h"
 #include "ompl/datastructures/BinaryHeap.h"
 
-#include "ompl/geometric/planners/informedtrees/abcitcstar/Direction.h"
-#include "ompl/geometric/planners/informedtrees/abcitcstar/Edge.h"
+#include "ompl/geometric/planners/informedtrees/hbtstar/Direction.h"
+#include "ompl/geometric/planners/informedtrees/hbtstar/Edge.h"
 
 namespace ompl
 {

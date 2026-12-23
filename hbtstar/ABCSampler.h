@@ -1,7 +1,7 @@
 /* ABC-guided sampling for Flexible Informed Trees. Experimental; BSD-3-Clause. */
 #ifndef OMPL_GEOMETRIC_ABCITCSTAR_ABCSAMPLER_H
 #define OMPL_GEOMETRIC_ABCITCSTAR_ABCSAMPLER_H
-#include "ompl/geometric/planners/informedtrees/abcitcstar/State.h"
+#include "ompl/geometric/planners/informedtrees/hbtstar/State.h"
 #include "ompl/base/StateSampler.h"
 #include "ompl/util/RandomNumbers.h"
 #include <functional>

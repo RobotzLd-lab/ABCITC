@@ -34,12 +34,12 @@
 
 // Authors: Marlin Strub, Liding Zhang, Xu Liang
 
-#include "ompl/geometric/planners/informedtrees/abcitcstar/ReverseQueue.h"
+#include "ompl/geometric/planners/informedtrees/hbtstar/ReverseQueue.h"
 
 #include <utility>
 
-#include "ompl/geometric/planners/informedtrees/abcitcstar/Direction.h"
-#include "ompl/geometric/planners/informedtrees/abcitcstar/State.h"
+#include "ompl/geometric/planners/informedtrees/hbtstar/Direction.h"
+#include "ompl/geometric/planners/informedtrees/hbtstar/State.h"
 
 namespace ompl
 {

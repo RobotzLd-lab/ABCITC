@@ -34,7 +34,7 @@
 
 // Authors: Marlin Strub, Liding Zhang, Xu Liang
 
-#include "ompl/geometric/planners/informedtrees/abcitcstar/RandomGeometricGraph.h"
+#include "ompl/geometric/planners/informedtrees/hbtstar/RandomGeometricGraph.h"
 
 #include <cmath>
 
@@ -43,7 +43,7 @@
 #include "ompl/base/OptimizationObjective.h"
 #include "ompl/util/GeometricEquations.h"
 
-#include "ompl/geometric/planners/informedtrees/abcitcstar/Vertex.h"
+#include "ompl/geometric/planners/informedtrees/hbtstar/Vertex.h"
 
 namespace ompl
 {

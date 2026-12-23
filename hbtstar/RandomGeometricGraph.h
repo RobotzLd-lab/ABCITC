@@ -37,7 +37,7 @@
 #ifndef OMPL_GEOMETRIC_PLANNERS_INFORMEDTREES_ABCITCSTAR_RANDOM_GEOMETRIC_GRAPH_
 #define OMPL_GEOMETRIC_PLANNERS_INFORMEDTREES_ABCITCSTAR_RANDOM_GEOMETRIC_GRAPH_
 
-#include "ompl/geometric/planners/informedtrees/abcitcstar/ABCSampler.h"
+#include "ompl/geometric/planners/informedtrees/hbtstar/ABCSampler.h"
 #include <limits>
 #include <memory>
 #include <iostream>  // This is needed for ompl's nearest neighbors struct.
@@ -48,8 +48,8 @@
 #include "ompl/base/ProblemDefinition.h"
 #include "ompl/base/OptimizationObjective.h"
 
-#include "ompl/geometric/planners/informedtrees/abcitcstar/State.h"
-#include "ompl/geometric/planners/informedtrees/abcitcstar/Edge.h"
+#include "ompl/geometric/planners/informedtrees/hbtstar/State.h"
+#include "ompl/geometric/planners/informedtrees/hbtstar/Edge.h"
 
 namespace ompl
 {

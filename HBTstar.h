@@ -44,10 +44,10 @@
 #include "ompl/base/SpaceInformation.h"
 
 #include "ompl/geometric/PathGeometric.h"
-#include "ompl/geometric/planners/informedtrees/abcitcstar/Direction.h"
-#include "ompl/geometric/planners/informedtrees/abcitcstar/RandomGeometricGraph.h"
-#include "ompl/geometric/planners/informedtrees/abcitcstar/ForwardQueue.h"
-#include "ompl/geometric/planners/informedtrees/abcitcstar/ReverseQueue.h"
+#include "ompl/geometric/planners/informedtrees/hbtstar/Direction.h"
+#include "ompl/geometric/planners/informedtrees/hbtstar/RandomGeometricGraph.h"
+#include "ompl/geometric/planners/informedtrees/hbtstar/ForwardQueue.h"
+#include "ompl/geometric/planners/informedtrees/hbtstar/ReverseQueue.h"
 
 namespace ompl
 {

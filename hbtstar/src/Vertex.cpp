@@ -33,12 +33,12 @@
  *********************************************************************/
 
 // Authors: Marlin Strub, Liding Zhang, Xu Liang
-#include "ompl/geometric/planners/informedtrees/abcitcstar/Vertex.h"
+#include "ompl/geometric/planners/informedtrees/hbtstar/Vertex.h"
 
 #include <algorithm>
 #include <limits>
 
-#include "ompl/geometric/planners/informedtrees/abcitcstar/State.h"
+#include "ompl/geometric/planners/informedtrees/hbtstar/State.h"
 
 namespace ompl
 {
