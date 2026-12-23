@@ -6,24 +6,14 @@
       "sha256": "b066747ddec5957f075aec5b4d210d34402d29eada49f64a6382ed19a1dba376"
     },
     {
-      "package_path": "ABCITCstar.cpp",
-      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/src/ABCITCstar.cpp",
-      "sha256": "aeae36d02470373307ede4623c520b992b7bd831d4f04e641ac3d53edb568869"
+      "package_path": "HBTstar.cpp",
+      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/src/HBTstar.cpp",
+      "sha256": "7d2110479c923adc0b1be334bf460f9307e71490b8990c8ebf430659971dd8d8"
     },
     {
-      "package_path": "ABCITCstar.h",
-      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/ABCITCstar.h",
-      "sha256": "f1cc035230e33ed714623c6601b69cde327fe5d2090b0cdde5f5c7a19d2ce2b0"
-    },
-    {
-      "package_path": "ABCITCSearch.cpp",
-      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/src/ABCITCSearch.cpp",
-      "sha256": "ff88eb1ddc2a869156994289f332a1096fb758d2fc16ed171b2351d8f5c88f5a"
-    },
-    {
-      "package_path": "ABCITCSearch.h",
-      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/ABCITCSearch.h",
-      "sha256": "8016ca8f2b9630b0e8be16b2d13bff483541beb6d8c5829903c4bd3abc339950"
+      "package_path": "HBTstar.h",
+      "source_path": "ompl/src/ompl/geometric/planners/informedtrees/HBTstar.h",
+      "sha256": "c615737475d945d7aab1d63a6a4ae50c5a4b3e3ce9a9ccb6a688fe53c9ed1e6b"
     },
     {
       "package_path": "abcitcstar/ABCSampler.h",
@@ -808,7 +798,7 @@
     {
       "package_path": "integration/moveit/ompl_interface/src/planning_context_manager.cpp",
       "source_path": "moveit/moveit_planners/ompl/ompl_interface/src/planning_context_manager.cpp",
-      "sha256": "3b10c16d120669a662d1ef29d2fd6f3b0b39a677a6162d9be79281fac030879a"
+      "sha256": "699425ba0899b472826ed3aa265c4a13bf2f09ca546fb9d95b1ecdf1edd21bd1"
     },
     {
       "package_path": "licenses/moveit/LICENSE.txt",
@@ -823,7 +813,7 @@
     {
       "package_path": "tests/ompl/tests/geometric/informedtrees/abcitcstar.cpp",
       "source_path": "ompl/tests/geometric/informedtrees/abcitcstar.cpp",
-      "sha256": "a02015ac96bd6e1185b2ac776808dea233990f85f769988885bf6b5b526d3160"
+      "sha256": "f00281f3e56defbcec133c3063438e88844222492389210d13948f659500df55"
     },
     {
       "package_path": "tests/robots/sim_agilex_dual_arm/test/test_measurement_agilex_dual_arm_scene.py",

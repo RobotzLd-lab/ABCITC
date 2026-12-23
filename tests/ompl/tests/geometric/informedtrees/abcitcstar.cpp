@@ -7,7 +7,7 @@
 #include "ompl/base/spaces/SE2StateSpace.h"
 #include "ompl/base/spaces/SE3StateSpace.h"
 #include "ompl/base/terminationconditions/IterationTerminationCondition.h"
-#include "ompl/geometric/planners/informedtrees/ABCITCstar.h"
+#include "ompl/geometric/planners/informedtrees/HBTstar.h"
 #include "ompl/geometric/planners/informedtrees/abcitcstar/AdaptiveBatchSize.h"
 namespace ob=ompl::base; namespace og=ompl::geometric; namespace abc=og::abcitcstar;
 BOOST_AUTO_TEST_CASE(MoveItCanConfigureSearchBudget)

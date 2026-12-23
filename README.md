@@ -40,7 +40,7 @@ Python 3 is enough for these commands. The first checks the [source inventory](m
 
 ### Build the planner in OMPL
 
-The **source overlay** includes the HBT* search, sampling and batch adaptation code. The [build references](integration/build_reference/ompl/) target a locally extended OMPL 1.5.2 workspace. Use a C++17 toolchain, CMake and Boost.Test.
+The **source overlay** includes the HBT* search, sampling and batch adaptation code. The planner and its search now share `HBTstar.h` and `HBTstar.cpp`. When updating an existing overlay, remove the previous planner and search files from the OMPL checkout before rebuilding to avoid duplicate definitions. The [build references](integration/build_reference/ompl/) target a locally extended OMPL 1.5.2 workspace. Use a C++17 toolchain, CMake and Boost.Test.
 
 1. Merge the exported `ompl/src/ompl/geometric/planners/informedtrees/` directory into your matching checkout. The adaptive batch-size policy is bundled in the HBT* headers.
 2. Merge the exported planner test and its [CMake registration](integration/build_reference/ompl/tests/CMakeLists.txt). Review local build settings before applying the reference files.
@@ -78,7 +78,7 @@ The following function takes an OMPL `SimpleSetup` with a state validity checker
 ```cpp
 #include <memory>
 #include <ompl/geometric/SimpleSetup.h>
-#include <ompl/geometric/planners/informedtrees/ABCITCstar.h>
+#include <ompl/geometric/planners/informedtrees/HBTstar.h>
 
 ompl::base::PlannerStatus plan(ompl::geometric::SimpleSetup &setup)
 {
@@ -217,8 +217,8 @@ The robot experiments allocated one second to connection within each task’s to
 
 | Start here | What to look for |
 |---|---|
-| [ABCITCstar.h](ABCITCstar.h) · [ABCITCstar.cpp](ABCITCstar.cpp) | Public controls, connection attempts and branch reuse |
-| [ABCITCSearch.cpp](ABCITCSearch.cpp) | Forward validation, reverse search and graph refinement |
+| [HBTstar.h](HBTstar.h) | Planner interface and internal search declarations |
+| [HBTstar.cpp](HBTstar.cpp) | Bidirectional connection, branch reuse, and forward and reverse graph search |
 | [ABCSampler.h](abcitcstar/ABCSampler.h) · [ABCSampler.cpp](abcitcstar/src/ABCSampler.cpp) | Sample origins, pending evaluations and regional credit |
 | [RandomGeometricGraph.cpp](abcitcstar/src/RandomGeometricGraph.cpp) | Admission of new samples and graph neighborhoods |
 | [AdaptiveBatchSize.h](abcitcstar/AdaptiveBatchSize.h) · [integration](integration/) | Batch-size policy, build references and MoveIt registration |
