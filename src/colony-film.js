@@ -80,6 +80,10 @@ const S=[40,60], G=[90,10], A=[53.6,72.5], AD=[58.5,72.5], B=[23.5,54.5], BN=[85
 const unused=[26.7,57.6];
 const ROUTE=[S,[44.1,60.1],[49.8,60.1],[52.7,61.4],[53.6,67.9],[54,73.8],[62.5,73.7],[74.5,71.4],
   [80.4,68.3],[85.3,62.4],BN,[90.7,47.2],[97.6,44.6],[97.6,24],[94.9,18.6],G];
+const scoutRoute = [B, [30, 57.3], ...ROUTE.slice(0, ROUTE.indexOf(BN) + 1)];
+const scoutDeparture = 31.25;
+const scoutArrival = 34.6;
+const scoutReplacement = 36.25;
 const trialPoints=[[51.8,72.2],[54.3,75.7],[57.4,69.5],[60.2,72.9]];
 
 // Slab intersection also handles parallel and tangent segments. All graph
@@ -202,13 +206,29 @@ function center(ctx,p,letter,color,age=1){
 function cross(ctx,p,color,r=5){
   const [x,y]=project(p);stroke(ctx,[x-r,y-r],[x+r,y+r],color,2.3);stroke(ctx,[x-r,y+r],[x+r,y-r],color,2.3);
 }
-function travel(ctx,points,t,color){
+function pointAlong(points,t){
   const lengths=points.slice(1).map((p,i)=>dist(points[i],p));
   const sum=lengths.reduce((a,b)=>a+b,0);let offset=clamp(t)*sum;
   for(let i=0;i<lengths.length;i++){
-    if(offset<=lengths[i]||i===lengths.length-1){dot(ctx,project(blend(points[i],points[i+1],clamp(offset/lengths[i]))),4.3,color,C.paper);break;}
+    if(offset<=lengths[i]||i===lengths.length-1)return blend(points[i],points[i+1],clamp(offset/lengths[i]));
     offset-=lengths[i];
   }
+}
+function travel(ctx,points,t,color){
+  dot(ctx,project(pointAlong(points,t)),4.3,color,C.paper);
+}
+function drawScoutFlight(ctx,t,time){
+  const opacity = ramp(t,scoutDeparture,scoutDeparture+.22)*(1-ramp(t,35.75,36.7));
+  if(opacity<=0)return;
+  const progress = ease(ramp(t,scoutDeparture,scoutArrival));
+  if(progress<1){
+    ctx.save();ctx.globalAlpha*=opacity*.75;
+    for(let i=1;i<scoutRoute.length;i++){
+      mline(ctx,scoutRoute[i-1],scoutRoute[i],C.purple,2,1,[2,5]);
+    }
+    ctx.restore();
+  }
+  mapBee(ctx,pointAlong(scoutRoute,progress),time,4,.78,opacity);
 }
 function drawFirstRegions(ctx,t,tr){
   if(t>=7.25){
@@ -303,16 +323,17 @@ function drawWorld(ctx,time,stage,tr){
     const ageA=ease(ramp(initialTime,17.2,18.15));
     const ageB=ease(ramp(initialTime,20.6,21.55));
     if(ageA>0)center(ctx,aNow,'A',C.teal,ageA);
-    const newLife=ease(ramp(t,34.5,36.25));
+    const newLife=ease(ramp(t,scoutArrival,scoutReplacement));
     if(ageB>0&&newLife<1)center(ctx,B,'B',t>=30.6?C.red:C.amber,ageB*(1-newLife));
-    if(t>=30.6&&t<37.1){cross(ctx,B,C.red,5);if(t<34.2)tag(ctx,B,tr.stalled,C.red,-18,40);}
+    if(t>=30.6&&t<scoutReplacement){cross(ctx,B,C.red,5);if(t<34.2)tag(ctx,B,tr.stalled,C.red,-18,40);}
     if(newLife>0)center(ctx,BN,'B′',C.amber,newLife);
     if(t>=32.7&&t<36.7){
       diamond(ctx,project(BN),5.5,C.blue);ping(ctx,BN,C.blue,(t-32.7)%1);
       if(t<34.9)tag(ctx,BN,tr.seed,C.purple,-16,-16);
-      if(stage===4)mapBee(ctx,BN,time,4,.58,ramp(t,32.7,33.25)*(1-ramp(t,36.05,36.7)));
+
     }
   }
+  if(stage===4)drawScoutFlight(ctx,t,time);
   if(stage===2){
     dot(ctx,project(unused),4,C.paper,C.base);
     ping(ctx,unused,C.base,((t-15)/1.9)%1);
@@ -441,7 +462,7 @@ function widget(ctx,tr,stage,time){
     if(t>25.3)row(y+88,tr.mean,'ν > μ',C.purple);
   }else if(stage===4){
     row(y,'B',tr.stalled,C.red);row(y+44,tr.seed,t>33.3?'z  ✓':'…',C.purple);
-    row(y+88,tr.renewed,t>35.7?'ℓ3  →  ℓ4':'ℓ3',C.amber);
+    row(y+88,tr.renewed,t>=scoutArrival?'ℓ3  →  ℓ4':'ℓ3',C.amber);
   }else{
     const n=stage===6&&t>=batchRevealAt?accepted.length:0;
     const assigned=t>=46?20:clamp((t-38.4)/7)*20;
