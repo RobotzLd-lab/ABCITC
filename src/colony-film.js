@@ -500,7 +500,7 @@ export function renderColonyFrame(ctx,time,{lang='zh'}={}){
   ctx.translate((w-666*scale)/2,(h-600*scale)/2);ctx.scale(scale,scale);
   ctx.lineCap='round';ctx.lineJoin='round';
   txt(ctx,tr.mark,24,28,16,C.muted,550);
-  txt(ctx,'ABCITC*',642,29,21,C.blue,720,'right');
+  txt(ctx,'HBT*',642,29,21,C.blue,720,'right');
   stroke(ctx,[24,40],[642,40],C.line);
   txt(ctx,String(idx+1).padStart(2,'0'),24,78,23,C.blue,650);
   txt(ctx,tr.steps[idx],70,78,tr===EN?29:32,C.ink,650);

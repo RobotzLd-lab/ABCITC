@@ -2,7 +2,7 @@ import { architecture } from './method-architecture.js';
 
 const labels = {
   en:{
-    kicker:'Method', title:'Inside the ABCITC* planner',
+    kicker:'Method', title:'Inside the HBT* planner',
     intro:'Follow a query from bidirectional connection to graph search. At a batch boundary, the sampler settles feedback, updates its food sources and allocates new configurations.',
     architecture:'Planner architecture', choose:'Select a node', open:'Expand architecture', close:'Collapse architecture',
     excerpt:'Planner pseudocode', alg:'Algorithm', input:'Input', output:'Output',
@@ -17,7 +17,7 @@ const labels = {
     ]
   },
   zh:{
-    kicker:'方法',title:'ABCITC* 如何规划',intro:'从双向连接和图搜索开始追踪一次规划查询。进入批次边界时，采样器结算反馈、更新食源，再分配新的构型样本。',
+    kicker:'方法',title:'HBT* 如何规划',intro:'从双向连接和图搜索开始追踪一次规划查询。进入批次边界时，采样器结算反馈、更新食源，再分配新的构型样本。',
     architecture:'规划器架构',choose:'点击节点查看',open:'展开架构图',close:'收起架构图',
     excerpt:'规划器伪代码',alg:'算法',input:'输入',output:'输出',
     notes:[
@@ -34,7 +34,7 @@ const labels = {
 
 // Indexed by manuscript line, with the same function names, branch nesting and argument order.
 const algorithms = {
-  1:{fn:'ABCITC*', io:[['query 𝒬, settings Θ, stop P','查询 𝒬、配置 Θ、终止条件 P'],['lowest-cost verified σ★, or ∅','已验证的最低代价路径 σ★，或 ∅']],rows:[
+  1:{fn:'HBT*', io:[['query 𝒬, settings Θ, stop P','查询 𝒬、配置 Θ、终止条件 P'],['lowest-cost verified σ★, or ∅','已验证的最低代价路径 σ★，或 ∅']],rows:[
     [0,'(G, σ★, m) ← InitQuery(𝒬, Θ)'],
     [0,'if enabled and unsolved:'],
     [1,'(π, Tₛ, Tɢ) ← TryBidirectionalConnection(𝒬, T꜀, P)'],
@@ -91,7 +91,7 @@ export function initMethod(){
   root.innerHTML='<div class="wrap bml bma"><header class="bma-head section-heading"><div><p class="bma-kicker section-label"></p><h2 id="bml-title"></h2></div><p class="bma-intro section-summary"></p></header>'+
     '<div class="bma-layout"><section class="bma-flow" data-expanded="true" aria-labelledby="bma-flow-title"><header class="bma-flowhead"><h3 id="bma-flow-title"></h3><span class="bma-node-help"></span><button type="button" class="bma-collapse" aria-expanded="true" aria-controls="bma-chart"></button></header>'+
     '<div class="bma-chart" id="bma-chart"></div></section>'+
-    '<div class="bma-detail"><section id="bee-method-player" class="bma-player" tabindex="-1" aria-label="ABCITC*"></section>'+
+    '<div class="bma-detail"><section id="bee-method-player" class="bma-player" tabindex="-1" aria-label="HBT*"></section>'+
     '<section class="bma-algorithm" aria-labelledby="bma-alg-title"><div class="bma-alghead"><h3 id="bma-alg-title"></h3><a class="bma-sheet" href="./manuscript/algorithms-review.pdf" target="_blank" rel="noopener"></a></div>'+
     '<p class="bma-note"></p><div class="bma-codebook" tabindex="0" role="region" aria-labelledby="bma-alg-title"></div></section></div></div></div>';
   const $=selector=>root.querySelector(selector), graph=$('.bma-chart'), panel=$('.bma-flow'), player=$('#bee-method-player');
@@ -141,7 +141,7 @@ export function initMethod(){
     const focused=document.activeElement;
     const focusedStage=graph.contains(focused)?focused.dataset.archStage:undefined;
     graph.innerHTML=architecture(language);
-    player.setAttribute('aria-label',language==='zh'?'ABCITC* 机制动画':'ABCITC* mechanism animation');
+    player.setAttribute('aria-label',language==='zh'?'HBT* 机制动画':'HBT* mechanism animation');
     mobileSummary(panel.dataset.expanded==='true');highlight();renderCode();
     if(focusedStage!==undefined)graph.querySelector('#bml-node-'+focusedStage)?.focus({preventScroll:true});
   }

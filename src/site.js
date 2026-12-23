@@ -20,7 +20,7 @@ let wantsPlayback = !reduceMotion.matches;
 let heroVisible = false;
 let beeTimer;
 let locale = 'en';
-try { if (localStorage.getItem('abcitc-language') === 'zh') locale = 'zh'; } catch {}
+try { if (localStorage.getItem('hbt-language') === 'zh') locale = 'zh'; } catch {}
 const requestedLang = new URLSearchParams(location.search).get('lang');
 if (requestedLang === 'en' || requestedLang === 'zh') locale = requestedLang;
 const tx = (en,zh) => window.siteLang === 'zh' ? zh : en;
@@ -161,7 +161,7 @@ function setLanguage(lang) {
 setLanguage(locale);
 langButton.addEventListener('click',() => {
   const lang = window.siteLang === 'en' ? 'zh' : 'en';
-  try {localStorage.setItem('abcitc-language',lang);} catch {}
+  try {localStorage.setItem('hbt-language',lang);} catch {}
   const url = new URL(location.href);
   url.searchParams.set('lang',lang);
   history.replaceState(null,'',url);
@@ -208,7 +208,7 @@ document.querySelector('#copy-citation').addEventListener('click',async () => {
 
 const hardwareReady = import('./hardware.js?v=g1-10s').then(module => module.initHardware());
 await Promise.all([
-  Promise.all([import('./method.js?v=headings1'),import('./film-player.js?v=bee-legend')]).then(([module,film])=>{
+  Promise.all([import('./method.js?v=headings1'),import('./film-player.js?v=hbt')]).then(([module,film])=>{
     module.initMethod();
     film.createFilmPlayer(document.getElementById('bee-method-player'),{method:true});
   }),

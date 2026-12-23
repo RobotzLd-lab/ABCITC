@@ -1,19 +1,19 @@
 import {bindVideoPlaylist, playbackClock} from "./video-playlist.js";
 
 const media = new URL("../assets/recordings/", import.meta.url);
-const names = ["AIT*", "EIT*", "FIT*", "ABCITC*"];
+const names = ["AIT*", "EIT*", "FIT*", "HBT*"];
 const costOrder = [...names].reverse();
 // First green frame (30 fps) and the first path's recorded cost.
 const scenes = [
   { id: "rr", name: ["Random Rectangles", "随机矩形"], duration: 11,
-    solutions: { "ABCITC*": {frame: 168, cost: "1.275"} } },
+    solutions: { "HBT*": {frame: 168, cost: "1.275"} } },
   { id: "wg", name: ["Wall Gap", "墙体缺口"], duration: 4,
     solutions: {
-      "ABCITC*": {frame: 6, cost: "0.6566"}, "FIT*": {frame: 116, cost: "0.9723"},
+      "HBT*": {frame: 6, cost: "0.6566"}, "FIT*": {frame: 116, cost: "0.9723"},
       "EIT*": {frame: 53, cost: "1.003"}, "AIT*": {frame: 81, cost: "0.9867"},
     } },
   { id: "dw", name: ["Dividing Walls", "分隔墙"], duration: 9,
-    solutions: { "ABCITC*": {frame: 164, cost: "1.047"} } },
+    solutions: { "HBT*": {frame: 164, cost: "1.047"} } },
 ];
 const words = {
   heading: ["Visualization", "规划可视化"],

@@ -1,7 +1,7 @@
 import {bindVideoPlaylist} from "./video-playlist.js";
 
 const assetRoot = new URL("../assets/hardware/", import.meta.url);
-const planners = ["AIT*", "EIT*", "FIT*", "ABCITC*"];
+const planners = ["AIT*", "EIT*", "FIT*", "HBT*"];
 const offsets = [36, 989, 1940, 2892];
 const platforms = {
   r1pro: {
@@ -141,7 +141,7 @@ export function initHardware() {
   function setStat() {
     const p = platforms[key];
     $(".hw-stat-planner").textContent = planners[selected];
-    // The paper reports FIT* and ABCITC* medians. The other two are read from the exported violin plots.
+    // The paper reports FIT* and HBT* medians. The other two are read from the exported violin plots.
     const estimated = selected < 2;
     const cost = estimated ? `≈${Math.round(p.medians[selected] * 10) / 10}` : p.medians[selected].toFixed(2);
     $(".hw-stat strong").textContent = metric === "cost" ? cost : `${p.rates[selected]}%`;

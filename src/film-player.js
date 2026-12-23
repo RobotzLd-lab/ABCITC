@@ -1,4 +1,4 @@
-import {FILM_STAGES,filmPhase,phaseText,renderStats,renderColonyFrame} from './colony-film.js?v=bee-legend';
+import {FILM_STAGES,filmPhase,phaseText,renderStats,renderColonyFrame} from './colony-film.js?v=hbt';
 
 const titles = {
   zh: ['初始化与连接','从首批样本建立区域','结算已有反馈','雇佣蜂比较中心','侦察蜂替换停滞区域','观察蜂分配名额','整批撒点并接入搜索'],
@@ -20,7 +20,7 @@ const icon = key => '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" 
 const duration = FILM_STAGES.at(-1).end;
 const clock = seconds => Math.floor(seconds/60)+':'+String(Math.floor(seconds%60)).padStart(2,'0');
 const language = () => window.siteLang==='zh'?'zh':'en';
-export const filmUrl = lang => new URL('../assets/film/abcitc-colony-'+lang+'.mp4',import.meta.url).href;
+export const filmUrl = lang => new URL('../assets/film/hbt-colony-'+lang+'.mp4',import.meta.url).href;
 export const chapterTitle = index => titles[language()][index];
 
 export function createFilmPlayer(host,{method=false,onChapterChange}={}) {
@@ -76,7 +76,7 @@ export function createFilmPlayer(host,{method=false,onChapterChange}={}) {
     if(changed){
       stage=idx;
       find('.cf-caption strong').textContent=titles[lang][idx];
-      canvas.setAttribute('aria-label','ABCITC* · '+titles[lang][idx]);
+      canvas.setAttribute('aria-label','HBT* · '+titles[lang][idx]);
       prev.disabled=idx===0;next.disabled=idx===FILM_STAGES.length-1;
       onChapterChange?.(idx);
     }

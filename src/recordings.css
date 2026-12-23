@@ -32,7 +32,7 @@
 #recordings .rc-costs dt { font-weight: 600; }
 #recordings .rc-costs dd { margin: 0; padding: 2px 7px; border-radius: 4px; font: 600 1rem/1.3 var(--mono,monospace); font-variant-numeric: tabular-nums; }
 #recordings .rc-costs dd.rc-solved { color: #16472b; background-color: #c2e7cc; }
-#recordings .rc-costs dt::before { content: ""; display: inline-block; width: 12px; height: 3px; margin-right: 8px; vertical-align: middle; background: var(--abcitc-red); }
+#recordings .rc-costs dt::before { content: ""; display: inline-block; width: 12px; height: 3px; margin-right: 8px; vertical-align: middle; background: var(--hbt-red); }
 #recordings .rc-costs dl > :nth-child(2) dt::before { background: #ad6a37; }
 #recordings .rc-costs dl > :nth-child(3) dt::before { background: #3e8175; }
 #recordings .rc-costs dl > :nth-child(4) dt::before { background: #3b7d9b; }

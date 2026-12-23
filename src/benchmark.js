@@ -2,7 +2,7 @@ import benchmarks from '../assets/benchmark/series.js?v=full3';
 
 const asset = (name) => new URL('../assets/benchmark/' + name, import.meta.url).href;
 const planners = [
-  ['ABCITC*', '#ce4524'], ['FIT*', '#d47a10'], ['EIT*', '#568446'], ['AIT*', '#a58b21'],
+  ['HBT*', '#ce4524'], ['FIT*', '#d47a10'], ['EIT*', '#568446'], ['AIT*', '#a58b21'],
   ['ABIT*', '#438a94'], ['LBTRRT', '#627998'], ['Informed RRT*', '#8975a4'], ['RRT-Connect', '#737980'],
 ];
 const plannerIndices = planners.map((_, i) => i);
@@ -16,7 +16,7 @@ const labels = {
     title: 'Benchmark explorer', section: 'Simulated experiments',
     intro: 'Across 12 conditions, eight planners ran 100 trials each, for 9,600 runs in 4 to 32 dimensions.',
     matrix: 'All 12 conditions', gainMetric: 'First-solution time reduction vs. FIT*', chooseCell: 'Select a cell to update both charts.',
-    matrixNote: 'ABCITC* had the shortest median time to a first solution in all 12 conditions among the four planners in the primary comparison.',
+    matrixNote: 'HBT* had the shortest median time to a first solution in all 12 conditions among the four planners in the primary comparison.',
     selectCase: 'Show results for',
     scene: 'Environment', dimension: 'Dimension', runs: '100 runs per planner', budget: 'time budget',
     success: 'Planning success', cost: 'Solution cost', successAxis: 'Runs with a solution (%)', costAxis: 'Median solution cost',
@@ -33,7 +33,7 @@ const labels = {
     title: '仿真基准探索', section: '仿真实验',
     intro: '从 4 维到 32 维，8 种规划器在 12 组条件下各运行 100 次，共计 9,600 次仿真试验。',
     matrix: '全部 12 组实验', gainMetric: '相对 FIT* 的首解时间中位数降幅', chooseCell: '选择任一格，同时查看该条件下的成功率与代价。',
-    matrixNote: '在主要比较的四种规划器中，ABCITC* 在全部 12 组条件下的首解时间中位数均最短。',
+    matrixNote: '在主要比较的四种规划器中，HBT* 在全部 12 组条件下的首解时间中位数均最短。',
     selectCase: '查看实验结果',
     scene: '实验环境', dimension: '空间维数', runs: '每个规划器 100 次试验', budget: '规划时限',
     success: '规划成功率', cost: '路径代价', successAxis: '获得可行路径的试验比例 (%)', costAxis: '路径代价中位数',
