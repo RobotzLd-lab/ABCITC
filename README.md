@@ -1,11 +1,11 @@
-<h1 align="center">ABCITC*</h1>
-<p align="center"><strong>Artificial Bee Colony Sampling with Bidirectional Connection for Robot Motion Planning</strong></p>
+<h1 align="center">HBT*</h1>
+<p align="center"><strong>A Honeybee-Inspired Approach to High-DOF Robotic Manipulation in Confined Spaces</strong></p>
 
 <p align="center">
-  <a href="https://robotzld-lab.github.io/ABCITC/"><img src="figures/readme/website.svg" alt="Project website"></a>
-  <a href="https://robotzld-lab.github.io/ABCITC/#benchmark"><img src="figures/readme/benchmarks.svg" alt="Interactive experiments"></a>
-  <a href="https://robotzld-lab.github.io/ABCITC/#hardware"><img src="figures/readme/video.svg" alt="Robot videos"></a>
-  <a href="manuscript/algorithms-review.pdf"><img src="figures/readme/algorithms.svg" alt="Pseudocode"></a>
+  <a href="https://robotzld-lab.github.io/HBT/"><img src="figures/readme/website.svg" alt="Project website"></a>
+  <a href="https://robotzld-lab.github.io/HBT/#benchmark"><img src="figures/readme/benchmarks.svg" alt="Interactive experiments"></a>
+  <a href="https://robotzld-lab.github.io/HBT/#hardware"><img src="figures/readme/video.svg" alt="Robot videos"></a>
+  <a href="https://robotzld-lab.github.io/HBT/manuscript/algorithms-review.pdf"><img src="figures/readme/algorithms.svg" alt="Pseudocode"></a>
   <br>
   <a href="#how-it-works"><img src="figures/readme/method.svg" alt="3 bee roles"></a>
   <a href="#planner-and-code"><img src="figures/readme/code.svg" alt="C++ / OMPL"></a>
@@ -14,14 +14,14 @@
 </p>
 
 <p align="center">
-  <a href="https://robotzld-lab.github.io/ABCITC/#method"><img src="figures/readme/batch-cycle.gif" width="920" alt="ABCITC connects two trees, tracks where samples came from and assigns the next batch to promising regions."></a>
+  <a href="https://robotzld-lab.github.io/HBT/#method"><img src="figures/readme/batch-cycle.gif" width="920" alt="HBT connects two trees, tracks where samples came from and assigns the next batch to promising regions."></a>
   <br>
-  <em>One planning cycle, illustrated. <a href="https://robotzld-lab.github.io/ABCITC/#method">Watch the full walkthrough</a> · <a href="https://robotzld-lab.github.io/ABCITC/?lang=zh#method">中文讲解</a></em>
+  <em>One planning cycle, illustrated. <a href="https://robotzld-lab.github.io/HBT/#method">Watch the full walkthrough</a> · <a href="https://robotzld-lab.github.io/HBT/?lang=zh#method">中文讲解</a></em>
 </p>
 
 A sample lands in a narrow doorway. The search tree stops just short of it. Two batches later, a new edge connects the tree to that sample and opens a route into the next room. **Which region should get the credit?**
 
-ABCITC\* remembers where each sample came from. A sample that the forward search has yet to use stays pending. When a later batch makes it reachable, the region that produced it can earn credit and attract more samples. At the start of each query, the planner also gives two trees a limited time to connect from opposite ends of the problem.
+Honeybee Tree (HBT\*) remembers where each sample came from. A sample that the forward search has yet to use stays pending. When a later batch makes it reachable, the region that produced it can earn credit and attract more samples. At the start of each query, the planner also gives two trees a limited time to connect from opposite ends of the problem.
 
 [Installation](#dependencies-and-installation) · [Simple usage](#simple-usage) · [Method](#how-it-works) · [Experiments](#experiments) · [Planner and code](#planner-and-code) · [FAQ](#faq) · [Manuscript](#manuscript) · [Citation](#citation)
 
@@ -30,19 +30,19 @@ ABCITC\* remembers where each sample came from. A sample that the forward search
 ### Get the project
 
 ```sh
-git clone https://github.com/RobotzLd-lab/ABCITC.git
-cd ABCITC
+git clone https://github.com/RobotzLd-lab/HBT.git
+cd HBT
 python3 tools/verify_package.py
-python3 tools/export_source_tree.py --output ../abcitc-overlay
+python3 tools/export_source_tree.py --output ../hbt-overlay
 ```
 
 Python 3 is enough for these commands. The first checks the [source inventory](manifest.json) and planner headers. The second restores the directory layout for integration into an existing workspace. Choose a new output directory each time.
 
 ### Build the planner in OMPL
 
-The **source overlay** includes the ABCITC* search, sampling and batch adaptation code. The [build references](integration/build_reference/ompl/) target a locally extended OMPL 1.5.2 workspace. Use a C++17 toolchain, CMake and Boost.Test.
+The **source overlay** includes the HBT* search, sampling and batch adaptation code. The [build references](integration/build_reference/ompl/) target a locally extended OMPL 1.5.2 workspace. Use a C++17 toolchain, CMake and Boost.Test.
 
-1. Merge the exported `ompl/src/ompl/geometric/planners/informedtrees/` directory into your matching checkout. The adaptive batch-size policy is bundled in the ABCITC* headers.
+1. Merge the exported `ompl/src/ompl/geometric/planners/informedtrees/` directory into your matching checkout. The adaptive batch-size policy is bundled in the HBT* headers.
 2. Merge the exported planner test and its [CMake registration](integration/build_reference/ompl/tests/CMakeLists.txt). Review local build settings before applying the reference files.
 3. From the root of the complete OMPL checkout, run the focused test suite.
 
@@ -54,7 +54,7 @@ ctest --test-dir build -R abcitcstar --output-on-failure
 
 ### Set up the robot examples
 
-Use ROS 1 and MoveIt with the corresponding robot description packages. This workspace registers ABCITC* exclusively. Merge the [MoveIt registration](integration/moveit/ompl_interface/src/planning_context_manager.cpp) and exported robot packages, then rebuild the plugin against the same OMPL library loaded at runtime. Select `ABCITCstar` as the planner ID.
+Use ROS 1 and MoveIt with the corresponding robot description packages. This workspace registers HBT* exclusively. Merge the [MoveIt registration](integration/moveit/ompl_interface/src/planning_context_manager.cpp) and exported robot packages, then rebuild the plugin against the same OMPL library loaded at runtime. Select `ABCITCstar` as the planner ID.
 
 For AgileX Dual-Arm, the external package `modular_agilex_dual_arm_description` must supply `urdf/modular_agilex_dual_arm.urdf`. Its robot name must match `modular_agilex_dual_arm` in the [SRDF](configs/robots/sim_agilex_dual_arm/config/modular_agilex_dual_arm.srdf).
 
@@ -62,16 +62,16 @@ For AgileX Dual-Arm, the external package `modular_agilex_dual_arm_description` 
 
 ### Explore a query in the browser
 
-Open the [method animation](https://robotzld-lab.github.io/ABCITC/#method) to follow a sample across batches. In the [benchmark explorer](https://robotzld-lab.github.io/ABCITC/#benchmark), select **Dividing Walls** and **32D**. Move the time slider to see how many of the 100 ABCITC* queries have a feasible path.
+Open the [method animation](https://robotzld-lab.github.io/HBT/#method) to follow a sample across batches. In the [benchmark explorer](https://robotzld-lab.github.io/HBT/#benchmark), select **Dividing Walls** and **32D**. Move the time slider to see how many of the 100 HBT* queries have a feasible path.
 
-The [main branch](https://github.com/RobotzLd-lab/ABCITC/tree/main) contains the source. The [gh-pages branch](https://github.com/RobotzLd-lab/ABCITC/tree/gh-pages) hosts the bilingual website. To preview the website locally, run the following from your clone and open [localhost:8000](http://127.0.0.1:8000/).
+The [main branch](https://github.com/RobotzLd-lab/HBT/tree/main) contains the source. The [gh-pages branch](https://github.com/RobotzLd-lab/HBT/tree/gh-pages) hosts the bilingual website. To preview the website locally, run the following from your clone and open [localhost:8000](http://127.0.0.1:8000/).
 
 ```sh
-git worktree add --detach ../abcitc-site origin/gh-pages
-python3 -m http.server 8000 --bind 127.0.0.1 --directory ../abcitc-site
+git worktree add --detach ../hbt-site origin/gh-pages
+python3 -m http.server 8000 --bind 127.0.0.1 --directory ../hbt-site
 ```
 
-### Use ABCITC\* in C++
+### Use HBT\* in C++
 
 The following function takes an OMPL `SimpleSetup` with a state validity checker, start and goal already configured. It gives the connection attempt up to one second of a three-second query.
 
@@ -138,17 +138,17 @@ The first batch uses base samples throughout. Later batches retain a share of ba
 ### Simulation
 
 <p align="center">
-  <a href="https://robotzld-lab.github.io/ABCITC/#benchmark"><img src="figures/readme/scenes.png" width="890" alt="Wall Gap has one opening, Dividing Walls has two successive barriers, and Random Rectangles has scattered obstacles."></a>
+  <a href="https://robotzld-lab.github.io/HBT/#benchmark"><img src="figures/readme/scenes.png" width="890" alt="Wall Gap has one opening, Dividing Walls has two successive barriers, and Random Rectangles has scattered obstacles."></a>
 </p>
 
-**How long does it take to find a first feasible path?** Across three environments and four dimensions, ABCITC\* achieved the shortest median time in all 12 cases among the four planners in Table 5. The reduction relative to FIT\* ranged from **10.67% to 47.45%**.
+**How long does it take to find a first feasible path?** Across three environments and four dimensions, HBT\* achieved the shortest median time in all 12 cases among the four planners in Table 5. The reduction relative to FIT\* ranged from **10.67% to 47.45%**.
 
-The largest difference occurred in **32D Dividing Walls**. ABCITC\* found its first path in a median of **137.2 ms**, compared with **261.1 ms** for FIT\*. In **32D Random Rectangles**, the corresponding times were **1.0064 s** and **1.4189 s**.
+The largest difference occurred in **32D Dividing Walls**. HBT\* found its first path in a median of **137.2 ms**, compared with **261.1 ms** for FIT\*. In **32D Random Rectangles**, the corresponding times were **1.0064 s** and **1.4189 s**.
 
 <details>
 <summary><strong>First-solution times for all 12 cases</strong> · seconds, lower is better</summary>
 
-| Environment | Dimensions | AIT* | EIT* | FIT* | ABCITC* | Time saved vs. FIT* |
+| Environment | Dimensions | AIT* | EIT* | FIT* | HBT* | Time saved vs. FIT* |
 |---|---:|---:|---:|---:|---:|---:|
 | Wall Gap | 4 | 0.0339 | 0.0165 | 0.0160 | **0.0141** | 12.09% |
 | Wall Gap | 8 | 0.0660 | 0.0207 | 0.0196 | **0.0173** | 11.80% |
@@ -177,23 +177,23 @@ Each entry is the upper median of 100 runs per planner and case. Runs without a 
   <br><em>Table 5. Upper medians over 100 runs per planner and condition.</em>
 </p>
 
-[Explore the interactive results for all eight planners](https://robotzld-lab.github.io/ABCITC/#benchmark) · [View the plotted data](https://github.com/RobotzLd-lab/ABCITC/blob/gh-pages/assets/benchmark/series.js)
+[Explore the interactive results for all eight planners](https://robotzld-lab.github.io/HBT/#benchmark) · [View the plotted data](https://github.com/RobotzLd-lab/HBT/blob/gh-pages/assets/benchmark/series.js)
 
 ### Physical robots
 
 <p align="center">
-  <a href="https://robotzld-lab.github.io/ABCITC/#hardware"><img src="figures/readme/sequences.png" width="900" alt="AgileX Dual-Arm loads a partially open box, Unitree G1 reaches between displays, and Galaxea R1 Pro transfers objects between shelves."></a>
+  <a href="https://robotzld-lab.github.io/HBT/#hardware"><img src="figures/readme/sequences.png" width="900" alt="AgileX Dual-Arm loads a partially open box, Unitree G1 reaches between displays, and Galaxea R1 Pro transfers objects between shelves."></a>
 </p>
 
 **How often did the planner find a path before the deadline?** Each planner attempted each task 50 times. The sequences above illustrate individual executions. The five-second captions refer to those sequences. The percentages below measure planning success under the time limits in the table.
 
-| Platform and task | Limit | AIT* | EIT* | FIT* | ABCITC* |
+| Platform and task | Limit | AIT* | EIT* | FIT* | HBT* |
 |---|---:|---:|---:|---:|---:|
 | [AgileX Dual-Arm](experiments/robots/sim_agilex_dual_arm/README_measurement_scene.md) · Load a box under a 40° lid | 2 s | 36% | 58% | 72% | **90% (45/50)** |
 | [Unitree G1](experiments/robots/sim_g1/README_measurement_scene.md) · Retrieve objects through a display gap | 2 s | 82% | 76% | 90% | **100% (50/50)** |
 | [Galaxea R1 Pro](experiments/robots/sim_r1pro/README_measurement_scene.md) · Transfer objects between shelves | 3 s | 18% | 44% | 54% | **92% (46/50)** |
 
-The largest gain came on the R1 Pro. Both arms had to clear the shelf partitions while withdrawing the objects and again while placing them above. ABCITC\* found 19 more paths in 50 trials than FIT\*, a **38 percentage point** increase.
+The largest gain came on the R1 Pro. Both arms had to clear the shelf partitions while withdrawing the objects and again while placing them above. HBT\* found 19 more paths in 50 trials than FIT\*, a **38 percentage point** increase.
 
 <details open>
 <summary>Complete robot experiment figure</summary>
@@ -205,7 +205,7 @@ The largest gain came on the R1 Pro. Both arms had to clear the shelf partitions
 
 </details>
 
-[Watch the three robot demonstrations](https://robotzld-lab.github.io/ABCITC/#hardware) · [Open the saved planning scenes](configs/robots/)
+[Watch the three robot demonstrations](https://robotzld-lab.github.io/HBT/#hardware) · [Open the saved planning scenes](configs/robots/)
 
 ## Planner and code
 
@@ -241,19 +241,19 @@ Check the saved request and launcher settings first. Planning time and attempt c
 
 ## Manuscript
 
-*Artificial Bee Colony Sampling with Bidirectional Connection for Robot Motion Planning.*
+*A Honeybee-Inspired Approach to High-DOF Robotic Manipulation in Confined Spaces.*
 
-Figures 1–5 and Table 5 are from the manuscript. The opening animation illustrates the method using the project’s [English walkthrough](https://robotzld-lab.github.io/ABCITC/assets/film/abcitc-colony-en.mp4).
+See the [interactive method walkthrough](https://robotzld-lab.github.io/HBT/#method) and the [supplemental video](https://robotzld-lab.github.io/HBT/#video).
 
-[Algorithm sheets (PDF)](manuscript/algorithms-review.pdf) · [Pseudocode (LaTeX)](manuscript/planner_algorithms.tex) · [Project website](https://robotzld-lab.github.io/ABCITC/)
+[Paper PDF](https://robotzld-lab.github.io/HBT/manuscript/HBT.pdf) · [Algorithm sheets (PDF)](https://robotzld-lab.github.io/HBT/manuscript/algorithms-review.pdf) · [Pseudocode (LaTeX)](manuscript/planner_algorithms.tex) · [Project website](https://robotzld-lab.github.io/HBT/)
 
 ## Citation
 
 To cite the software, use the repository entry below.
 
 ```bibtex
-@misc{abcitc,
-  title = {{ABCITC*}: Artificial Bee Colony Sampling with Bidirectional Connection for Robot Motion Planning},
-  url = {https://github.com/RobotzLd-lab/ABCITC}
+@misc{hbt,
+  title = {{HBT*}: A Honeybee-Inspired Approach to High-DOF Robotic Manipulation in Confined Spaces},
+  url = {https://github.com/RobotzLd-lab/HBT}
 }
 ```
