@@ -478,8 +478,6 @@ function drawLegend(ctx,tr){
     {label:tr.legend[1], symbol:x=>sourceShape(ctx,'trial',[x,555],4)},
     {label:tr.legend[2], symbol:x=>sourceShape(ctx,'guided',[x,555],4)},
     {label:tr.legend[3], symbol:x=>diamond(ctx,[x,555],4.5,C.blue)},
-    {label:tr.source, symbol:x=>txt(ctx,'S',x,560,13,C.teal,700,'center')},
-    {label:tr.goal, symbol:x=>txt(ctx,'G',x,560,13,C.amber,700,'center')},
   ];
   const fontSize=14;
   txt(ctx,'',0,0,fontSize,C.muted,550);

@@ -1,4 +1,4 @@
-import {FILM_STAGES,filmPhase,phaseText,renderStats,renderColonyFrame} from './colony-film.js?v=three-bees';
+import {FILM_STAGES,filmPhase,phaseText,renderStats,renderColonyFrame} from './colony-film.js?v=bee-legend';
 
 const titles = {
   zh: ['初始化与连接','从首批样本建立区域','结算已有反馈','雇佣蜂比较中心','侦察蜂替换停滞区域','观察蜂分配名额','整批撒点并接入搜索'],
