@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="193" height="30" viewBox="0 0 193 30" role="img" aria-label="12 simulation tasks">
+<svg xmlns="http://www.w3.org/2000/svg" width="211" height="33" viewBox="0 0 211 33" role="img" aria-label="12 simulation tasks">
   <title>12 simulation tasks</title>
-  <rect width="193" height="30" rx="5" fill="#356747"/>
-  <path d="M5 0H34V30H5a5 5 0 0 1-5-5V5a5 5 0 0 1 5-5Z" fill="#343e4b"/>
-  <g transform="translate(7 5) scale(.83)" color="#f1f5fa" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16v-4m5.5 4V6.5m5.5 9.5v-7"/></g>
-  <text x="113.5" y="20" fill="#fff" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-size="13" font-weight="600">12 simulation tasks</text>
+  <rect width="211" height="33" rx="4" fill="#356747"/>
+  <path d="M4 0H42V33H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4Z" fill="#343e4b"/>
+  <g transform="translate(9 4.5)" color="#f1f5fa" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16v-4m5.5 4V6.5m5.5 9.5v-7"/></g>
+  <text x="126.5" y="22.5" fill="#fff" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="400">12 simulation tasks</text>
 </svg>

@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="226" height="30" viewBox="0 0 226 30" role="img" aria-label="Interactive experiments">
+<svg xmlns="http://www.w3.org/2000/svg" width="242" height="33" viewBox="0 0 242 33" role="img" aria-label="Interactive experiments">
   <title>Interactive experiments</title>
-  <rect width="226" height="30" rx="5" fill="#315c94"/>
-  <path d="M5 0H34V30H5a5 5 0 0 1-5-5V5a5 5 0 0 1 5-5Z" fill="#343e4b"/>
-  <g transform="translate(7 5) scale(.83)" color="#f1f5fa" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.5h6M10 3.5v6l-5.4 8.4A1.6 1.6 0 0 0 6 20.5h12a1.6 1.6 0 0 0 1.4-2.6L14 9.5v-6M8 14.5h8"/><path d="M11 17h.01m3-1h.01"/></g>
-  <text x="130" y="20" fill="#fff" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-size="13" font-weight="600">Interactive experiments</text>
+  <rect width="242" height="33" rx="4" fill="#315c94"/>
+  <path d="M4 0H42V33H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4Z" fill="#343e4b"/>
+  <g transform="translate(9 4.5)" color="#f1f5fa" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.5h6M10 3.5v6l-5.4 8.4A1.6 1.6 0 0 0 6 20.5h12a1.6 1.6 0 0 0 1.4-2.6L14 9.5v-6M8 14.5h8"/><path d="M11 17h.01m3-1h.01"/></g>
+  <text x="142" y="22.5" fill="#fff" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="400">Interactive experiments</text>
 </svg>
