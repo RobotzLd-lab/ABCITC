@@ -44,9 +44,9 @@ if (OMPL_BUILD_TESTS)
     add_ompl_test(test_2dcircles_opt_geometric geometric/2d/2dcircles_optimize.cpp)
     add_ompl_test(test_2dpath_simplifying geometric/2d/2dpath_simplifying.cpp)
 
-    add_ompl_test(test_abcitcstar geometric/informedtrees/abcitcstar.cpp)
+    add_ompl_test(test_hbtstar geometric/informedtrees/hbtstar.cpp)
     # ROS environments may put an older installed OMPL ahead of the build RUNPATH.
-    set_tests_properties(test_abcitcstar PROPERTIES
+    set_tests_properties(test_hbtstar PROPERTIES
         ENVIRONMENT "LD_LIBRARY_PATH=$<TARGET_FILE_DIR:ompl>:$ENV{LD_LIBRARY_PATH}")
 
     # Test constrained planning

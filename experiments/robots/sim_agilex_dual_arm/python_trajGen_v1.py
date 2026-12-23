@@ -446,7 +446,7 @@ class MoveItPlanner:
     """保留 sim_agilex_dual_arm 的导出和预计状态机制。"""
 
     def __init__(self, scene_file_name=None, arm_group="both_arms", hand_group=None,
-                 eef_link=None, execute=False, output_dir=None, planner="ABCITCstar",
+                 eef_link=None, execute=False, output_dir=None, planner="HBTstar",
                  planning_time=1.5, planning_attempts=50, scene_frame="base_footprint",
                  dt=0.001, qdmax=0.5, load_scene=False, scene_objects=None):
         import moveit_commander
@@ -929,7 +929,7 @@ if __name__ == '__main__':
     HAND_GROUP = "both_grippers"
     EEF_LINK = None                 # 双臂没有唯一末端，挂载逐项指定左右末端
     SCENE_FRAME = "base_footprint"
-    PLANNER = "ABCITCstar"
+    PLANNER = "HBTstar"
     PLANNING_TIME = 5.0
     PLANNING_ATTEMPTS = 10
     OUTPUT_DIR = None               # None：本包 saved_trajectories，每次独立新目录

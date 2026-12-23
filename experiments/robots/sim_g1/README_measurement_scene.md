@@ -1,6 +1,6 @@
-# G1 场景 ABCITC* 规划测试
+# G1 场景 HBT* 规划测试
 
-`measurement_g1_scene.py` 默认恢复 `config/measurement_g1_scene.bag` 中捕获的完整 MoveIt 场景和 `both_arms` 请求。起止关节分别对应 `grasp` → `goal1`。ABCITC* 默认独立测试 50 次，沿用捕获请求的 5 秒规划时间、10 次规划尝试。仅规划，不执行运动、不插入中间路点。
+`measurement_g1_scene.py` 默认恢复 `config/measurement_g1_scene.bag` 中捕获的完整 MoveIt 场景和 `both_arms` 请求。起止关节分别对应 `grasp` → `goal1`。HBT* 默认独立测试 50 次，沿用捕获请求的 5 秒规划时间、10 次规划尝试。仅规划，不执行运动、不插入中间路点。
 
 先加载工作空间并启动 G1 MoveIt：
 
@@ -28,14 +28,14 @@ rosrun sim_g1 measurement_g1_scene.py --iterations 50 --planning-time 3 --attemp
 
 结果默认保存到 `sim_g1/data_from_measurement/<时间戳>/`，包含场景和请求 `input.bag`、各算法轨迹 bag、成功率 CSV、原生代价 CSV、`trial_details.csv`、机器人配置和实验元数据。`--output DIRECTORY` 可以指定一个尚不存在的结果目录。
 
-ABCITC 默认配置与 R1Pro 一致：使用独立的 `geometric::ABCITCstar` 类型，设置 `connection_scouts: 1`。可用以下参数分别测量关闭双向连接、关闭或开启首解优先的配置：
+ABCITC 默认配置与 R1Pro 一致：使用独立的 `geometric::HBTstar` 类型，设置 `connection_scouts: 1`。可用以下参数分别测量关闭双向连接、关闭或开启首解优先的配置：
 
 ```bash
 ./g1_sim.sh --no-rviz --exit-after-measurement --abcitc-connection-scouts 0 --abcitc-success-first 0
 ./g1_sim.sh --no-rviz --exit-after-measurement --abcitc-connection-scouts 0 --abcitc-success-first 1
 ```
 
-这两个参数仅覆盖本次 MoveIt 进程中 `both_arms` 的 ABCITCstar 配置。脚本在测量前读回校验，并将实际参数保存到 `metadata.json`。原生日志仍读取 `/tmp/result_cost_abcitc.csv`，输出文件使用 `ABCITC` / `abcitc` 前缀，CSV 列和图表格式保持不变。
+这两个参数仅覆盖本次 MoveIt 进程中 `both_arms` 的 HBTstar 配置。脚本在测量前读回校验，并将实际参数保存到 `metadata.json`。原生日志仍读取 `/tmp/result_cost_abcitc.csv`，输出文件使用 `ABCITC` / `abcitc` 前缀，CSV 列和图表格式保持不变。
 
 绘图规则与 `measurement_r1pro_scene.py` 相同：相同算法顺序、配色、Times New Roman 字体、半小提琴与箱线图、散点 `s=33`、图幅大小和横坐标轴高度。输出 `solution_cost.pdf/svg` 与 `success_rate.pdf/svg`。代价默认采用原生 OMPL 日志每轮第一项，仅保留有限且大于 1 的值；`--cost-source returned` 改用成功返回轨迹相邻关节位置差绝对值之和。`--plot-only` 默认也使用原生口径。
 

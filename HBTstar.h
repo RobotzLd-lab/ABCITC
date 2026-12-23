@@ -53,19 +53,19 @@ namespace ompl
 {
     namespace geometric
     {
-        /** \brief Internal graph search and sampling for ABCITC*. */
-        class ABCITCSearch : public ompl::base::Planner
+        /** \brief Internal graph search and sampling for HBT*. */
+        class HBTSearch : public ompl::base::Planner
         {
             // The connection phase can import a certified incumbent.
-            friend class ABCITCstar;
+            friend class HBTstar;
 
         protected:
-            /** \brief Constructs an instance of ABCITC* using the provided space information. */
-            explicit ABCITCSearch(const std::shared_ptr<ompl::base::SpaceInformation> &spaceInfo);
+            /** \brief Constructs an instance of HBT* using the provided space information. */
+            explicit HBTSearch(const std::shared_ptr<ompl::base::SpaceInformation> &spaceInfo);
 
         public:
-            /** \brief Destructs this instance of ABCITC*. */
-            ~ABCITCSearch();
+            /** \brief Destructs this instance of HBT*. */
+            ~HBTSearch();
 
             /** \brief Setup the parts of the planner that rely on the problem definition being set. */
             void setup() override;
@@ -78,7 +78,7 @@ namespace ompl
              * start from scratch. */
             void clear() override;
 
-            /** \brief Clears all query-specific information, such as start and goal states and search trees. ABCITC*
+            /** \brief Clears all query-specific information, such as start and goal states and search trees. HBT*
              * retains the samples and collision checking cache of previous queries. */
             void clearQuery() override;
 
@@ -126,31 +126,31 @@ namespace ompl
             /** \brief Returns whether approximate solutions are tracked or not. */
             bool areApproximateSolutionsTracked() const;
 
-            /** \brief Set whether to use a k-nearest RGG connection model. If false, ABCITC* uses an r-disc model. */
+            /** \brief Set whether to use a k-nearest RGG connection model. If false, HBT* uses an r-disc model. */
             void setUseKNearest(bool useKNearest);
 
-            /** \brief Returns whether to use a k-nearest RGG connection model. If false, ABCITC* uses an r-disc model. */
+            /** \brief Returns whether to use a k-nearest RGG connection model. If false, HBT* uses an r-disc model. */
             bool getUseKNearest() const;
 
-            /** \brief Set whether to use a adaptive batch size RGG connection model. If false, ABCITC* uses static model.
+            /** \brief Set whether to use a adaptive batch size RGG connection model. If false, HBT* uses static model.
              */
             void setUseAdaptiveBatchSize(bool useAdaptiveBatchSize);
 
-            /** \brief Returns whether to use a adaptive batch size RGG connection model. If false, ABCITC* uses static
+            /** \brief Returns whether to use a adaptive batch size RGG connection model. If false, HBT* uses static
              * model. */
             bool getUseAdaptiveBatchSize() const;
 
-            /** \brief Set the maximum number of goals ABCITC* will sample from sampleable goal regions. */
+            /** \brief Set the maximum number of goals HBT* will sample from sampleable goal regions. */
             void setMaxNumberOfGoals(unsigned int numberOfGoals);
 
-            /** \brief Returns the maximum number of goals ABCITC* will sample from sampleable goal regions. */
+            /** \brief Returns the maximum number of goals HBT* will sample from sampleable goal regions. */
             unsigned int getMaxNumberOfGoals() const;
 
             /** \brief Returns true if the forward queue is empty */
             bool isForwardQueueEmpty() const;
 
             /** \brief Returns a copy of the forward queue. */
-            std::vector<abcitcstar::Edge> getForwardQueue() const;
+            std::vector<hbtstar::Edge> getForwardQueue() const;
 
             /** \brief Returns the effort of the edge at the top of the forward queue. */
             unsigned int getForwardEffort() const;
@@ -159,22 +159,22 @@ namespace ompl
             bool isReverseQueueEmpty() const;
 
             /** \brief Returns a copy of the reverse queue. */
-            std::vector<abcitcstar::Edge> getReverseQueue() const;
+            std::vector<hbtstar::Edge> getReverseQueue() const;
 
             /** \brief Returns copies of the edges in the reverse tree. */
-            std::vector<abcitcstar::Edge> getReverseTree() const;
+            std::vector<hbtstar::Edge> getReverseTree() const;
 
             /** \brief Returns the next edge in the forward queue. */
-            abcitcstar::Edge getNextForwardEdge() const;
+            hbtstar::Edge getNextForwardEdge() const;
 
             /** \brief Returns the next edge in the reverse queue. */
-            abcitcstar::Edge getNextReverseEdge() const;
+            hbtstar::Edge getNextReverseEdge() const;
 
             /** \brief Checks whether the state is a start state. */
-            bool isStart(const std::shared_ptr<abcitcstar::State> &state) const;
+            bool isStart(const std::shared_ptr<hbtstar::State> &state) const;
 
             /** \brief Checks whether the state is a goal state. */
-            bool isGoal(const std::shared_ptr<abcitcstar::State> &state) const;
+            bool isGoal(const std::shared_ptr<hbtstar::State> &state) const;
 
             /** \brief Returns the planner data. */
             void getPlannerData(base::PlannerData &data) const override;
@@ -185,9 +185,9 @@ namespace ompl
 
             void setABCEnabled(bool value) { graph_.setABCEnabled(value); }
             bool getABCEnabled() const { return graph_.getABCEnabled(); }
-            void setABCOptions(const abcitcstar::ABCOptions &value) { graph_.setABCOptions(value); }
-            const abcitcstar::ABCOptions &getABCOptions() const { return graph_.getABCOptions(); }
-            /** ABCITC* sampling controls. */
+            void setABCOptions(const hbtstar::ABCOptions &value) { graph_.setABCOptions(value); }
+            const hbtstar::ABCOptions &getABCOptions() const { return graph_.getABCOptions(); }
+            /** HBT* sampling controls. */
             void setSuccessFirst(bool value)
             {
                 auto options=getABCOptions(); options.successFirst=value; setABCOptions(options);
@@ -213,12 +213,12 @@ namespace ompl
                 auto options=getABCOptions(); options.interpolationScouts=value; setABCOptions(options);
             }
             bool getInterpolationScouts() const { return getABCOptions().interpolationScouts; }
-            const abcitcstar::ABCStatistics &getABCStatistics() const { return graph_.getABCStatistics(); }
+            const hbtstar::ABCStatistics &getABCStatistics() const { return graph_.getABCStatistics(); }
             /** \brief Read-only sampler diagnostics. Read only while the planner is stopped. */
-            const abcitcstar::ABCSampler *getABCSampler() const { return graph_.getABCSampler(); }
+            const hbtstar::ABCSampler *getABCSampler() const { return graph_.getABCSampler(); }
         protected:
             // ---
-            // Multiquery settings for ABCITC*.
+            // Multiquery settings for HBT*.
             // ---
 
             /** \brief Set wheter multiquery is enabled or not. */
@@ -234,7 +234,7 @@ namespace ompl
             unsigned int getStartGoalPruningThreshold() const;
 
         private:
-            /** \brief Performs one iteration of ABCITC*. This either searches for a solution by advancing the forward
+            /** \brief Performs one iteration of HBT*. This either searches for a solution by advancing the forward
              * search, calculates more accurate heuristics by advancing the reverse search, or improves the current RGG
              * approximation by sampling more states. */
             void iterate(const ompl::base::PlannerTerminationCondition &terminationCondition);
@@ -249,7 +249,7 @@ namespace ompl
              * improve the current solution. */
             void improveApproximation(const ompl::base::PlannerTerminationCondition &terminationCondition);
 
-            /** \brief Returns whether the to continue solving the problem or return the best solution. ABCITC* stops under
+            /** \brief Returns whether the to continue solving the problem or return the best solution. HBT* stops under
              *  three conditions:
              *    1. The termination condition is true; or
              *    2. The current solution satisfies the objective; or
@@ -289,24 +289,24 @@ namespace ompl
             ensureStartAndGoalStates(const ompl::base::PlannerTerminationCondition &terminationCondition);
 
             /** \brief Optimize the final path. */
-            void finalPathOptimize(std::vector<std::shared_ptr<abcitcstar::State>> &states);
+            void finalPathOptimize(std::vector<std::shared_ptr<hbtstar::State>> &states);
 
             /** \brief Constructs the forward path to a state. */
             std::shared_ptr<ompl::geometric::PathGeometric>
-            getPathToState(const std::shared_ptr<abcitcstar::State> &state);
+            getPathToState(const std::shared_ptr<hbtstar::State> &state);
 
             /** \brief Updates the solution with a given goal state. */
-            void updateExactSolution(const std::shared_ptr<abcitcstar::State> &goalState);
+            void updateExactSolution(const std::shared_ptr<hbtstar::State> &goalState);
 
             /** \brief Checks whether the input vertex is the new best approximate solution and updates the solution in
              * the problem definition if so. **/
-            void updateApproximateSolution(const std::shared_ptr<abcitcstar::State> &state);
+            void updateApproximateSolution(const std::shared_ptr<hbtstar::State> &state);
 
             /** \brief Updates the current cost to come of a state using the information in the forward search tree. */
-            void updateCurrentCostToCome(const std::shared_ptr<abcitcstar::State> &state);
+            void updateCurrentCostToCome(const std::shared_ptr<hbtstar::State> &state);
 
             /** \brief Returns the cost to go to the goal. */
-            ompl::base::Cost computeCostToGoToGoal(const std::shared_ptr<abcitcstar::State> &state) const;
+            ompl::base::Cost computeCostToGoToGoal(const std::shared_ptr<hbtstar::State> &state) const;
 
             /** \brief Lets users know about a newly found solution via OMPL_INFORM. */
             void informAboutNewSolution() const;
@@ -321,53 +321,53 @@ namespace ompl
             unsigned int countNumVerticesInReverseTree() const;
 
             /** \brief Returns all edges of the state in the RGG, as well as its parents and children. */
-            std::vector<abcitcstar::Edge> expand(const std::shared_ptr<abcitcstar::State> &state) const;
+            std::vector<hbtstar::Edge> expand(const std::shared_ptr<hbtstar::State> &state) const;
 
             /** \brief Expands the state unless it is a goal. */
-            std::vector<abcitcstar::Edge> expandUnlessGoal(const std::shared_ptr<abcitcstar::State> &state) const;
+            std::vector<hbtstar::Edge> expandUnlessGoal(const std::shared_ptr<hbtstar::State> &state) const;
 
             /** \brief Returns whether the vertex has been closed during the current search. */
-            bool isClosed(const std::shared_ptr<abcitcstar::Vertex> &vertex) const;
+            bool isClosed(const std::shared_ptr<hbtstar::Vertex> &vertex) const;
 
             /** \brief Returns whether the edge is in the forward tree. */
-            bool isInForwardTree(const abcitcstar::Edge &edge) const;
+            bool isInForwardTree(const hbtstar::Edge &edge) const;
 
             /** \brief Returns whether the edge is in the reverse tree. */
-            bool isInReverseTree(const abcitcstar::Edge &edge) const;
+            bool isInReverseTree(const hbtstar::Edge &edge) const;
 
             /** \brief Returns whether the edge can improve the reverse path. */
-            bool doesImproveReversePath(const abcitcstar::Edge &edge) const;
+            bool doesImproveReversePath(const hbtstar::Edge &edge) const;
 
             /** \brief Returns whether the edge can improve the reverse tree. */
-            bool doesImproveReverseTree(const abcitcstar::Edge &edge, const ompl::base::Cost &edgeCost) const;
+            bool doesImproveReverseTree(const hbtstar::Edge &edge, const ompl::base::Cost &edgeCost) const;
 
             /** \brief Returns whether the edge could improve the forward path according to an admissible heuristic. */
-            bool couldImproveForwardPath(const abcitcstar::Edge &edge) const;
+            bool couldImproveForwardPath(const hbtstar::Edge &edge) const;
 
             /** \brief Returns whether the edge could improve the forward tree according to an admissible heuristic. */
-            bool couldImproveForwardTree(const abcitcstar::Edge &edge) const;
+            bool couldImproveForwardTree(const hbtstar::Edge &edge) const;
 
             /** \brief Returns whether the edge does improve the forward path. */
-            bool doesImproveForwardPath(const abcitcstar::Edge &edge, const ompl::base::Cost &edgeCost) const;
+            bool doesImproveForwardPath(const hbtstar::Edge &edge, const ompl::base::Cost &edgeCost) const;
 
             /** \brief Returns whether the edge does improve the forward tree. */
-            bool doesImproveForwardTree(const abcitcstar::Edge &edge, const ompl::base::Cost &edgeCost) const;
+            bool doesImproveForwardTree(const hbtstar::Edge &edge, const ompl::base::Cost &edgeCost) const;
 
             /** \brief Returns the estimated cost to the target through the given edge. */
-            ompl::base::Cost estimateCostToTarget(const abcitcstar::Edge &edge) const;
+            ompl::base::Cost estimateCostToTarget(const hbtstar::Edge &edge) const;
 
             /** \brief Returns the estimated effort to the target through the given edge. */
-            unsigned int estimateEffortToTarget(const abcitcstar::Edge &edge) const;
+            unsigned int estimateEffortToTarget(const hbtstar::Edge &edge) const;
 
             /** \brief Returns whether the edge is valid. */
-            bool isValid(const abcitcstar::Edge &edge) const;
+            bool isValid(const hbtstar::Edge &edge) const;
 
             /** \brief Returns whether the edge could be valid. Performs sparse collision detection on the edge. */
-            bool couldBeValid(const abcitcstar::Edge &edge) const;
+            bool couldBeValid(const hbtstar::Edge &edge) const;
 
             /** \brief Returns whether the edge is valid at the given resolution, this function does the actual work of
              * checking states along the edge. */
-            bool isValidAtResolution(const abcitcstar::Edge &edge, std::size_t numChecks) const;
+            bool isValidAtResolution(const hbtstar::Edge &edge, std::size_t numChecks) const;
 
             /** \brief Returns whether the cost is better than the other. */
             bool isBetter(const ompl::base::Cost &lhs, const ompl::base::Cost &rhs) const;
@@ -389,7 +389,7 @@ namespace ompl
             void expandGoalVerticesIntoReverseQueue();
 
             /** \brief The sampling-based approximation of the state space. */
-            abcitcstar::RandomGeometricGraph graph_;
+            hbtstar::RandomGeometricGraph graph_;
 
             /** \brief The number of states added when the approximation is updated. */
             unsigned int batchSize_{199u};
@@ -397,7 +397,7 @@ namespace ompl
             // Actual pre-solution batch; unchanged while a partial batch is resumed.
             unsigned int searchBatchSize_{0u};
 
-            /** \brief Whether to use a adaptive batch size RGG. If false, ABCITC* uses an static batchsize. */
+            /** \brief Whether to use a adaptive batch size RGG. If false, HBT* uses an static batchsize. */
             bool useAdaptiveBatchSize_{true};
 
             /** \brief Max area of the sampled ellipse */
@@ -447,16 +447,16 @@ namespace ompl
             ompl::base::State *detectionState_;
 
             /** \brief The roots of the forward search tree (forest). */
-            std::vector<std::shared_ptr<abcitcstar::Vertex>> startVertices_;
+            std::vector<std::shared_ptr<hbtstar::Vertex>> startVertices_;
 
             /** \brief The roots of the reverse search tree (forest). */
-            std::vector<std::shared_ptr<abcitcstar::Vertex>> goalVertices_;
+            std::vector<std::shared_ptr<hbtstar::Vertex>> goalVertices_;
 
             /** \brief The forward search queue. */
-            std::unique_ptr<abcitcstar::ForwardQueue> forwardQueue_;
+            std::unique_ptr<hbtstar::ForwardQueue> forwardQueue_;
 
             /** \brief The reverse search queue. */
-            std::unique_ptr<abcitcstar::ReverseQueue> reverseQueue_;
+            std::unique_ptr<hbtstar::ReverseQueue> reverseQueue_;
 
             /** \brief The current iteration. */
             std::size_t iteration_{0u};
@@ -512,11 +512,11 @@ namespace ompl
 {
     namespace geometric
     {
-        /** ABCITC* connects two trees before optimizing the path. */
-        class ABCITCstar : public ABCITCSearch
+        /** HBT* connects two trees before optimizing the path. */
+        class HBTstar : public HBTSearch
         {
         public:
-            explicit ABCITCstar(const base::SpaceInformationPtr &spaceInfo);
+            explicit HBTstar(const base::SpaceInformationPtr &spaceInfo);
             base::PlannerStatus solve(const base::PlannerTerminationCondition &terminationCondition) override;
             void clear() override;
             void clearQuery() override;
@@ -540,21 +540,21 @@ namespace ompl
             std::size_t getConnectionScoutReusedForwardStates() const { return scoutReusedForward_; }
             std::size_t getConnectionScoutReusedReverseStates() const { return scoutReusedReverse_; }
             /** Graph diagnostics; inspect only while solve is stopped. */
-            std::vector<std::shared_ptr<abcitcstar::State>> getGraphStates() const { return graph_.getStates(); }
+            std::vector<std::shared_ptr<hbtstar::State>> getGraphStates() const { return graph_.getStates(); }
             /** Visualization mode: one extension per solve, retaining both trees.
              * The scouting budget counts planning time, excluding time between frames. */
             void setConnectionScoutSingleStep(bool value) { connectionScoutSingleStep_=value; }
             bool isConnectionScoutActive() const { return connectionScoutState_ && !connectionScoutsAttempted_; }
-            const std::vector<abcitcstar::Edge> &getConnectionScoutForwardTree() const { return scoutForwardEdges_; }
-            const std::vector<abcitcstar::Edge> &getConnectionScoutReverseTree() const { return scoutReverseEdges_; }
-            abcitcstar::Edge getConnectionScoutLastEdge() const { return scoutLastEdge_; }
+            const std::vector<hbtstar::Edge> &getConnectionScoutForwardTree() const { return scoutForwardEdges_; }
+            const std::vector<hbtstar::Edge> &getConnectionScoutReverseTree() const { return scoutReverseEdges_; }
+            hbtstar::Edge getConnectionScoutLastEdge() const { return scoutLastEdge_; }
             bool getConnectionScoutLastEdgeValid() const { return scoutLastEdgeValid_; }
         private:
             struct ConnectionScoutState;
             std::shared_ptr<ConnectionScoutState> connectionScoutState_;
             bool connectionScoutSingleStep_{false}, scoutLastEdgeValid_{false};
-            std::vector<abcitcstar::Edge> scoutForwardEdges_, scoutReverseEdges_;
-            abcitcstar::Edge scoutLastEdge_;
+            std::vector<hbtstar::Edge> scoutForwardEdges_, scoutReverseEdges_;
+            hbtstar::Edge scoutLastEdge_;
             bool connectionScouts_{true}, connectionScoutsAttempted_{false};
             bool connectionScoutReuse_{true};
             unsigned int connectionScoutReuseLimit_{64};  // Non-root states per tree.

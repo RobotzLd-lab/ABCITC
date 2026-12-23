@@ -34,8 +34,8 @@
 
 // Authors: Marlin Strub, Liding Zhang, Xu Liang
 
-#ifndef OMPL_GEOMETRIC_PLANNERS_INFORMEDTREES_ABCITCSTAR_VERTEX_
-#define OMPL_GEOMETRIC_PLANNERS_INFORMEDTREES_ABCITCSTAR_VERTEX_
+#ifndef OMPL_GEOMETRIC_PLANNERS_INFORMEDTREES_HBTSTAR_VERTEX_
+#define OMPL_GEOMETRIC_PLANNERS_INFORMEDTREES_HBTSTAR_VERTEX_
 
 #include <memory>
 #include <vector>
@@ -51,9 +51,9 @@ namespace ompl
 {
     namespace geometric
     {
-        namespace abcitcstar
+        namespace hbtstar
         {
-            // Forward declare the ABCITC* state class.
+            // Forward declare the HBT* state class.
             class State;
 
             /** \brief The vertex class for both the forward and reverse search. */
@@ -125,7 +125,7 @@ namespace ompl
                 void registerExpansionInReverseSearch(std::size_t tag);
 
                 /** \brief Recursively calls the given function on this vertex and all its children in the tree. */
-                void callOnBranch(const std::function<void(const std::shared_ptr<abcitcstar::State> &)> &function);
+                void callOnBranch(const std::function<void(const std::shared_ptr<hbtstar::State> &)> &function);
 
             private:
                 /** \brief The unique id of this vertex. */
@@ -171,10 +171,10 @@ namespace ompl
                     outgoingReverseQueueLookup_;
             };
 
-        }  // namespace abcitcstar
+        }  // namespace hbtstar
 
     }  // namespace geometric
 
 }  // namespace ompl
 
-#endif  // OMPL_GEOMETRIC_PLANNERS_INFORMEDTREES_ABCITCSTAR_QUEUE_
+#endif  // OMPL_GEOMETRIC_PLANNERS_INFORMEDTREES_HBTSTAR_QUEUE_

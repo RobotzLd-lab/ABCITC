@@ -45,7 +45,7 @@ namespace ompl
 {
     namespace geometric
     {
-        namespace abcitcstar
+        namespace hbtstar
         {
             ReverseQueue::ReverseQueue(const std::shared_ptr<const ompl::base::OptimizationObjective> &objective,
                                        const std::shared_ptr<const ompl::base::StateSpace> &space,
@@ -378,7 +378,7 @@ namespace ompl
                 vertex->outgoingReverseQueueLookup_.clear();
             }
 
-        }  // namespace abcitcstar
+        }  // namespace hbtstar
 
     }  // namespace geometric
 

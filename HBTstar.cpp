@@ -48,21 +48,21 @@
 #include <unordered_set>
 
 using namespace std::string_literals;
-using namespace ompl::geometric::abcitcstar;
+using namespace ompl::geometric::hbtstar;
 
 namespace ompl
 {
     namespace geometric
     {
-        ABCITCSearch::ABCITCSearch(const std::shared_ptr<ompl::base::SpaceInformation> &spaceInfo)
-          : ompl::base::Planner(spaceInfo, "ABCITC*")
+        HBTSearch::HBTSearch(const std::shared_ptr<ompl::base::SpaceInformation> &spaceInfo)
+          : ompl::base::Planner(spaceInfo, "HBT*")
           , graph_(spaceInfo, solutionCost_)
           , detectionState_(spaceInfo->allocState())
           , space_(spaceInfo->getStateSpace())
           , motionValidator_(spaceInfo->getMotionValidator())
           , solutionCost_()
         {
-            // Specify ABCITC*'s planner specs.
+            // Specify HBT*'s planner specs.
             specs_.recognizedGoal = base::GOAL_SAMPLEABLE_REGION;
             specs_.multithreaded = false;
             specs_.approximateSolutions = true;
@@ -72,35 +72,35 @@ namespace ompl
             specs_.canReportIntermediateSolutions = true;
 
             // Register the setting callbacks.
-            abcitcstar::ABCOptions sampling;
+            hbtstar::ABCOptions sampling;
             sampling.successFirst=true;
             sampling.endpointScouts=true;
             sampling.differentialScouts=true;
             sampling.coordinateScouts=true;
             graph_.setABCOptions(sampling);
-            declareParam<bool>("abc_enabled",this,&ABCITCSearch::setABCEnabled,&ABCITCSearch::getABCEnabled,"0,1");
+            declareParam<bool>("abc_enabled",this,&HBTSearch::setABCEnabled,&HBTSearch::getABCEnabled,"0,1");
             // Expose the same controls through MoveIt's ParamSet.
-            declareParam<unsigned int>("batch_size", this, &ABCITCSearch::setBatchSize,
-                                       &ABCITCSearch::getBatchSize, "1:1:10000");
+            declareParam<unsigned int>("batch_size", this, &HBTSearch::setBatchSize,
+                                       &HBTSearch::getBatchSize, "1:1:10000");
             declareParam<std::size_t>("initial_sparse_collision_checks", this,
-                                     &ABCITCSearch::setInitialNumberOfSparseCollisionChecks,
-                                     &ABCITCSearch::getInitialNumberOfSparseCollisionChecks, "1:1:1000");
-            declareParam<bool>("success_first",this,&ABCITCSearch::setSuccessFirst,&ABCITCSearch::getSuccessFirst,"0,1");
-            declareParam<bool>("endpoint_scouts",this,&ABCITCSearch::setEndpointScouts,&ABCITCSearch::getEndpointScouts,"0,1");
-            declareParam<bool>("differential_scouts",this,&ABCITCSearch::setDifferentialScouts,&ABCITCSearch::getDifferentialScouts,"0,1");
-            declareParam<bool>("coordinate_scouts",this,&ABCITCSearch::setCoordinateScouts,&ABCITCSearch::getCoordinateScouts,"0,1");
-            declareParam<bool>("interpolation_scouts",this,&ABCITCSearch::setInterpolationScouts,
-                               &ABCITCSearch::getInterpolationScouts,"0,1");
-            declareParam<bool>("use_k_nearest", this, &ABCITCSearch::setUseKNearest, &ABCITCSearch::getUseKNearest, "0,1");
-            declareParam<bool>("use_adaptive_batchsize", this, &ABCITCSearch::setUseAdaptiveBatchSize,
-                               &ABCITCSearch::getUseAdaptiveBatchSize, "0,1");
-            declareParam<double>("rewire_factor", this, &ABCITCSearch::setRadiusFactor, &ABCITCSearch::getRadiusFactor,
+                                     &HBTSearch::setInitialNumberOfSparseCollisionChecks,
+                                     &HBTSearch::getInitialNumberOfSparseCollisionChecks, "1:1:1000");
+            declareParam<bool>("success_first",this,&HBTSearch::setSuccessFirst,&HBTSearch::getSuccessFirst,"0,1");
+            declareParam<bool>("endpoint_scouts",this,&HBTSearch::setEndpointScouts,&HBTSearch::getEndpointScouts,"0,1");
+            declareParam<bool>("differential_scouts",this,&HBTSearch::setDifferentialScouts,&HBTSearch::getDifferentialScouts,"0,1");
+            declareParam<bool>("coordinate_scouts",this,&HBTSearch::setCoordinateScouts,&HBTSearch::getCoordinateScouts,"0,1");
+            declareParam<bool>("interpolation_scouts",this,&HBTSearch::setInterpolationScouts,
+                               &HBTSearch::getInterpolationScouts,"0,1");
+            declareParam<bool>("use_k_nearest", this, &HBTSearch::setUseKNearest, &HBTSearch::getUseKNearest, "0,1");
+            declareParam<bool>("use_adaptive_batchsize", this, &HBTSearch::setUseAdaptiveBatchSize,
+                               &HBTSearch::getUseAdaptiveBatchSize, "0,1");
+            declareParam<double>("rewire_factor", this, &HBTSearch::setRadiusFactor, &HBTSearch::getRadiusFactor,
                                  "1.0:0.01:3.0");
-            declareParam<bool>("use_graph_pruning", this, &ABCITCSearch::enablePruning, &ABCITCSearch::isPruningEnabled, "0,1");
-            declareParam<bool>("find_approximate_solutions", this, &ABCITCSearch::trackApproximateSolutions,
-                               &ABCITCSearch::areApproximateSolutionsTracked, "0,1");
-            declareParam<unsigned int>("set_max_num_goals", this, &ABCITCSearch::setMaxNumberOfGoals,
-                                       &ABCITCSearch::getMaxNumberOfGoals, "1:1:1000");
+            declareParam<bool>("use_graph_pruning", this, &HBTSearch::enablePruning, &HBTSearch::isPruningEnabled, "0,1");
+            declareParam<bool>("find_approximate_solutions", this, &HBTSearch::trackApproximateSolutions,
+                               &HBTSearch::areApproximateSolutionsTracked, "0,1");
+            declareParam<unsigned int>("set_max_num_goals", this, &HBTSearch::setMaxNumberOfGoals,
+                                       &HBTSearch::getMaxNumberOfGoals, "1:1:1000");
 
             // Register the progress properties.
             addPlannerProgressProperty("iterations INTEGER", [this]() { return std::to_string(iteration_); });
@@ -113,12 +113,12 @@ namespace ompl
                                        [this]() { return std::to_string(graph_.getNumberOfNearestNeighborCalls()); });
         }
 
-        ABCITCSearch::~ABCITCSearch()
+        HBTSearch::~HBTSearch()
         {
             spaceInfo_->freeState(detectionState_);
         }
 
-        void ABCITCSearch::setup()
+        void HBTSearch::setup()
         {
             // Call the base class setup.
             Planner::setup();
@@ -141,7 +141,7 @@ namespace ompl
                     // If we were given a goal, make sure its of appropriate type.
                     if (!(problem_->getGoal()->hasType(ompl::base::GOAL_SAMPLEABLE_REGION)))
                     {
-                        OMPL_ERROR("ABCITC* is currently only implemented for goals that can be cast to "
+                        OMPL_ERROR("HBT* is currently only implemented for goals that can be cast to "
                                    "ompl::base::GOAL_SAMPLEABLE_REGION.");
                         setup_ = false;
                         return;
@@ -162,15 +162,15 @@ namespace ompl
                 approximateSolutionCostToGoal_ = objective_->infiniteCost();
 
                 // Instantiate the queues.
-                forwardQueue_ = std::make_unique<abcitcstar::ForwardQueue>(objective_, space_);
+                forwardQueue_ = std::make_unique<hbtstar::ForwardQueue>(objective_, space_);
                 if (isMultiqueryEnabled_)
                 {
-                    reverseQueue_ = std::make_unique<abcitcstar::ReverseQueue>(objective_, space_,
+                    reverseQueue_ = std::make_unique<hbtstar::ReverseQueue>(objective_, space_,
                                                                             std::isfinite(suboptimalityFactor_));
                 }
                 else
                 {
-                    reverseQueue_ = std::make_unique<abcitcstar::ReverseQueue>(objective_, space_, true);
+                    reverseQueue_ = std::make_unique<hbtstar::ReverseQueue>(objective_, space_, true);
                 }
 
                 // Setup the graph with the problem information.
@@ -199,7 +199,7 @@ namespace ompl
             }
         }
 
-        ompl::base::PlannerStatus ABCITCSearch::solve(const ompl::base::PlannerTerminationCondition &terminationCondition)
+        ompl::base::PlannerStatus HBTSearch::solve(const ompl::base::PlannerTerminationCondition &terminationCondition)
         {
             // Check that the planner and state space are setup.
             auto status = ensureSetup();
@@ -249,7 +249,7 @@ namespace ompl
             return status;
         }
 
-        void ABCITCSearch::clear()
+        void HBTSearch::clear()
         {
             if (forwardQueue_)
             {
@@ -286,7 +286,7 @@ namespace ompl
             setup_ = false;
         }
 
-        void ABCITCSearch::clearQuery()
+        void HBTSearch::clearQuery()
         {
             if (setup_)
             {
@@ -322,39 +322,39 @@ namespace ompl
             }
         }
 
-        ompl::base::Cost ABCITCSearch::bestCost() const
+        ompl::base::Cost HBTSearch::bestCost() const
         {
             return solutionCost_;
         }
 
-        void ABCITCSearch::setBatchSize(unsigned int numSamples)
+        void HBTSearch::setBatchSize(unsigned int numSamples)
         {
             batchSize_ = numSamples;
         }
 
-        unsigned int ABCITCSearch::getBatchSize() const
+        unsigned int HBTSearch::getBatchSize() const
         {
             return batchSize_;
         }
 
-        void ABCITCSearch::setInitialNumberOfSparseCollisionChecks(std::size_t numChecks)
+        void HBTSearch::setInitialNumberOfSparseCollisionChecks(std::size_t numChecks)
         {
             initialNumSparseCollisionChecks_ = numChecks;
             numSparseCollisionChecksCurrentLevel_ = numChecks;
             numSparseCollisionChecksPreviousLevel_ = 0u;
         }
 
-        void ABCITCSearch::setRadiusFactor(double factor)
+        void HBTSearch::setRadiusFactor(double factor)
         {
             graph_.setRadiusFactor(factor);
         }
 
-        double ABCITCSearch::getRadiusFactor() const
+        double HBTSearch::getRadiusFactor() const
         {
             return graph_.getRadiusFactor();
         }
 
-        void ABCITCSearch::adjustRadiusFactor()
+        void HBTSearch::adjustRadiusFactor()
         {
             if (std::isinf(solutionCost_.value()))
             {
@@ -385,105 +385,105 @@ namespace ompl
             return graph_.setRadiusFactor(rewireFactor);
         }
 
-        void ABCITCSearch::setSuboptimalityFactor(double factor)
+        void HBTSearch::setSuboptimalityFactor(double factor)
         {
             suboptimalityFactor_ = factor;
         }
 
-        void ABCITCSearch::enableMultiquery(bool multiquery)
+        void HBTSearch::enableMultiquery(bool multiquery)
         {
             isMultiqueryEnabled_ = multiquery;
             graph_.enableMultiquery(multiquery);
         };
 
-        bool ABCITCSearch::isMultiqueryEnabled() const
+        bool HBTSearch::isMultiqueryEnabled() const
         {
             return isMultiqueryEnabled_;
         };
 
-        void ABCITCSearch::setStartGoalPruningThreshold(unsigned int threshold)
+        void HBTSearch::setStartGoalPruningThreshold(unsigned int threshold)
         {
             graph_.setEffortThreshold(threshold);
         }
 
-        unsigned int ABCITCSearch::getStartGoalPruningThreshold() const
+        unsigned int HBTSearch::getStartGoalPruningThreshold() const
         {
             return graph_.getEffortThreshold();
         }
 
-        void ABCITCSearch::enablePruning(bool enable)
+        void HBTSearch::enablePruning(bool enable)
         {
             graph_.enablePruning(enable);
         }
 
-        bool ABCITCSearch::isPruningEnabled() const
+        bool HBTSearch::isPruningEnabled() const
         {
             return graph_.isPruningEnabled();
         }
 
-        void ABCITCSearch::trackApproximateSolutions(bool track)
+        void HBTSearch::trackApproximateSolutions(bool track)
         {
             trackApproximateSolutions_ = track;
         }
 
-        bool ABCITCSearch::areApproximateSolutionsTracked() const
+        bool HBTSearch::areApproximateSolutionsTracked() const
         {
             return trackApproximateSolutions_;
         }
 
-        void ABCITCSearch::setUseKNearest(bool useKNearest)
+        void HBTSearch::setUseKNearest(bool useKNearest)
         {
             graph_.setUseKNearest(useKNearest);
         }
 
-        bool ABCITCSearch::getUseKNearest() const
+        bool HBTSearch::getUseKNearest() const
         {
             return graph_.getUseKNearest();
         }
 
-        void ABCITCSearch::setUseAdaptiveBatchSize(bool useAdaptiveBatchSize)
+        void HBTSearch::setUseAdaptiveBatchSize(bool useAdaptiveBatchSize)
         {
             useAdaptiveBatchSize_ = useAdaptiveBatchSize;
         }
 
-        bool ABCITCSearch::getUseAdaptiveBatchSize() const
+        bool HBTSearch::getUseAdaptiveBatchSize() const
         {
             return useAdaptiveBatchSize_;
         }
 
-        void ABCITCSearch::setMaxNumberOfGoals(unsigned int numberOfGoals)
+        void HBTSearch::setMaxNumberOfGoals(unsigned int numberOfGoals)
         {
             graph_.setMaxNumberOfGoals(numberOfGoals);
         }
 
-        unsigned int ABCITCSearch::getMaxNumberOfGoals() const
+        unsigned int HBTSearch::getMaxNumberOfGoals() const
         {
             return graph_.getMaxNumberOfGoals();
         }
 
-        bool ABCITCSearch::isForwardQueueEmpty() const
+        bool HBTSearch::isForwardQueueEmpty() const
         {
             assert(forwardQueue_);
             return forwardQueue_->empty();
         }
 
-        bool ABCITCSearch::isReverseQueueEmpty() const
+        bool HBTSearch::isReverseQueueEmpty() const
         {
             assert(reverseQueue_);
             return reverseQueue_->empty();
         }
 
-        std::vector<Edge> ABCITCSearch::getForwardQueue() const
+        std::vector<Edge> HBTSearch::getForwardQueue() const
         {
             return forwardQueue_->getEdges();
         }
 
-        std::vector<Edge> ABCITCSearch::getReverseQueue() const
+        std::vector<Edge> HBTSearch::getReverseQueue() const
         {
             return reverseQueue_->getEdges();
         }
 
-        std::vector<Edge> ABCITCSearch::getReverseTree() const
+        std::vector<Edge> HBTSearch::getReverseTree() const
         {
             // Prepare the return value.
             std::vector<Edge> edges;
@@ -512,7 +512,7 @@ namespace ompl
             return edges;
         }
 
-        Edge ABCITCSearch::getNextForwardEdge() const
+        Edge HBTSearch::getNextForwardEdge() const
         {
             assert(forwardQueue_);
             if (forwardQueue_->empty())
@@ -522,7 +522,7 @@ namespace ompl
             return forwardQueue_->peek(suboptimalityFactor_);
         }
 
-        Edge ABCITCSearch::getNextReverseEdge() const
+        Edge HBTSearch::getNextReverseEdge() const
         {
             assert(reverseQueue_);
             if (reverseQueue_->empty())
@@ -532,7 +532,7 @@ namespace ompl
             return reverseQueue_->peek();
         }
 
-        void ABCITCSearch::getPlannerData(base::PlannerData &data) const
+        void HBTSearch::getPlannerData(base::PlannerData &data) const
         {
             // Get the base class data.
             Planner::getPlannerData(data);
@@ -555,12 +555,12 @@ namespace ompl
             }
         }
 
-        void ABCITCSearch::setLocalSeed(std::uint_fast32_t localSeed)
+        void HBTSearch::setLocalSeed(std::uint_fast32_t localSeed)
         {
             graph_.setLocalSeed(localSeed);
         }
 
-        void ABCITCSearch::iterate(const ompl::base::PlannerTerminationCondition &terminationCondition)
+        void HBTSearch::iterate(const ompl::base::PlannerTerminationCondition &terminationCondition)
         {
             // If we are in a multiquery setting, we do not want to search the approximation
             // only consisting of start/goals, since this completely ignores the computational effort we have already
@@ -591,7 +591,7 @@ namespace ompl
             ++iteration_;
         }
 
-        void ABCITCSearch::iterateForwardSearch()
+        void HBTSearch::iterateForwardSearch()
         {
             // Ensure the forward queue is not empty.
             assert(!forwardQueue_->empty());
@@ -702,7 +702,7 @@ namespace ompl
             }
         }
 
-        void ABCITCSearch::iterateReverseSearch()
+        void HBTSearch::iterateReverseSearch()
         {
             // Ensure the reverse queue is not empty.
             assert(!reverseQueue_->empty());
@@ -826,7 +826,7 @@ namespace ompl
             }
         }
 
-        void ABCITCSearch::improveApproximation(const ompl::base::PlannerTerminationCondition &terminationCondition)
+        void HBTSearch::improveApproximation(const ompl::base::PlannerTerminationCondition &terminationCondition)
         {
             // Update once for a new incumbent, outside the per-edge search loop.
             if (useAdaptiveBatchSize_ && objective_->isFinite(solutionCost_) &&
@@ -834,7 +834,7 @@ namespace ompl
             {
                 lastsolutionCost_ = solutionCost_;
                 const double lowerBound = graph_.minPossibleCost().value();
-                setBatchSize(abcitcstar::adaptiveBatchSize(solutionCost_.value(), lowerBound, batchSize_,
+                setBatchSize(hbtstar::adaptiveBatchSize(solutionCost_.value(), lowerBound, batchSize_,
                                                           S_max_initial_, maxSamples_, minSamples_,
                                                           spaceInfo_->getStateDimension()));
             }
@@ -862,7 +862,7 @@ namespace ompl
             }
         }
 
-        ompl::base::PlannerStatus::StatusType ABCITCSearch::ensureSetup()
+        ompl::base::PlannerStatus::StatusType HBTSearch::ensureSetup()
         {
             // Call the base planners validity check. This checks if the
             // planner is setup if not then it calls setup().
@@ -886,7 +886,7 @@ namespace ompl
         }
 
         ompl::base::PlannerStatus::StatusType
-        ABCITCSearch::ensureStartAndGoalStates(const ompl::base::PlannerTerminationCondition &terminationCondition)
+        HBTSearch::ensureStartAndGoalStates(const ompl::base::PlannerTerminationCondition &terminationCondition)
         {
             // If the graph currently does not have a start state, try to get one.
             if (!graph_.hasStartState())
@@ -918,7 +918,7 @@ namespace ompl
             return ompl::base::PlannerStatus::StatusType::UNKNOWN;
         }
 
-        void ABCITCSearch::finalPathOptimize(std::vector<std::shared_ptr<State>> &states)
+        void HBTSearch::finalPathOptimize(std::vector<std::shared_ptr<State>> &states)
         {
             size_t start = 0;
             while (start < states.size() - 1)
@@ -939,7 +939,7 @@ namespace ompl
         }
 
         std::shared_ptr<ompl::geometric::PathGeometric>
-        ABCITCSearch::getPathToState(const std::shared_ptr<abcitcstar::State> &state)
+        HBTSearch::getPathToState(const std::shared_ptr<hbtstar::State> &state)
         {
             // Allocate a vector for states. The append function of the path inserts states in front of an
             // std::vector, which is not very efficient. I'll rather iterate over the vector in reverse.
@@ -956,7 +956,7 @@ namespace ompl
             states.emplace_back(current);
             // Optimize the final path
             // finalPathOptimize(states);
-            // std::cout<<"ABCITC* states.size(): "<< states.size()<<std::endl;
+            // std::cout<<"HBT* states.size(): "<< states.size()<<std::endl;
 
             // Append all states to the path in correct order (starting from the start).
             auto path = std::make_shared<ompl::geometric::PathGeometric>(spaceInfo_);
@@ -970,7 +970,7 @@ namespace ompl
             return path;
         }
 
-        bool ABCITCSearch::continueSolving(const ompl::base::PlannerTerminationCondition &terminationCondition) const
+        bool HBTSearch::continueSolving(const ompl::base::PlannerTerminationCondition &terminationCondition) const
         {
             // We stop solving the problem if:
             //   - The termination condition is satisfied; or
@@ -983,7 +983,7 @@ namespace ompl
                       !pis_.haveMoreGoalStates()));
         }
 
-        unsigned int ABCITCSearch::getForwardEffort() const
+        unsigned int HBTSearch::getForwardEffort() const
         {
             if (forwardQueue_->size() != 0u)
             {
@@ -996,7 +996,7 @@ namespace ompl
             return std::numeric_limits<unsigned int>::infinity();
         }
 
-        bool ABCITCSearch::continueReverseSearch() const
+        bool HBTSearch::continueReverseSearch() const
         {
             // Never continue the reverse search if the reverse or forward queues are empty. There's nothing to continue
             // in the reverse search, if the reverse queue is empty. There's nothing to continue in the forward search,
@@ -1064,7 +1064,7 @@ namespace ompl
             return !(condition1 || condition2 || condition3);
         }
 
-        bool ABCITCSearch::continueForwardSearch() const
+        bool HBTSearch::continueForwardSearch() const
         {
             // Never continue to forward search if the forward queue is empty.
             if (forwardQueue_->empty())
@@ -1077,7 +1077,7 @@ namespace ompl
             return isBetter(forwardQueue_->getLowerBoundOnOptimalSolutionCost(), solutionCost_);
         }
 
-        void ABCITCSearch::updateExactSolution()
+        void HBTSearch::updateExactSolution()
         {
             for (const auto &goal : graph_.getGoalStates())
             {
@@ -1088,7 +1088,7 @@ namespace ompl
             }
         }
 
-        ompl::base::PlannerStatus::StatusType ABCITCSearch::updateSolution()
+        ompl::base::PlannerStatus::StatusType HBTSearch::updateSolution()
         {
             updateExactSolution();
             if (objective_->isFinite(solutionCost_))
@@ -1106,7 +1106,7 @@ namespace ompl
             }
         }
 
-        void ABCITCSearch::restartReverseSearch()
+        void HBTSearch::restartReverseSearch()
         {
             reverseQueue_->clear();
 
@@ -1132,16 +1132,16 @@ namespace ompl
             ++reverseSearchTag_;
         }
 
-        void ABCITCSearch::updateApproximateSolution()
+        void HBTSearch::updateApproximateSolution()
         {
             for (const auto &start : graph_.getStartStates())
             {
                 start->asForwardVertex()->callOnBranch(
-                    [this](const std::shared_ptr<abcitcstar::State> &state) -> void { updateApproximateSolution(state); });
+                    [this](const std::shared_ptr<hbtstar::State> &state) -> void { updateApproximateSolution(state); });
             }
         }
 
-        void ABCITCSearch::updateCurrentCostToCome(const std::shared_ptr<abcitcstar::State> &state)
+        void HBTSearch::updateCurrentCostToCome(const std::shared_ptr<hbtstar::State> &state)
         {
             // There is no updating to do if the state is a start.
             if (graph_.isStart(state))
@@ -1162,7 +1162,7 @@ namespace ompl
                                                 forwardVertex->getEdgeCost()));
         }
 
-        void ABCITCSearch::updateExactSolution(const std::shared_ptr<abcitcstar::State> &goal)
+        void HBTSearch::updateExactSolution(const std::shared_ptr<hbtstar::State> &goal)
         {
             // We update the current goal if
             //   1. The new goal has a better cost to come than the old goal
@@ -1218,7 +1218,7 @@ namespace ompl
             }
         }
 
-        void ABCITCSearch::updateApproximateSolution(const std::shared_ptr<abcitcstar::State> &state)
+        void HBTSearch::updateApproximateSolution(const std::shared_ptr<hbtstar::State> &state)
         {
             assert(trackApproximateSolutions_);
             if ((state->hasForwardVertex() || graph_.isStart(state)) && !graph_.isGoal(state))
@@ -1243,7 +1243,7 @@ namespace ompl
             }
         }
 
-        ompl::base::Cost ABCITCSearch::computeCostToGoToGoal(const std::shared_ptr<abcitcstar::State> &state) const
+        ompl::base::Cost HBTSearch::computeCostToGoToGoal(const std::shared_ptr<hbtstar::State> &state) const
         {
             auto bestCost = objective_->infiniteCost();
             for (const auto &goal : graph_.getGoalStates())
@@ -1253,7 +1253,7 @@ namespace ompl
             return bestCost;
         }
 
-        void ABCITCSearch::informAboutNewSolution() const
+        void HBTSearch::informAboutNewSolution() const
         {
             OMPL_INFORM("\033[32m%s (%u iterations): Found a new exact solution of cost %.4f. Sampled a total of %u states, %u "
                         "of which were valid samples (%.1f \%). Processed %u edges, %u of which were collision checked "
@@ -1271,7 +1271,7 @@ namespace ompl
                         countNumVerticesInForwardTree(), countNumVerticesInReverseTree());
         }
 
-        void ABCITCSearch::informAboutPlannerStatus(ompl::base::PlannerStatus::StatusType status) const
+        void HBTSearch::informAboutPlannerStatus(ompl::base::PlannerStatus::StatusType status) const
         {
             switch (status)
             {
@@ -1286,12 +1286,12 @@ namespace ompl
                       // Check if file for COST was created
 
                     if (stat(Afilename_cost_abcitc, &sb4) == 0) {
-                        OMPL_INFORM("File exists and load new COST - ABCITC*");
+                        OMPL_INFORM("File exists and load new COST - HBT*");
                         myFile_cost_abcitc.open("/tmp/result_cost_abcitc.csv", std::ios::out | std::ios::app | std::ios::binary);
                         myFile_cost_abcitc << solutionCost_.value() << ",";
                     }
                     else {
-                        OMPL_INFORM("File does not exisit ->create new file - ABCITC*");
+                        OMPL_INFORM("File does not exisit ->create new file - HBT*");
                         myFile_cost_abcitc.open("/tmp/result_cost_abcitc.csv");
                         myFile_cost_abcitc << solutionCost_.value() << ",";
                     }
@@ -1337,21 +1337,21 @@ namespace ompl
             }
         }
 
-        unsigned int ABCITCSearch::countNumVerticesInForwardTree() const
+        unsigned int HBTSearch::countNumVerticesInForwardTree() const
         {
             const auto states = graph_.getStates();
             return std::count_if(states.cbegin(), states.cend(),
                                  [](const auto &state) { return state->hasForwardVertex(); });
         }
 
-        unsigned int ABCITCSearch::countNumVerticesInReverseTree() const
+        unsigned int HBTSearch::countNumVerticesInReverseTree() const
         {
             const auto states = graph_.getStates();
             return std::count_if(states.cbegin(), states.cend(),
                                  [](const auto &state) { return state->hasReverseVertex(); });
         }
 
-        bool ABCITCSearch::couldImproveForwardPath(const Edge &edge) const
+        bool HBTSearch::couldImproveForwardPath(const Edge &edge) const
         {
             // If we currently don't have a solution, the anwer is yes.
             if (!objective_->isFinite(solutionCost_))
@@ -1376,7 +1376,7 @@ namespace ompl
             }
         }
 
-        bool ABCITCSearch::couldImproveForwardTree(const Edge &edge) const
+        bool HBTSearch::couldImproveForwardTree(const Edge &edge) const
         {
             const auto heuristicCostToCome =
                 combine(edge.source->getCurrentCostToCome(),
@@ -1384,7 +1384,7 @@ namespace ompl
             return isBetter(heuristicCostToCome, edge.target->getCurrentCostToCome());
         }
 
-        bool ABCITCSearch::doesImproveForwardPath(const Edge &edge, const ompl::base::Cost &edgeCost) const
+        bool HBTSearch::doesImproveForwardPath(const Edge &edge, const ompl::base::Cost &edgeCost) const
         {
             // If we don't have a solution yet, the answer is imediately true.
             if (!objective_->isFinite(solutionCost_))
@@ -1398,19 +1398,19 @@ namespace ompl
                 solutionCost_);
         }
 
-        bool ABCITCSearch::doesImproveForwardTree(const Edge &edge, const ompl::base::Cost &edgeCost) const
+        bool HBTSearch::doesImproveForwardTree(const Edge &edge, const ompl::base::Cost &edgeCost) const
         {
             return isBetter(combine(edge.source->getCurrentCostToCome(), edgeCost),
                             edge.target->getCurrentCostToCome());
         }
 
-        ompl::base::Cost ABCITCSearch::estimateCostToTarget(const abcitcstar::Edge &edge) const
+        ompl::base::Cost HBTSearch::estimateCostToTarget(const hbtstar::Edge &edge) const
         {
             return combine(edge.source->getEstimatedCostToGo(),
                            objective_->motionCostBestEstimate(edge.source->raw(), edge.target->raw()));
         }
 
-        unsigned int ABCITCSearch::estimateEffortToTarget(const abcitcstar::Edge &edge) const
+        unsigned int HBTSearch::estimateEffortToTarget(const hbtstar::Edge &edge) const
         {
             // if we previously validated (=whitelisted) an edge, the effort to
             // check is zero
@@ -1432,7 +1432,7 @@ namespace ompl
             return edge.source->getEstimatedEffortToGo() + checksToCome;
         }
 
-        bool ABCITCSearch::isValid(const Edge &edge) const
+        bool HBTSearch::isValid(const Edge &edge) const
         {
             // The number of checks required to determine whether the edge is valid is the valid segment count minus one
             // because we know that the source and target states are valid.
@@ -1441,12 +1441,12 @@ namespace ompl
             return isValidAtResolution(edge, numChecks);
         }
 
-        bool ABCITCSearch::couldBeValid(const Edge &edge) const
+        bool HBTSearch::couldBeValid(const Edge &edge) const
         {
             return isValidAtResolution(edge, numSparseCollisionChecksCurrentLevel_);
         }
 
-        bool ABCITCSearch::isValidAtResolution(const Edge &edge, std::size_t numChecks) const
+        bool HBTSearch::isValidAtResolution(const Edge &edge, std::size_t numChecks) const
         {
             // Check if the edge is whitelisted.
             if (edge.source->isWhitelisted(edge.target))
@@ -1573,17 +1573,17 @@ namespace ompl
             return true;
         }
 
-        bool ABCITCSearch::isBetter(const ompl::base::Cost &lhs, const ompl::base::Cost &rhs) const
+        bool HBTSearch::isBetter(const ompl::base::Cost &lhs, const ompl::base::Cost &rhs) const
         {
             return objective_->isCostBetterThan(lhs, rhs);
         }
 
-        ompl::base::Cost ABCITCSearch::combine(const ompl::base::Cost &lhs, const ompl::base::Cost &rhs) const
+        ompl::base::Cost HBTSearch::combine(const ompl::base::Cost &lhs, const ompl::base::Cost &rhs) const
         {
             return objective_->combineCosts(lhs, rhs);
         }
 
-        void ABCITCSearch::expandStartVerticesIntoForwardQueue()
+        void HBTSearch::expandStartVerticesIntoForwardQueue()
         {
             for (auto &vertex : startVertices_)
             {
@@ -1591,7 +1591,7 @@ namespace ompl
             }
         }
 
-        void ABCITCSearch::expandGoalVerticesIntoReverseQueue()
+        void HBTSearch::expandGoalVerticesIntoReverseQueue()
         {
             for (auto &vertex : goalVertices_)
             {
@@ -1599,12 +1599,12 @@ namespace ompl
             }
         }
 
-        bool ABCITCSearch::isClosed(const std::shared_ptr<Vertex> &vertex) const
+        bool HBTSearch::isClosed(const std::shared_ptr<Vertex> &vertex) const
         {
             return vertex->getExpandTag() == reverseSearchTag_;
         }
 
-        bool ABCITCSearch::isInForwardTree(const Edge &edge) const
+        bool HBTSearch::isInForwardTree(const Edge &edge) const
         {
             if (!edge.source->hasForwardVertex() || !edge.target->hasForwardVertex())
             {
@@ -1614,7 +1614,7 @@ namespace ompl
             return edge.target->asForwardVertex()->isParent(edge.source->asForwardVertex());
         }
 
-        bool ABCITCSearch::isInReverseTree(const Edge &edge) const
+        bool HBTSearch::isInReverseTree(const Edge &edge) const
         {
             if (!edge.source->hasReverseVertex() || !edge.target->hasReverseVertex())
             {
@@ -1624,7 +1624,7 @@ namespace ompl
             return edge.target->asReverseVertex()->isParent(edge.source->asReverseVertex());
         }
 
-        bool ABCITCSearch::doesImproveReversePath(const Edge &edge) const
+        bool HBTSearch::doesImproveReversePath(const Edge &edge) const
         {
             // If there is no reverse path the answer is ja.
             if (!objective_->isFinite(reverseCost_))
@@ -1641,13 +1641,13 @@ namespace ompl
             return isBetter(heuristicPathCost, reverseCost_);
         }
 
-        bool ABCITCSearch::doesImproveReverseTree(const Edge &edge, const ompl::base::Cost &admissibleEdgeCost) const
+        bool HBTSearch::doesImproveReverseTree(const Edge &edge, const ompl::base::Cost &admissibleEdgeCost) const
         {
             return isBetter(combine(edge.source->getAdmissibleCostToGo(), admissibleEdgeCost),
                             edge.target->getAdmissibleCostToGo());
         }
 
-        std::vector<Edge> ABCITCSearch::expandUnlessGoal(const std::shared_ptr<State> &state) const
+        std::vector<Edge> HBTSearch::expandUnlessGoal(const std::shared_ptr<State> &state) const
         {
             if (graph_.isGoal(state))
             {
@@ -1657,7 +1657,7 @@ namespace ompl
             return expand(state);
         }
 
-        std::vector<Edge> ABCITCSearch::expand(const std::shared_ptr<State> &state) const
+        std::vector<Edge> HBTSearch::expand(const std::shared_ptr<State> &state) const
         {
             // Only states associated with a vertex in either of the trees should be expanded.
             assert(state->hasForwardVertex() || state->hasReverseVertex());
@@ -1764,7 +1764,7 @@ namespace ompl
 {
     namespace geometric
     {
-        struct ABCITCstar::ConnectionScoutState
+        struct HBTstar::ConnectionScoutState
         {
             struct Node
             {
@@ -1784,22 +1784,22 @@ namespace ompl
             double elapsed{0.};
         };
 
-        ABCITCstar::ABCITCstar(const base::SpaceInformationPtr &spaceInfo) : ABCITCSearch(spaceInfo)
+        HBTstar::HBTstar(const base::SpaceInformationPtr &spaceInfo) : HBTSearch(spaceInfo)
         {
-            setName("ABCITC*");
-            declareParam<bool>("connection_scouts",this,&ABCITCstar::setConnectionScouts,
-                               &ABCITCstar::getConnectionScouts,"0,1");
-            declareParam<double>("connection_scout_time",this,&ABCITCstar::setConnectionScoutTime,
-                                 &ABCITCstar::getConnectionScoutTime,"0.:0.1:100.");
-            declareParam<double>("connection_scout_range",this,&ABCITCstar::setConnectionScoutRange,
-                                 &ABCITCstar::getConnectionScoutRange,"0.001:0.001:1.");
-            declareParam<bool>("connection_scout_reuse",this,&ABCITCstar::setConnectionScoutReuse,
-                               &ABCITCstar::getConnectionScoutReuse,"0,1");
-            declareParam<unsigned int>("connection_scout_reuse_limit",this,&ABCITCstar::setConnectionScoutReuseLimit,
-                                       &ABCITCstar::getConnectionScoutReuseLimit,"0:1:10000");
+            setName("HBT*");
+            declareParam<bool>("connection_scouts",this,&HBTstar::setConnectionScouts,
+                               &HBTstar::getConnectionScouts,"0,1");
+            declareParam<double>("connection_scout_time",this,&HBTstar::setConnectionScoutTime,
+                                 &HBTstar::getConnectionScoutTime,"0.:0.1:100.");
+            declareParam<double>("connection_scout_range",this,&HBTstar::setConnectionScoutRange,
+                                 &HBTstar::getConnectionScoutRange,"0.001:0.001:1.");
+            declareParam<bool>("connection_scout_reuse",this,&HBTstar::setConnectionScoutReuse,
+                               &HBTstar::getConnectionScoutReuse,"0,1");
+            declareParam<unsigned int>("connection_scout_reuse_limit",this,&HBTstar::setConnectionScoutReuseLimit,
+                                       &HBTstar::getConnectionScoutReuseLimit,"0:1:10000");
         }
 
-        base::PlannerStatus ABCITCstar::solve(const base::PlannerTerminationCondition &terminationCondition)
+        base::PlannerStatus HBTstar::solve(const base::PlannerTerminationCondition &terminationCondition)
         {
             auto status = ensureSetup();
             if (status == base::PlannerStatus::ABORT)
@@ -1815,7 +1815,7 @@ namespace ompl
                     return objective_->isFinite(solutionCost_) ? base::PlannerStatus::EXACT_SOLUTION :
                                                                base::PlannerStatus::TIMEOUT;
             }
-            status = ABCITCSearch::solve(terminationCondition);
+            status = HBTSearch::solve(terminationCondition);
             const auto &samplingStats = graph_.getABCStatistics();
             if(connectionScouts_)
                 OMPL_INFORM("%s: HYBRID_AUDIT attempts=%zu extensions=%zu path_states=%zu abc_batches=%zu "
@@ -1825,9 +1825,9 @@ namespace ompl
             return status;
         }
 
-        void ABCITCstar::clear()
+        void HBTstar::clear()
         {
-            ABCITCSearch::clear();
+            HBTSearch::clear();
             connectionScoutState_.reset();
             scoutForwardEdges_.clear(); scoutReverseEdges_.clear(); scoutLastEdge_ = Edge();
             scoutLastEdgeValid_ = false;
@@ -1836,10 +1836,10 @@ namespace ompl
             scoutReusedForward_ = scoutReusedReverse_ = 0;
         }
 
-        void ABCITCstar::clearQuery()
+        void HBTstar::clearQuery()
         {
             const bool wasSetup = setup_;
-            ABCITCSearch::clearQuery();
+            HBTSearch::clearQuery();
             if (wasSetup)
             {
                 connectionScoutState_.reset();
@@ -1851,21 +1851,21 @@ namespace ompl
             }
         }
 
-        void ABCITCstar::setConnectionScoutTime(double seconds)
+        void HBTstar::setConnectionScoutTime(double seconds)
         {
             if(!std::isfinite(seconds) || seconds<0.)
-                throw ompl::Exception("ABCITC*: connection scout time must be finite and nonnegative");
+                throw ompl::Exception("HBT*: connection scout time must be finite and nonnegative");
             connectionScoutTime_=seconds;
         }
 
-        void ABCITCstar::setConnectionScoutRange(double fraction)
+        void HBTstar::setConnectionScoutRange(double fraction)
         {
             if(!std::isfinite(fraction) || fraction<=0. || fraction>1.)
-                throw ompl::Exception("ABCITC*: connection scout range must be in (0,1]");
+                throw ompl::Exception("HBT*: connection scout range must be in (0,1]");
             connectionScoutRange_=fraction;
         }
 
-        void ABCITCstar::runConnectionScouts(const base::PlannerTerminationCondition &termination)
+        void HBTstar::runConnectionScouts(const base::PlannerTerminationCondition &termination)
         {
             if(connectionScoutTime_<=0.) { connectionScoutsAttempted_=true; return; }
             // Single-step mode uses its explicit work quota instead of consuming
@@ -2027,7 +2027,7 @@ namespace ompl
                         context.elapsed);
         }
 
-        void ABCITCstar::reuseConnectionScoutBranches()
+        void HBTstar::reuseConnectionScoutBranches()
         {
             using Node = ConnectionScoutState::Node;
             if (!connectionScoutReuseLimit_ || !connectionScoutState_ || scoutReusedForward_ || scoutReusedReverse_)

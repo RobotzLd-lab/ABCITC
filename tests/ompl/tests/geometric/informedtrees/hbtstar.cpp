@@ -1,4 +1,4 @@
-#define BOOST_TEST_MODULE "ABCITCstar"
+#define BOOST_TEST_MODULE "HBTstar"
 #include <boost/test/unit_test.hpp>
 #include "ompl/base/ScopedState.h"
 #include "ompl/base/goals/GoalState.h"
@@ -9,13 +9,13 @@
 #include "ompl/base/terminationconditions/IterationTerminationCondition.h"
 #include "ompl/geometric/planners/informedtrees/HBTstar.h"
 #include "ompl/geometric/planners/informedtrees/hbtstar/AdaptiveBatchSize.h"
-namespace ob=ompl::base; namespace og=ompl::geometric; namespace abc=og::abcitcstar;
+namespace ob=ompl::base; namespace og=ompl::geometric; namespace abc=og::hbtstar;
 BOOST_AUTO_TEST_CASE(MoveItCanConfigureSearchBudget)
 {
     auto space=std::make_shared<ob::RealVectorStateSpace>(2);
     ob::RealVectorBounds bounds(2); bounds.setLow(0); bounds.setHigh(1); space->setBounds(bounds);
     auto si=std::make_shared<ob::SpaceInformation>(space);
-    og::ABCITCstar planner(si);
+    og::HBTstar planner(si);
     BOOST_CHECK(planner.params().hasParam("connection_scouts"));
     BOOST_CHECK(planner.params().hasParam("connection_scout_time"));
     BOOST_CHECK(planner.params().hasParam("connection_scout_range"));
@@ -63,7 +63,7 @@ BOOST_AUTO_TEST_CASE(FailedConnectionRetainsBoundedBranchesWithoutFalseStartReac
             const auto x=s->as<ob::RealVectorStateSpace::StateType>()->values[0];
             return x<.43 || x>.57;
         });
-        og::ABCITCstar planner(p.si);
+        og::HBTstar planner(p.si);
         planner.setProblemDefinition(p.problem);
         planner.setConnectionScoutReuse(reuse);
         planner.setConnectionScoutReuseLimit(8);
@@ -154,7 +154,7 @@ BOOST_AUTO_TEST_CASE(ScoutEdgesSurviveNeighborhoodChangesAndCertificatesRemainDi
 }
 BOOST_AUTO_TEST_CASE(CertifiedPathResumeAndReset)
 {
-    Problem p; og::ABCITCstar planner(p.si); planner.setConnectionScouts(false); planner.setProblemDefinition(p.problem);
+    Problem p; og::HBTstar planner(p.si); planner.setConnectionScouts(false); planner.setProblemDefinition(p.problem);
     planner.setUseAdaptiveBatchSize(false); planner.setBatchSize(40); planner.setup(); planner.setLocalSeed(17);
     BOOST_REQUIRE(planner.solve(ob::timedPlannerTerminationCondition(1.0))==ob::PlannerStatus::EXACT_SOLUTION);
     BOOST_REQUIRE(p.problem->getSolutionPath()); BOOST_CHECK(p.problem->getSolutionPath()->check());
@@ -241,7 +241,7 @@ BOOST_AUTO_TEST_CASE(LocalRejectionFallsBackWithinOriginalBudgetAndInformedDomai
 }
 BOOST_AUTO_TEST_CASE(ResumesPartialBatchesFromShortIntervals)
 {
-    Problem p; og::ABCITCstar planner(p.si); planner.setConnectionScouts(false); planner.setProblemDefinition(p.problem);
+    Problem p; og::HBTstar planner(p.si); planner.setConnectionScouts(false); planner.setProblemDefinition(p.problem);
     planner.setUseAdaptiveBatchSize(false); planner.setBatchSize(20); planner.setup(); planner.setLocalSeed(17);
     for(unsigned int frame=0;frame<4000 && planner.getABCStatistics().batches<3;++frame)
     { ob::IterationTerminationCondition step(1); planner.solve(step); }
@@ -283,7 +283,7 @@ BOOST_AUTO_TEST_CASE(CompoundSO2AndQuaternionUseFrameworkGeometry)
 }
 BOOST_AUTO_TEST_CASE(ValidationAndAdaptiveDefault)
 {
-    Problem p; og::ABCITCstar planner(p.si); BOOST_CHECK(planner.getUseAdaptiveBatchSize());
+    Problem p; og::HBTstar planner(p.si); BOOST_CHECK(planner.getUseAdaptiveBatchSize());
     abc::ABCOptions o; o.epsilon=0; BOOST_CHECK_THROW(planner.setABCOptions(o),ompl::Exception);
     o=abc::ABCOptions{};o.radius=std::numeric_limits<double>::quiet_NaN();BOOST_CHECK_THROW(o.validate(),ompl::Exception);
     o=abc::ABCOptions{};o.regionCap=0;BOOST_CHECK_THROW(o.validate(),ompl::Exception);
@@ -395,7 +395,7 @@ BOOST_AUTO_TEST_CASE(SuccessFirstCapsRejectedProposalsAndRestoresPostSolutionBud
 
 BOOST_AUTO_TEST_CASE(SuccessFirstSmallBatchesResumeAndReset)
 {
-    Problem p; og::ABCITCstar planner(p.si); planner.setConnectionScouts(false);
+    Problem p; og::HBTstar planner(p.si); planner.setConnectionScouts(false);
     p.si->setStateValidityChecker([](const ob::State *s){
         const double x=s->as<ob::RealVectorStateSpace::StateType>()->values[0];
         return x<=.43 || x>=.57;
@@ -424,10 +424,10 @@ BOOST_AUTO_TEST_CASE(SuccessFirstSmallBatchesResumeAndReset)
     BOOST_CHECK(p.problem->getSolutionPath()->check());
 }
 
-BOOST_AUTO_TEST_CASE(ABCITCDefaults)
+BOOST_AUTO_TEST_CASE(HBTDefaults)
 {
     Problem p; 
-    og::ABCITCstar hybrid(p.si);
+    og::HBTstar hybrid(p.si);
     BOOST_CHECK(hybrid.getSuccessFirst()); BOOST_CHECK(hybrid.getEndpointScouts());
     BOOST_CHECK(hybrid.getDifferentialScouts()); BOOST_CHECK(hybrid.getCoordinateScouts());
     BOOST_CHECK(hybrid.getConnectionScouts());
@@ -561,9 +561,9 @@ BOOST_AUTO_TEST_CASE(ConnectionScoutsImportCertifiedPathAndContinueABCOptimizati
         sampler->setLocalSeed(123);
         return sampler;
     });
-    og::ABCITCstar planner(p.si);planner.setProblemDefinition(p.problem);
+    og::HBTstar planner(p.si);planner.setProblemDefinition(p.problem);
     BOOST_CHECK(planner.getConnectionScouts());
-    BOOST_CHECK_EQUAL(planner.getName(), "ABCITC*");
+    BOOST_CHECK_EQUAL(planner.getName(), "HBT*");
     BOOST_REQUIRE(planner.params().setParam("connection_scouts","1"));
     BOOST_REQUIRE(planner.params().setParam("connection_scout_time","0.15"));
     BOOST_REQUIRE(planner.params().setParam("connection_scout_range","0.08"));
@@ -593,7 +593,7 @@ BOOST_AUTO_TEST_CASE(ConnectionScoutsRespectTerminationAndCannotCrossAnImpassabl
         const auto *v=s->as<ob::RealVectorStateSpace::StateType>()->values;
         return v[0]<.43 || v[0]>.57;
     });
-    og::ABCITCstar planner(p.si);planner.setProblemDefinition(p.problem);
+    og::HBTstar planner(p.si);planner.setProblemDefinition(p.problem);
     planner.setConnectionScouts(true);planner.setConnectionScoutTime(1.);
     planner.setup();
     planner.solve(ob::plannerAlwaysTerminatingCondition());
@@ -612,7 +612,7 @@ BOOST_AUTO_TEST_CASE(ConnectionScoutsResumeOneExtensionPerVisualizationFrame)
 {
     Problem p;
     p.si->setStateValidityChecker([](const ob::State *) { return true; });
-    og::ABCITCstar planner(p.si);
+    og::HBTstar planner(p.si);
     planner.setProblemDefinition(p.problem);
     planner.setConnectionScoutSingleStep(true);
     planner.setConnectionScoutTime(1.);
@@ -656,7 +656,7 @@ BOOST_AUTO_TEST_CASE(ConnectionScoutFramesRespectBlockedMotionsAndQueryReset)
         const auto x=s->as<ob::RealVectorStateSpace::StateType>()->values[0];
         return x<.43 || x>.57;
     });
-    og::ABCITCstar planner(p.si);
+    og::HBTstar planner(p.si);
     planner.setProblemDefinition(p.problem);
     planner.setConnectionScoutSingleStep(true);
     planner.setConnectionScoutTime(1.);

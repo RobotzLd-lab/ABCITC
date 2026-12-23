@@ -24,7 +24,7 @@ from python_g1 import GROUP_JOINTS
 class MeasurementTests(unittest.TestCase):
     def test_abcitc_ablation_updates_only_requested_group_parameters(self):
         for success_first in (0, 1):
-            args = Namespace(planners=['ABCITCstar'],
+            args = Namespace(planners=['HBTstar'],
                              abcitc_connection_scouts=0, abcitc_success_first=success_first,
                              service_timeout=10)
             with mock.patch.object(MODULE.rospy, 'wait_for_service'), \
@@ -32,7 +32,7 @@ class MeasurementTests(unittest.TestCase):
                 overrides = MODULE.configure_abcitc(args, 'both_arms')
             update = proxy.return_value.call_args[0][0]
             self.assertEqual(update.pipeline_id, 'ompl')
-            self.assertEqual(update.planner_config, 'ABCITCstar')
+            self.assertEqual(update.planner_config, 'HBTstar')
             self.assertEqual(update.group, 'both_arms')
             self.assertFalse(update.replace)
             self.assertEqual(dict(zip(update.params.keys, update.params.values)),
@@ -115,16 +115,16 @@ class MeasurementTests(unittest.TestCase):
         self.assertEqual(request.num_planning_attempts, 10)
         config = yaml.safe_load((ROOT / 'config/ompl_planning.yaml').read_text())
         reference = yaml.safe_load((ROOT.parent / 'sim_r1pro/config/ompl_planning.yaml').read_text())
-        self.assertEqual(config['planner_configs']['ABCITCstar'], reference['planner_configs']['ABCITCstar'])
-        self.assertIn('ABCITCstar', config['both_arms']['planner_configs'])
+        self.assertEqual(config['planner_configs']['HBTstar'], reference['planner_configs']['HBTstar'])
+        self.assertIn('HBTstar', config['both_arms']['planner_configs'])
         for settings in (config, reference):
-            hybrid = settings['planner_configs']['ABCITCstar']
-            self.assertEqual(hybrid['type'], 'geometric::ABCITCstar')
+            hybrid = settings['planner_configs']['HBTstar']
+            self.assertEqual(hybrid['type'], 'geometric::HBTstar')
             self.assertEqual(hybrid['connection_scouts'], 1)
 
     def test_each_trial_copies_same_request(self):
         request = MotionPlanRequest(group_name='both_arms', allowed_planning_time=3.)
-        planner = MODULE.MoveItPlanner(request, 'ABCITCstar')
+        planner = MODULE.MoveItPlanner(request, 'HBTstar')
         received = []
         def plan(argument):
             received.append(copy.deepcopy(argument.motion_plan_request))
@@ -134,7 +134,7 @@ class MeasurementTests(unittest.TestCase):
         self.assertTrue(planner.check_traj())
         self.assertTrue(planner.check_traj())
         self.assertEqual(received[0], received[1])
-        self.assertEqual(received[0].planner_id, 'ABCITCstar')
+        self.assertEqual(received[0].planner_id, 'HBTstar')
         self.assertEqual(request.planner_id, '')
 
     def test_plot_rules_identical_and_exports_succeed(self):

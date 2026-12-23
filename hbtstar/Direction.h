@@ -34,14 +34,14 @@
 
 // Authors: Marlin Strub, Liding Zhang, Xu Liang
 
-#ifndef OMPL_GEOMETRIC_PLANNERS_INFORMEDTREES_ABCITCSTAR_DIRECTION_
-#define OMPL_GEOMETRIC_PLANNERS_INFORMEDTREES_ABCITCSTAR_DIRECTION_
+#ifndef OMPL_GEOMETRIC_PLANNERS_INFORMEDTREES_HBTSTAR_DIRECTION_
+#define OMPL_GEOMETRIC_PLANNERS_INFORMEDTREES_HBTSTAR_DIRECTION_
 
 namespace ompl
 {
     namespace geometric
     {
-        namespace abcitcstar
+        namespace hbtstar
         {
             enum class Direction
             {
@@ -49,10 +49,10 @@ namespace ompl
                 REVERSE
             };
 
-        }  // namespace abcitcstar
+        }  // namespace hbtstar
 
     }  // namespace geometric
 
 }  // namespace ompl
 
-#endif  // OMPL_GEOMETRIC_PLANNERS_INFORMEDTREES_ABCITCSTAR_DIRECTION_
+#endif  // OMPL_GEOMETRIC_PLANNERS_INFORMEDTREES_HBTSTAR_DIRECTION_

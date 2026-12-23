@@ -22,7 +22,7 @@ for row in rows:
         ET.fromstring(data)
     if path.suffix in {".cpp", ".h"}:
         for ref in re.findall(r'#include\s*[<"](ompl/geometric/planners/informedtrees/[^>"]+)', data.decode()):
-            if ref.split("/")[-1].startswith(("HBT", "ABCITC")) or "/hbtstar/" in ref:
+            if ref.split("/")[-1].startswith("HBT") or "/hbtstar/" in ref:
                 if "ompl/src/" + ref not in paths:
                     raise ValueError(f"Missing {ref} included by {path}")
 print(f"Verified {len(rows)} source files")

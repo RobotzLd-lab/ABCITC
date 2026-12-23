@@ -4,22 +4,22 @@
 #include <algorithm>
 #include <cmath>
 #include <set>
-using namespace ompl::geometric::abcitcstar;
+using namespace ompl::geometric::hbtstar;
 void ABCOptions::validate() const
 {
     auto positive=[](double x){return std::isfinite(x) && x>0;};
     if (!positive(epsilon) || epsilon>1 || !positive(radius) || radius>1 ||
         !positive(learningRate) || learningRate>1 || !positive(delta) ||
         !positive(regionCap) || regionCap>1 || maxRegions<2 || !localAttempts || !abandonLimit || !trialBudget)
-        throw ompl::Exception("ABCITC*: invalid sampling options");
+        throw ompl::Exception("HBT*: invalid sampling options");
     for (double x : {connectionWeight,noveltyWeight,costWeight,solutionWeight,postCostWeight,postSolutionWeight,failureWeight})
-        if (!std::isfinite(x) || x<0) throw ompl::Exception("ABCITC*: invalid reward weight");
+        if (!std::isfinite(x) || x<0) throw ompl::Exception("HBT*: invalid reward weight");
 }
 ABCSampler::ABCSampler(const ompl::base::SpaceInformationPtr &si, const ABCOptions &options, const ompl::base::OptimizationObjectivePtr &objective)
   : si_(si), objective_(objective), sampler_(si->allocStateSampler()), options_(options)
 {
     options_.validate();
-    if (!std::isfinite(si->getMaximumExtent())) throw ompl::Exception("ABCITC*: finite extent required for local regions");
+    if (!std::isfinite(si->getMaximumExtent())) throw ompl::Exception("HBT*: finite extent required for local regions");
 }
 void ABCSampler::setSeed(std::uint_fast32_t seed) { rng_.setLocalSeed(seed); sampler_->setLocalSeed(seed); }
 std::shared_ptr<State> ABCSampler::clone(const std::shared_ptr<State> &s) const

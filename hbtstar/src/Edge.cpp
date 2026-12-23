@@ -40,13 +40,13 @@ namespace ompl
 {
     namespace geometric
     {
-        namespace abcitcstar
+        namespace hbtstar
         {
             Edge::Edge(const std::shared_ptr<State> &source, const std::shared_ptr<State> &target)
               : source(source), target(target)
             {
             }
-        }  // namespace abcitcstar
+        }  // namespace hbtstar
 
     }  // namespace geometric
 

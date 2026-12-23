@@ -49,7 +49,7 @@ namespace ompl
 {
     namespace geometric
     {
-        namespace abcitcstar
+        namespace hbtstar
         {
             RandomGeometricGraph::RandomGeometricGraph(const std::shared_ptr<ompl::base::SpaceInformation> &spaceInfo,
                                                        const ompl::base::Cost &solutionCost)
@@ -322,7 +322,7 @@ namespace ompl
 
                 if (!goalStates_.empty() && startStates_.empty())
                 {
-                    OMPL_WARN("ABCITC*: The problem has a goal but not a start. ABCITC* can not find a solution since "
+                    OMPL_WARN("HBT*: The problem has a goal but not a start. HBT* can not find a solution since "
                               "PlannerInputStates provides no method to wait for a valid start state to appear.");
                 }
 
@@ -1086,7 +1086,7 @@ namespace ompl
                                 1.0 / dimension_);
             }
 
-        }  // namespace abcitcstar
+        }  // namespace hbtstar
 
     }  // namespace geometric
 

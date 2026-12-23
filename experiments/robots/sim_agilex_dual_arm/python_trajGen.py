@@ -442,7 +442,7 @@ class MoveItPlanner:
     """planning interface with editable AgileX Dual-Arm groups, paths and targets."""
 
     def __init__(self, scene_file_name=None, arm_group="left_arm", hand_group=None,
-                 eef_link=None, execute=False, output_dir=None, planner="ABCITCstar",
+                 eef_link=None, execute=False, output_dir=None, planner="HBTstar",
                  planning_time=1.5, planning_attempts=50, scene_frame="base_footprint",
                  dt=0.001, qdmax=0.5):
         import moveit_commander
@@ -834,7 +834,7 @@ def run_workflow(path, output_dir=None, execute=False, dt=0.001, qdmax=0.5):
     planner = MoveItPlanner(arm_group=config.get("arm_group", "left_arm"),
         hand_group=config.get("hand_group"), eef_link=config.get("eef_link"),
         execute=execute, output_dir=output_dir or resolve_config_path(config.get("output_dir"), base),
-        planner=config.get("planner", "ABCITCstar"), planning_time=config.get("planning_time", 1.5),
+        planner=config.get("planner", "HBTstar"), planning_time=config.get("planning_time", 1.5),
         planning_attempts=config.get("planning_attempts", 50), scene_frame=config.get("scene_frame", "base_footprint"),
         dt=dt, qdmax=qdmax)
     if config.get("clear_octomap", False):
@@ -899,7 +899,7 @@ def plan_trajectory(args):
 
     config = read_yaml(args.goal_file) if args.goal_file else {}
     group_name = args.group or config.get("group", "left_arm")
-    planner_id = args.planner or config.get("planner", "ABCITCstar")
+    planner_id = args.planner or config.get("planner", "HBTstar")
     planning_time = config.get("planning_time", 5.0)
     velocity = config.get("velocity_scaling", 0.1)
     acceleration = config.get("acceleration_scaling", 0.1)
@@ -985,7 +985,7 @@ def argument_parser():
     targets.add_argument("--named-target", help="Named pose, e.g. home")
     targets.add_argument("--joint-goal", type=float, nargs="+", help="Joint positions: radians for arms, meters for grippers")
     parser.add_argument("--goal-file", help="YAML group/target/planner settings for plan mode")
-    parser.add_argument("--planner", help="Planner ID; default: ABCITCstar")
+    parser.add_argument("--planner", help="Planner ID; default: HBTstar")
     parser.add_argument("--scene", help="Optional YAML or MoveIt .scene file, for plan mode")
     return parser
 

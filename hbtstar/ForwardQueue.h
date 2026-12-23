@@ -34,8 +34,8 @@
 
 // Authors: Marlin Strub, Liding Zhang, Xu Liang
 
-#ifndef OMPL_GEOMETRIC_PLANNERS_INFORMEDTREES_ABCITCSTAR_FORWARD_QUEUE_
-#define OMPL_GEOMETRIC_PLANNERS_INFORMEDTREES_ABCITCSTAR_FORWARD_QUEUE_
+#ifndef OMPL_GEOMETRIC_PLANNERS_INFORMEDTREES_HBTSTAR_FORWARD_QUEUE_
+#define OMPL_GEOMETRIC_PLANNERS_INFORMEDTREES_HBTSTAR_FORWARD_QUEUE_
 
 #include <array>
 #include <map>
@@ -57,7 +57,7 @@ namespace ompl
 {
     namespace geometric
     {
-        namespace abcitcstar
+        namespace hbtstar
         {
             struct pair_hash
             {
@@ -206,10 +206,10 @@ namespace ompl
                 /** \brief The cached minimum effort. */
                 mutable unsigned int cachedMinEdgeEffort_{0u};
             };
-        }  // namespace abcitcstar
+        }  // namespace hbtstar
 
     }  // namespace geometric
 
 }  // namespace ompl
 
-#endif  // OMPL_GEOMETRIC_PLANNERS_INFORMEDTREES_ABCITCSTAR_FORWARD_QUEUE_
+#endif  // OMPL_GEOMETRIC_PLANNERS_INFORMEDTREES_HBTSTAR_FORWARD_QUEUE_

@@ -27,7 +27,7 @@ import measurement_agilex_dual_arm_scene as measurement
 class RecordingTests(unittest.TestCase):
     def test_abcitc_ablation_updates_only_requested_group_parameters(self):
         for success_first in (0, 1):
-            args = Namespace(planners=['ABCITCstar'],
+            args = Namespace(planners=['HBTstar'],
                              abcitc_connection_scouts=0, abcitc_success_first=success_first,
                              service_timeout=10)
             with patch.object(measurement.rospy, 'wait_for_service'), \
@@ -35,7 +35,7 @@ class RecordingTests(unittest.TestCase):
                 overrides = measurement.configure_abcitc(args, 'both_arms')
             update = proxy.return_value.call_args[0][0]
             self.assertEqual(update.pipeline_id, 'ompl')
-            self.assertEqual(update.planner_config, 'ABCITCstar')
+            self.assertEqual(update.planner_config, 'HBTstar')
             self.assertEqual(update.group, 'both_arms')
             self.assertFalse(update.replace)
             self.assertEqual(dict(zip(update.params.keys, update.params.values)),
@@ -170,7 +170,7 @@ class RecordingTests(unittest.TestCase):
         for name in measurement.Test_planner:
             self.assertIn(name, config['both_arms']['planner_configs'])
             self.assertEqual(config['planner_configs'][name]['type'], 'geometric::' + name)
-        self.assertEqual(config['planner_configs']['ABCITCstar']['connection_scouts'], 1)
+        self.assertEqual(config['planner_configs']['HBTstar']['connection_scouts'], 1)
 
     def test_named_setup_rejects_other_robot(self):
         import moveit_commander

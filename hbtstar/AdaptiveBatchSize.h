@@ -39,7 +39,7 @@
 #include <cmath>
 #include <cstddef>
 
-namespace ompl::geometric::abcitcstar
+namespace ompl::geometric::hbtstar
 {
     // initialArea belongs to this query and is reset by the search on clear.
     inline unsigned int adaptiveBatchSize(double cost, double lowerBound, unsigned int current,

@@ -34,8 +34,8 @@
 
 // Authors: Marlin Strub, Liding Zhang, Xu Liang
 
-#ifndef OMPL_GEOMETRIC_PLANNERS_INFORMEDTREES_ABCITCSTAR_EDGE_
-#define OMPL_GEOMETRIC_PLANNERS_INFORMEDTREES_ABCITCSTAR_EDGE_
+#ifndef OMPL_GEOMETRIC_PLANNERS_INFORMEDTREES_HBTSTAR_EDGE_
+#define OMPL_GEOMETRIC_PLANNERS_INFORMEDTREES_HBTSTAR_EDGE_
 
 #include <array>
 #include <limits>
@@ -47,7 +47,7 @@ namespace ompl
 {
     namespace geometric
     {
-        namespace abcitcstar
+        namespace hbtstar
         {
             // Forward declaration of state to break include cycle.
             class State;
@@ -72,10 +72,10 @@ namespace ompl
                 std::shared_ptr<State> target;
             };
 
-        }  // namespace abcitcstar
+        }  // namespace hbtstar
 
     }  // namespace geometric
 
 }  // namespace ompl
 
-#endif  // OMPL_GEOMETRIC_PLANNERS_INFORMEDTREES_ABCITCSTAR_EDGE_
+#endif  // OMPL_GEOMETRIC_PLANNERS_INFORMEDTREES_HBTSTAR_EDGE_

@@ -24,7 +24,7 @@ from moveit_msgs.srv import (
 )
 
 
-Test_planner = ["ABCITCstar"]
+Test_planner = ["HBTstar"]
 iter_num = 50
 HERE = Path(__file__).resolve().parent
 # True runs trials then plots; False only plots saved data.
@@ -34,7 +34,7 @@ RUN_BENCHMARK = True
 PLOT_DIRECTORY = None
 DEFAULT_SNAPSHOT = HERE / 'config' / 'measurement_r1pro_scene.bag'
 PLANNER_FILES = {
-    'ABCITCstar': ('ABCITC', '/tmp/result_cost_abcitc.csv'),
+    'HBTstar': ('ABCITC', '/tmp/result_cost_abcitc.csv'),
 }
 
 
@@ -248,9 +248,9 @@ def plot_results(directory, planners, show=False, cost_source=None):
     for planner in planners:
         prefix, native = PLANNER_FILES[planner]
         values = []
-        cost_path = directory / ('result_cost_%s.csv' % planner.lower().replace('star', ''))
+        cost_path = directory / Path(native).name
         if returned_costs:
-            values = returned.get(planner, [])
+            values = returned.get(planner, returned.get(prefix + "star", []))
         elif cost_path.exists():
             with cost_path.open(newline='') as handle:
                 rows = list(csv.reader(handle))
@@ -281,12 +281,12 @@ def plot_results(directory, planners, show=False, cost_source=None):
                                                   if counts[-1] is not None else 'summary of'))
     labels = [p.replace('star', '*') for p in planners]
     # Use the same algorithm order and colors in both figures.
-    plot_order = ["ABCITCstar"]
+    plot_order = ["HBTstar"]
     indices = sorted(range(len(planners)),
                      key=lambda i: plot_order.index(planners[i])
                      if planners[i] in plot_order else len(plot_order) + i)
     planner_colors = {
-        'ABCITCstar': '#E76254',
+        'HBTstar': '#E76254',
     }
     label_fontsize, tick_fontsize, annotation_fontsize = 18, 15, 10
     width_scale = 2 / 3
@@ -413,8 +413,8 @@ def benchmark(args, scene, request, output):
         if actual_type != expected_type:
             raise RuntimeError('Planner %s is unavailable or resolves to %s; check OMPL config' %
                                (planner, actual_type))
-        if planner == 'ABCITCstar' and str(metadata['planner_params'][planner].get('connection_scouts', '')).lower() not in ('1', 'true'):
-            raise RuntimeError('ABCITCstar requires connection_scouts enabled; check OMPL config')
+        if planner == 'HBTstar' and str(metadata['planner_params'][planner].get('connection_scouts', '')).lower() not in ('1', 'true'):
+            raise RuntimeError('HBTstar requires connection_scouts enabled; check OMPL config')
     (output/'metadata.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2))
     with (output/'trial_details.csv').open('w',newline='') as detail:
         details = csv.writer(detail)
@@ -424,7 +424,7 @@ def benchmark(args, scene, request, output):
             prefix, native = PLANNER_FILES[planner]
             measured = MoveItPlanner(request, planner)
             successes = 0
-            cost_path = output / ('result_cost_%s.csv' % planner.lower().replace('star',''))
+            cost_path = output / Path(native).name
             with (output/(prefix+'_test_result_planningscene.csv')).open('w',newline='') as result_file, \
                     cost_path.open('w') as cost_file, rosbag.Bag(str(output/(planner+'_trajectories.bag')),'w') as bag:
                 writer = csv.writer(result_file)

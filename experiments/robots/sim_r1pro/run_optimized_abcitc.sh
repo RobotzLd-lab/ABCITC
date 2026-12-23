@@ -10,7 +10,7 @@ for ((i=0;i<${#args[@]};i++)); do
         --output=*) OUTPUT_DIR="${args[i]#*=}" ;;
         --help|-h)
             echo 'Usage: bash sim_r1pro/run_optimized_abcitc.sh [measurement options]'
-            echo 'Builds matched local OMPL/MoveIt libraries; runs ABCITC*.'
+            echo 'Builds matched local OMPL/MoveIt libraries; runs HBT*.'
             echo 'Defaults: 50 trials each, 5 s, 50 attempts, saved R1Pro scene.'
             echo 'Options: --output DIRECTORY --iterations N --blocks N --planning-time SECONDS --attempts N'
             echo 'Uses independent headless ROS server (R1PRO_ABCITC_PORT, default 11332).'

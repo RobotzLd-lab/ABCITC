@@ -40,7 +40,7 @@ namespace ompl
 {
     namespace geometric
     {
-        namespace abcitcstar
+        namespace hbtstar
         {
             namespace
             {
@@ -293,7 +293,7 @@ namespace ompl
                 }
             }
 
-        }  // namespace abcitcstar
+        }  // namespace hbtstar
 
     }  // namespace geometric
 

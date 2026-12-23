@@ -211,7 +211,7 @@ void ompl_interface::PlanningContextManager::registerPlannerAllocatorHelper(cons
 
 void ompl_interface::PlanningContextManager::registerDefaultPlanners()
 {
-  registerPlannerAllocatorHelper<og::ABCITCstar>("geometric::ABCITCstar");
+  registerPlannerAllocatorHelper<og::HBTstar>("geometric::HBTstar");
 }
 
 void ompl_interface::PlanningContextManager::registerDefaultStateSpaces()
@@ -391,7 +391,7 @@ ompl_interface::ModelBasedPlanningContextPtr ompl_interface::PlanningContextMana
 
   if (it != pc->second.config.end() && boost::lexical_cast<bool>(it->second))
     factory = getStateSpaceFactory(JointModelStateSpace::PARAMETERIZATION_TYPE);
-  else if (planner_type == "geometric::ABCITCstar")
+  else if (planner_type == "geometric::HBTstar")
     factory = getStateSpaceFactory(JointModelStateSpace::PARAMETERIZATION_TYPE);
   else
     factory = getStateSpaceFactory(pc->second.group, req);

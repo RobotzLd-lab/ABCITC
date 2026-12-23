@@ -34,8 +34,8 @@
 
 // Authors: Marlin Strub, Liding Zhang, Xu Liang
 
-#ifndef OMPL_GEOMETRIC_PLANNERS_INFORMEDTREES_ABCITCSTAR_STATE_
-#define OMPL_GEOMETRIC_PLANNERS_INFORMEDTREES_ABCITCSTAR_STATE_
+#ifndef OMPL_GEOMETRIC_PLANNERS_INFORMEDTREES_HBTSTAR_STATE_
+#define OMPL_GEOMETRIC_PLANNERS_INFORMEDTREES_HBTSTAR_STATE_
 
 #include <memory>
 #include <set>
@@ -51,7 +51,7 @@ namespace ompl
 {
     namespace geometric
     {
-        namespace abcitcstar
+        namespace hbtstar
         {
             /** \brief A wrapper class for OMPL's state. */
             class State : public std::enable_shared_from_this<State>  // Inheritance must be public here.
@@ -246,10 +246,10 @@ namespace ompl
                 std::shared_ptr<ompl::base::OptimizationObjective> objective_;
             };
 
-        }  // namespace abcitcstar
+        }  // namespace hbtstar
 
     }  // namespace geometric
 
 }  // namespace ompl
 
-#endif  // OMPL_GEOMETRIC_PLANNERS_INFORMEDTREES_ABCITCSTAR_STATE_
+#endif  // OMPL_GEOMETRIC_PLANNERS_INFORMEDTREES_HBTSTAR_STATE_

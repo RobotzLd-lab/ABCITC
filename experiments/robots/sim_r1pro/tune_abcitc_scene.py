@@ -17,13 +17,13 @@ import measurement_r1pro_scene as measurement
 
 
 PROFILES = {
-    'robot_connect_02': ('ABCITCstar', dict(success_first=1, endpoint_scouts=0,
+    'robot_connect_02': ('HBTstar', dict(success_first=1, endpoint_scouts=0,
                                         initial_sparse_collision_checks=1, connection_scouts=1,
                                         connection_scout_time=1.0, connection_scout_range=0.02)),
-    'robot_connect_05': ('ABCITCstar', dict(success_first=1, endpoint_scouts=0,
+    'robot_connect_05': ('HBTstar', dict(success_first=1, endpoint_scouts=0,
                                         initial_sparse_collision_checks=1, connection_scouts=1,
                                         connection_scout_time=1.0, connection_scout_range=0.05)),
-    'robot_connect_10': ('ABCITCstar', dict(success_first=1, endpoint_scouts=0,
+    'robot_connect_10': ('HBTstar', dict(success_first=1, endpoint_scouts=0,
                                         initial_sparse_collision_checks=1, connection_scouts=1,
                                         connection_scout_time=1.0, connection_scout_range=0.10)),
 }
@@ -49,11 +49,11 @@ def main():
     measurement.restore_snapshot(scene)
     get_params = rospy.ServiceProxy('/get_planner_params', GetPlannerParams)
     set_params = rospy.ServiceProxy('/set_planner_params', SetPlannerParams)
-    query = GetPlannerParamsRequest(pipeline_id='ompl', planner_config='ABCITCstar',
+    query = GetPlannerParamsRequest(pipeline_id='ompl', planner_config='HBTstar',
                                     group=request.group_name)
     original = get_params(query).params
     base = dict(zip(original.keys, original.values))
-    originals = {'ABCITCstar': original}
+    originals = {'HBTstar': original}
     base.update(abc_enabled='1', batch_size='199', differential_scouts='1',
                 coordinate_scouts='1', interpolation_scouts='0')
     uri = rosnode.get_api_uri(rosgraph.Master(rospy.get_name()), '/move_group')
@@ -91,7 +91,7 @@ def main():
     try:
         for block, profile in jobs:
             planner, updates = PROFILES[profile]
-            if planner == 'ABCITCstar':
+            if planner == 'HBTstar':
                 values = dict(base, **{k: str(v) for k, v in updates.items()})
                 values['type'] = 'geometric::' + planner
                 query.planner_config = planner

@@ -83,10 +83,10 @@ class MeasurementTests(unittest.TestCase):
         self.assertNotEqual(MODULE.scene_signature(before), MODULE.scene_signature(after))
 
     def test_check_traj_preserves_all_original_request_conditions(self):
-        request = MotionPlanRequest(planner_id='ABCITCstar', group_name='both_arms_torso',
+        request = MotionPlanRequest(planner_id='HBTstar', group_name='both_arms_torso',
                                     allowed_planning_time=5, num_planning_attempts=10)
         original = copy.deepcopy(request)
-        planner = MODULE.MoveItPlanner(request, 'ABCITCstar')
+        planner = MODULE.MoveItPlanner(request, 'HBTstar')
         received = []
         def service(req):
             received.append(copy.deepcopy(req.motion_plan_request))
@@ -99,7 +99,7 @@ class MeasurementTests(unittest.TestCase):
         self.assertTrue(planner.check_traj())
         self.assertTrue(planner.check_traj())
         expected = copy.deepcopy(original)
-        expected.planner_id = 'ABCITCstar'
+        expected.planner_id = 'HBTstar'
         self.assertEqual(received, [expected, expected])
         self.assertEqual(request, original)
 
@@ -147,7 +147,7 @@ class MeasurementTests(unittest.TestCase):
             plot.assert_called_once_with(directory, MODULE.Test_planner, False, cost_source='native')
 
     def test_plots_export_default_planners_including_empty_costs(self):
-        self.assertEqual(MODULE.Test_planner, ["ABCITCstar"])
+        self.assertEqual(MODULE.Test_planner, ["HBTstar"])
         with tempfile.TemporaryDirectory() as temp:
             directory = Path(temp)
             for i, planner in enumerate(MODULE.Test_planner):
@@ -172,8 +172,8 @@ class MeasurementTests(unittest.TestCase):
             with mock.patch('matplotlib.axes.Axes.bar', autospec=True) as bar:
                 MODULE.plot_results(directory, MODULE.Test_planner)
             rates = dict(zip(bar.call_args.args[1], bar.call_args.args[2]))
-            self.assertAlmostEqual(rates['ABCITC*'], 1/3)
-            self.assertTrue(all(math.isnan(rate) for label,rate in rates.items() if label != 'ABCITC*'))
+            self.assertAlmostEqual(rates['HBT*'], 1/3)
+            self.assertTrue(all(math.isnan(rate) for label,rate in rates.items() if label != 'HBT*'))
 
     def test_new_cost_plot_uses_successful_returned_costs_for_abcitc(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -181,10 +181,10 @@ class MeasurementTests(unittest.TestCase):
             (directory/'metadata.json').write_text(json.dumps({'cost_plot_source':'returned'}))
             (directory/'trial_details.csv').write_text(
                 'Planner,Success,ReturnedTrajectoryCostL1\n'
-                'ABCITCstar,True,12.0\nABCITCstar,False,99.0\n')
+                'HBTstar,True,12.0\nHBTstar,False,99.0\n')
             (directory/'result_cost_abcitc.csv').write_text('200.0,\n')
             with mock.patch('matplotlib.axes.Axes.scatter', autospec=True) as scatter:
-                MODULE.plot_results(directory, ['ABCITCstar'])
+                MODULE.plot_results(directory, ['HBTstar'])
             self.assertCountEqual([list(c.args[2]) for c in scatter.call_args_list], [[12.]])
 
     def test_native_override_uses_only_first_cost_in_each_trial_row(self):
@@ -192,11 +192,11 @@ class MeasurementTests(unittest.TestCase):
             directory = Path(temp)
             (directory/'metadata.json').write_text(json.dumps({'cost_plot_source':'returned'}))
             (directory/'trial_details.csv').write_text(
-                'Planner,Success,ReturnedTrajectoryCostL1\nABCITCstar,True,2.0\n')
+                'Planner,Success,ReturnedTrajectoryCostL1\nHBTstar,True,2.0\n')
             (directory/'result_cost_abcitc.csv').write_text(
                 '35.0,29.0,32.0,\n0.5,99.0,\nnan,88.0,\ninf,77.0,\n\n41.0,30.0,\n')
             with mock.patch('matplotlib.axes.Axes.scatter', autospec=True) as scatter:
-                MODULE.plot_results(directory, ['ABCITCstar'], cost_source='native')
+                MODULE.plot_results(directory, ['HBTstar'], cost_source='native')
             self.assertEqual([list(c.args[2]) for c in scatter.call_args_list], [[35.0,41.0]])
 
     def test_benchmark_keeps_counts_and_native_costs_separate_per_planner(self):
@@ -248,10 +248,10 @@ class MeasurementTests(unittest.TestCase):
 
     def test_abcitc_rejects_disabled_connection_module_before_any_trial(self):
         scene, request = MODULE.load_snapshot(MODULE.DEFAULT_SNAPSHOT)
-        args = SimpleNamespace(planners=['ABCITCstar'],iterations=1,
+        args = SimpleNamespace(planners=['HBTstar'],iterations=1,
                                planning_time=5,attempts=1,show=False)
         reply = SimpleNamespace(params=SimpleNamespace(
-            keys=['type','connection_scouts'],values=['geometric::ABCITCstar','0']))
+            keys=['type','connection_scouts'],values=['geometric::HBTstar','0']))
         with tempfile.TemporaryDirectory() as temp, \
                 mock.patch.object(MODULE,'get_scene',return_value=scene), \
                 mock.patch.object(MODULE.rospy,'has_param',return_value=False), \

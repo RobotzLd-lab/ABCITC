@@ -25,7 +25,7 @@ from moveit_msgs.srv import (
 )
 
 
-Test_planner = ["ABCITCstar"]
+Test_planner = ["HBTstar"]
 iter_num = 50
 HERE = Path(__file__).resolve().parent
 # True runs trials then plots; False only plots saved data.
@@ -36,7 +36,7 @@ PLOT_DIRECTORY = None
 DEFAULT_SNAPSHOT = HERE / 'config' / 'measurement_agilex_dual_arm_scene.bag'
 DEFAULT_SCENE = HERE / 'scene' / 'guizi2.scene'
 PLANNER_FILES = {
-    'ABCITCstar': ('ABCITC', '/tmp/result_cost_abcitc.csv'),
+    'HBTstar': ('ABCITC', '/tmp/result_cost_abcitc.csv'),
 }
 
 
@@ -441,9 +441,9 @@ def plot_results(directory, planners, show=False, cost_source=None):
     for planner in planners:
         prefix, native = PLANNER_FILES[planner]
         values = []
-        cost_path = directory / ('result_cost_%s.csv' % planner.lower().replace('star', ''))
+        cost_path = directory / Path(native).name
         if returned_costs:
-            values = returned.get(planner, [])
+            values = returned.get(planner, returned.get(prefix + "star", []))
         elif cost_path.exists():
             with cost_path.open(newline='') as handle:
                 rows = list(csv.reader(handle))
@@ -474,12 +474,12 @@ def plot_results(directory, planners, show=False, cost_source=None):
                                                   if counts[-1] is not None else 'summary of'))
     labels = [p.replace('star', '*') for p in planners]
     # Use the same algorithm order and colors in both figures.
-    plot_order = ["ABCITCstar"]
+    plot_order = ["HBTstar"]
     indices = sorted(range(len(planners)),
                      key=lambda i: plot_order.index(planners[i])
                      if planners[i] in plot_order else len(plot_order) + i)
     planner_colors = {
-        'ABCITCstar': '#E76254',
+        'HBTstar': '#E76254',
     }
     label_fontsize, tick_fontsize, annotation_fontsize = 18, 15, 10
     width_scale = 2 / 3
@@ -573,10 +573,10 @@ def configure_abcitc(args, group):
         if value is not None:
             overrides[name] = str(value)
     if overrides:
-        if 'ABCITCstar' not in args.planners:
-            raise RuntimeError('ABCITCstar overrides require --planners ABCITCstar')
+        if 'HBTstar' not in args.planners:
+            raise RuntimeError('HBTstar overrides require --planners HBTstar')
         rospy.wait_for_service('/set_planner_params', timeout=args.service_timeout)
-        update = SetPlannerParamsRequest(pipeline_id='ompl', planner_config='ABCITCstar',
+        update = SetPlannerParamsRequest(pipeline_id='ompl', planner_config='HBTstar',
                                          group=group, replace=False)
         update.params.keys = list(overrides)
         update.params.values = list(overrides.values())
@@ -625,13 +625,13 @@ def benchmark(args, scene, request, output):
         if actual_type != expected_type:
             raise RuntimeError('Planner %s is unavailable or resolves to %s; check OMPL config' %
                                (planner, actual_type))
-        if planner == 'ABCITCstar':
+        if planner == 'HBTstar':
             expected = {'connection_scouts': '1', **abcitc_overrides}
             for name, value in expected.items():
                 accepted = ('1', 'true') if value == '1' else ('0', 'false')
                 actual = str(metadata['planner_params'][planner].get(name, '')).lower()
                 if actual not in accepted:
-                    raise RuntimeError('ABCITCstar parameter %s expected %s, got %s' %
+                    raise RuntimeError('HBTstar parameter %s expected %s, got %s' %
                                        (name, value, actual))
     if args.scene is not None and not args.snapshot and not args.capture_rviz:
         metadata.update(scene_file=str(args.scene.resolve()),
@@ -645,7 +645,7 @@ def benchmark(args, scene, request, output):
             prefix, native = PLANNER_FILES[planner]
             measured = MoveItPlanner(request, planner)
             successes = 0
-            cost_path = output / ('result_cost_%s.csv' % planner.lower().replace('star',''))
+            cost_path = output / Path(native).name
             with (output/(prefix+'_test_result_planningscene.csv')).open('w',newline='') as result_file, \
                     cost_path.open('w') as cost_file, rosbag.Bag(str(output/(planner+'_trajectories.bag')),'w') as bag:
                 writer = csv.writer(result_file)
@@ -688,9 +688,9 @@ def main():
     parser.add_argument('--iterations',type=int,default=iter_num)
     parser.add_argument('--planners',nargs='+',choices=list(PLANNER_FILES),default=Test_planner)
     parser.add_argument('--abcitc-connection-scouts', type=int, choices=[0, 1], default=None,
-                        help='Override ABCITCstar bidirectional connection phase (0: off, 1: on)')
+                        help='Override HBTstar bidirectional connection phase (0: off, 1: on)')
     parser.add_argument('--abcitc-success-first', type=int, choices=[0, 1], default=None,
-                        help='Override ABCITCstar first-solution priority (0: off, 1: on)')
+                        help='Override HBTstar first-solution priority (0: off, 1: on)')
     parser.add_argument('--cost-source',choices=['returned','native'],default='native',
                         help='Cost plot: first native OMPL cost per trial, finite and >1 (default), or returned trajectory L1')
     parser.add_argument('--scene',type=Path,default=None,help='Load a scene file with --named-start and --named-goal (both_arms)')

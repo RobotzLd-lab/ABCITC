@@ -448,7 +448,7 @@ def parse_args(argv=None):
     parser.add_argument("--eef-link", help="Pose target link (required for both-arms groups)")
     parser.add_argument("--scene", help="Optional MoveIt .scene file")
     parser.add_argument("--frame", help="Pose and scene frame; default: MoveIt planning frame")
-    parser.add_argument("--planner", default="ABCITCstar")
+    parser.add_argument("--planner", default="HBTstar")
     parser.add_argument("--planning-time", type=float, default=5.0)
     parser.add_argument("--attempts", type=int, default=10)
     parser.add_argument("--velocity", type=float, default=0.1)

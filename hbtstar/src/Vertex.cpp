@@ -44,7 +44,7 @@ namespace ompl
 {
     namespace geometric
     {
-        namespace abcitcstar
+        namespace hbtstar
         {
             namespace
             {
@@ -214,7 +214,7 @@ namespace ompl
                 expandTag_ = expandTag;
             }
 
-            void Vertex::callOnBranch(const std::function<void(const std::shared_ptr<abcitcstar::State> &)> &function)
+            void Vertex::callOnBranch(const std::function<void(const std::shared_ptr<hbtstar::State> &)> &function)
             {
                 // Call it on the underlying state.
                 function(state_);
@@ -226,7 +226,7 @@ namespace ompl
                 }
             }
 
-        }  // namespace abcitcstar
+        }  // namespace hbtstar
 
     }  // namespace geometric
 

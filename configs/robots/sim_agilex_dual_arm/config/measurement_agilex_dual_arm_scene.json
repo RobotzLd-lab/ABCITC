@@ -2869,7 +2869,7 @@
     },
     "reference_trajectories": [],
     "pipeline_id": "ompl",
-    "planner_id": "ABCITCstar",
+    "planner_id": "HBTstar",
     "group_name": "both_arms",
     "num_planning_attempts": 1,
     "allowed_planning_time": 2.0,

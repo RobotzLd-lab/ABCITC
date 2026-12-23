@@ -34,8 +34,8 @@
 
 // Authors: Marlin Strub, Liding Zhang, Xu Liang
 
-#ifndef OMPL_GEOMETRIC_PLANNERS_INFORMEDTREES_ABCITCSTAR_RANDOM_GEOMETRIC_GRAPH_
-#define OMPL_GEOMETRIC_PLANNERS_INFORMEDTREES_ABCITCSTAR_RANDOM_GEOMETRIC_GRAPH_
+#ifndef OMPL_GEOMETRIC_PLANNERS_INFORMEDTREES_HBTSTAR_RANDOM_GEOMETRIC_GRAPH_
+#define OMPL_GEOMETRIC_PLANNERS_INFORMEDTREES_HBTSTAR_RANDOM_GEOMETRIC_GRAPH_
 
 #include "ompl/geometric/planners/informedtrees/hbtstar/ABCSampler.h"
 #include <limits>
@@ -55,7 +55,7 @@ namespace ompl
 {
     namespace geometric
     {
-        namespace abcitcstar
+        namespace hbtstar
         {
             class RandomGeometricGraph
             {
@@ -119,10 +119,10 @@ namespace ompl
                  * model. */
                 bool getUseKNearest() const;
 
-                /** \brief Sets the maximum number of goals ABCITC* will sample from sampleable goal regions. */
+                /** \brief Sets the maximum number of goals HBT* will sample from sampleable goal regions. */
                 void setMaxNumberOfGoals(unsigned int maxNumberOfGoals);
 
-                /** \brief Returns the maximum number of goals ABCITC* will sample from sampleable goal regions. */
+                /** \brief Returns the maximum number of goals HBT* will sample from sampleable goal regions. */
                 unsigned int getMaxNumberOfGoals() const;
 
                 /** \brief Samples random states and adds them to the graph. */
@@ -316,10 +316,10 @@ namespace ompl
                 /** \brief Whether multiquery is enabled. */
                 bool isMultiqueryEnabled_{false};
 
-                /** \brief Whether to use a k-nearest RGG. If false, ABCITC* uses an r-disc RGG. */
+                /** \brief Whether to use a k-nearest RGG. If false, HBT* uses an r-disc RGG. */
                 bool useKNearest_{true};
 
-                /** \brief The maximum number of goals ABCITC* will sample explicitly from a sampleable goal region. */
+                /** \brief The maximum number of goals HBT* will sample explicitly from a sampleable goal region. */
                 unsigned int maxNumGoals_{1u};
 
                 /** \brief The number of neighbors that defines the neighborhood of a vertex if using a k-nearest graph.
@@ -360,10 +360,10 @@ namespace ompl
                 mutable unsigned int numNearestNeighborCalls_{0u};
             };
 
-        }  // namespace abcitcstar
+        }  // namespace hbtstar
 
     }  // namespace geometric
 
 }  // namespace ompl
 
-#endif  // OMPL_GEOMETRIC_PLANNERS_INFORMEDTREES_ABCITCSTAR_RANDOM_GEOMETRIC_GRAPH_
+#endif  // OMPL_GEOMETRIC_PLANNERS_INFORMEDTREES_HBTSTAR_RANDOM_GEOMETRIC_GRAPH_

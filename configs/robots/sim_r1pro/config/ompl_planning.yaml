@@ -1,6 +1,6 @@
 planner_configs:
-  ABCITCstar:
-    type: geometric::ABCITCstar
+  HBTstar:
+    type: geometric::HBTstar
     abc_enabled: 1
     batch_size: 199
     initial_sparse_collision_checks: 1
@@ -20,37 +20,37 @@ planner_configs:
     connection_scout_range: 0.1
 left_arm:
   planner_configs:
-  - ABCITCstar
-  default_planner_config: ABCITCstar
+  - HBTstar
+  default_planner_config: HBTstar
 right_arm:
   planner_configs:
-  - ABCITCstar
-  default_planner_config: ABCITCstar
+  - HBTstar
+  default_planner_config: HBTstar
 torso:
   planner_configs:
-  - ABCITCstar
+  - HBTstar
   projection_evaluator: joints(torso_joint1,torso_joint2)
   longest_valid_segment_fraction: 0.005
-  default_planner_config: ABCITCstar
+  default_planner_config: HBTstar
 both_arms:
   planner_configs:
-  - ABCITCstar
-  default_planner_config: ABCITCstar
+  - HBTstar
+  default_planner_config: HBTstar
 left_arm_torso:
   planner_configs:
-  - ABCITCstar
+  - HBTstar
   projection_evaluator: joints(torso_joint1,torso_joint2)
   longest_valid_segment_fraction: 0.005
-  default_planner_config: ABCITCstar
+  default_planner_config: HBTstar
 right_arm_torso:
   planner_configs:
-  - ABCITCstar
+  - HBTstar
   projection_evaluator: joints(torso_joint1,torso_joint2)
   longest_valid_segment_fraction: 0.005
-  default_planner_config: ABCITCstar
+  default_planner_config: HBTstar
 both_arms_torso:
-  default_planner_config: ABCITCstar
+  default_planner_config: HBTstar
   planner_configs:
-  - ABCITCstar
+  - HBTstar
   projection_evaluator: joints(torso_joint1,torso_joint2)
   longest_valid_segment_fraction: 0.005

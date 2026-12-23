@@ -48,13 +48,13 @@ The **source overlay** includes the HBT* search, sampling and batch adaptation c
 
 ```sh
 cmake -S . -B build -DOMPL_BUILD_TESTS=ON
-cmake --build build --target test_abcitcstar -j2
-ctest --test-dir build -R abcitcstar --output-on-failure
+cmake --build build --target test_hbtstar -j2
+ctest --test-dir build -R hbtstar --output-on-failure
 ```
 
 ### Set up the robot examples
 
-Use ROS 1 and MoveIt with the corresponding robot description packages. This workspace registers HBT* exclusively. Merge the [MoveIt registration](integration/moveit/ompl_interface/src/planning_context_manager.cpp) and exported robot packages, then rebuild the plugin against the same OMPL library loaded at runtime. Select `ABCITCstar` as the planner ID.
+Use ROS 1 and MoveIt with the corresponding robot description packages. This workspace registers HBT* exclusively. Merge the [MoveIt registration](integration/moveit/ompl_interface/src/planning_context_manager.cpp) and exported robot packages, then rebuild the plugin against the same OMPL library loaded at runtime. Select `HBTstar` as the planner ID. Rebuild OMPL and MoveIt together when upgrading an older checkout so the planner class, registration, and YAML configuration use the same name.
 
 For AgileX Dual-Arm, the external package `modular_agilex_dual_arm_description` must supply `urdf/modular_agilex_dual_arm.urdf`. Its robot name must match `modular_agilex_dual_arm` in the [SRDF](configs/robots/sim_agilex_dual_arm/config/modular_agilex_dual_arm.srdf).
 
@@ -82,7 +82,7 @@ The following function takes an OMPL `SimpleSetup` with a state validity checker
 
 ompl::base::PlannerStatus plan(ompl::geometric::SimpleSetup &setup)
 {
-    auto planner = std::make_shared<ompl::geometric::ABCITCstar>(
+    auto planner = std::make_shared<ompl::geometric::HBTstar>(
         setup.getSpaceInformation());
     planner->setConnectionScoutTime(1.0);
     planner->setConnectionScoutRange(0.10);
@@ -222,7 +222,7 @@ The robot experiments allocated one second to connection within each task’s to
 | [ABCSampler.h](hbtstar/ABCSampler.h) · [ABCSampler.cpp](hbtstar/src/ABCSampler.cpp) | Sample origins, pending evaluations and regional credit |
 | [RandomGeometricGraph.cpp](hbtstar/src/RandomGeometricGraph.cpp) | Admission of new samples and graph neighborhoods |
 | [AdaptiveBatchSize.h](hbtstar/AdaptiveBatchSize.h) · [integration](integration/) | Batch-size policy, build references and MoveIt registration |
-| [Planner tests](tests/ompl/tests/geometric/informedtrees/abcitcstar.cpp) · [robot tests](tests/robots/) | Query resets, blocked connections and saved scenes |
+| [Planner tests](tests/ompl/tests/geometric/informedtrees/hbtstar.cpp) · [robot tests](tests/robots/) | Query resets, blocked connections and saved scenes |
 | [OMPL](licenses/ompl/LICENSE) · [MoveIt](licenses/moveit/LICENSE.txt) | Upstream license notices |
 
 ## FAQ

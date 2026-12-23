@@ -1,6 +1,6 @@
 /* ABC-guided sampling for Flexible Informed Trees. Experimental; BSD-3-Clause. */
-#ifndef OMPL_GEOMETRIC_ABCITCSTAR_ABCSAMPLER_H
-#define OMPL_GEOMETRIC_ABCITCSTAR_ABCSAMPLER_H
+#ifndef OMPL_GEOMETRIC_HBTSTAR_ABCSAMPLER_H
+#define OMPL_GEOMETRIC_HBTSTAR_ABCSAMPLER_H
 #include "ompl/geometric/planners/informedtrees/hbtstar/State.h"
 #include "ompl/base/StateSampler.h"
 #include "ompl/util/RandomNumbers.h"
@@ -8,10 +8,10 @@
 #include <unordered_map>
 #include <array>
 
-namespace ompl { namespace geometric { namespace abcitcstar {
+namespace ompl { namespace geometric { namespace hbtstar {
 struct ABCOptions
 {
-    // Standalone sampler defaults retain legacy behavior; ABCITCstar enables these.
+    // Standalone sampler defaults retain legacy behavior; HBTstar enables these.
     bool successFirst{false};
     bool endpointScouts{false};
     bool differentialScouts{false};

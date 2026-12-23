@@ -34,8 +34,8 @@
 
 // Authors: Marlin Strub, Liding Zhang, Xu Liang
 
-#ifndef OMPL_GEOMETRIC_PLANNERS_INFORMEDTREES_ABCITCSTAR_REVERSE_QUEUE_
-#define OMPL_GEOMETRIC_PLANNERS_INFORMEDTREES_ABCITCSTAR_REVERSE_QUEUE_
+#ifndef OMPL_GEOMETRIC_PLANNERS_INFORMEDTREES_HBTSTAR_REVERSE_QUEUE_
+#define OMPL_GEOMETRIC_PLANNERS_INFORMEDTREES_HBTSTAR_REVERSE_QUEUE_
 
 #include <array>
 #include <map>
@@ -54,7 +54,7 @@ namespace ompl
 {
     namespace geometric
     {
-        namespace abcitcstar
+        namespace hbtstar
         {
             class ReverseQueue
             {
@@ -143,10 +143,10 @@ namespace ompl
                 /** \brief The queue is ordered on [g + c + h, g + c, effort] */
                 CostEffortHeap queue_;
             };
-        }  // namespace abcitcstar
+        }  // namespace hbtstar
 
     }  // namespace geometric
 
 }  // namespace ompl
 
-#endif  // OMPL_GEOMETRIC_PLANNERS_INFORMEDTREES_ABCITCSTAR_REVERSE_QUEUE_
+#endif  // OMPL_GEOMETRIC_PLANNERS_INFORMEDTREES_HBTSTAR_REVERSE_QUEUE_

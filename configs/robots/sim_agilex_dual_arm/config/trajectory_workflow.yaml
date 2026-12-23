@@ -4,7 +4,7 @@
 arm_group: left_arm
 hand_group: left_gripper
 eef_link: left_link6
-planner: ABCITCstar
+planner: HBTstar
 planning_time: 5.0
 planning_attempts: 10
 output_dir: ../saved_trajectories
