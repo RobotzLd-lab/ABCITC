@@ -80,3 +80,43 @@
 
 .film[data-platform="agilex_dual_arm"] .film-short{white-space:normal;max-width:calc(100% - 16px);line-height:1.15;text-align:left;letter-spacing:0}
 .hw-robot-copy strong{white-space:normal;line-height:1.18}
+
+/* Fill the viewport with the overview. When content needs more room, let it scroll. */
+.hero{
+  --overview-nav-height:67px;
+  --overview-film-min:clamp(175px,23svh,272px);
+  display:flex;
+  flex-direction:column;
+  min-height:calc(100vh - var(--overview-nav-height));
+  min-height:calc(100svh - var(--overview-nav-height));
+}
+.hero-grid{flex:1 0 auto}
+.hero-copy{margin:0 auto}
+.hero h1{
+  line-height:.94;
+  margin-bottom:clamp(24px,2.1vw,36px);
+}
+.hero-authors{margin-block:15px 17px}
+.hero-media{
+  display:grid;
+  grid-template-rows:auto minmax(var(--overview-film-min),1fr) auto auto;
+  flex:1 0 auto;
+}
+.hero #filmstrip{height:auto}
+.hero #filmstrip .film{height:auto}
+
+@media(min-width:761px){
+  .hero-grid{padding-top:clamp(24px,4.7svh,52px)}
+  .hero-stats{padding-bottom:clamp(18px,2.4svh,28px)}
+}
+@media(min-width:761px) and (max-height:820px){
+  .hero-grid{padding-top:clamp(20px,3.4svh,28px)}
+}
+@media(max-width:760px){
+  .hero{
+    --overview-nav-height:57px;
+    --overview-film-min:clamp(183px,44vw,245px);
+  }
+  .hero h1{margin-bottom:18px}
+  .hero-authors{margin-block:13px 15px}
+}
