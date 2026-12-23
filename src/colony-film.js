@@ -352,73 +352,96 @@ function bee(ctx,x,y,t,stage){
   for(const k of [-7,0,5]){stroke(ctx,[k,5],[k+3,10],C.ink,1.1);stroke(ctx,[k+3,10],[k+8,12],C.ink,1.1);}
   ctx.restore();
 }
-function flower(ctx,x,y,label,stalled=false){
-  for(let i=0;i<7;i++){
-    const angle=i*2*Math.PI/7;
-    dot(ctx,[x+13*Math.cos(angle),y+13*Math.sin(angle)],9,stalled?'#ded1be':'#edbe82');
-  }
-  dot(ctx,[x,y],10,stalled?'#987d69':'#a76117');
-  for(let i=0;i<5;i++){
-    const angle=i*2*Math.PI/5;
-    dot(ctx,[x+5*Math.cos(angle),y+5*Math.sin(angle)],1.7,'#f9d779');
-  }
-  if(stalled){
-    stroke(ctx,[x-8,y-8],[x+8,y+8],C.red,2);
-    stroke(ctx,[x-8,y+8],[x+8,y-8],C.red,2);
-  }
-  txt(ctx,label,x,y+42,14,C.ink,600,'center');
-}
-
-function drawBeeComparison(ctx,t,stage,tr){
+// Local close-up for the three roles. Bees mark trials, seed selection or
+// slot assignments according to the chapter. Base samples stay as grey dots.
+function drawBeeScene(ctx,t,stage,tr){
   const local=t-totalExtra;
-  const left=[24,147,298,322],right=[340,147,301,322];
-  txt(ctx,tr===ZH?'蜜蜂采食示意':'Bee foraging',24,134,16,C.ink,650);
-  txt(ctx,tr===ZH?'规划空间':'Planning space',340,134,16,C.ink,650);
-  for(const box of [left,right]){
-    ctx.strokeStyle='#858b91';
-    ctx.lineWidth=1;
-    ctx.strokeRect(...box);
+  const zh=tr===ZH;
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(map.x,map.y,map.w,map.h);
+  ctx.clip();
+  const walls=[[130,96,76,227],[454,349,77,182]];
+  for(let i=0;i<49;i++){
+    const x=39+(i*137)%587,y=110+(i*93)%406;
+    dot(ctx,[x,y],2.8,'#abb0af');
   }
+  for(const wall of walls)rect(ctx,...wall,C.obstacle);
 
-  if(stage===3){
-    const current=[105,323],candidate=[228,246];
-    flower(ctx,...current,'μ');
-    flower(ctx,...candidate,'ν');
-    const explore=ease(ramp(local,22.25,25));
-    stroke(ctx,[111,300],[221,226],C.amber,1.4,[4,4]);
-    bee(ctx,...blend([111,300],[221,220],explore),t,stage);
-  }else if(stage===4){
-    const old=[104,237],replacement=[225,352];
-    const move=ease(ramp(local,32.7,36.25));
-    flower(ctx,...old,'B',true);
-    flower(ctx,...replacement,'B′');
-    if(move)stroke(ctx,old,blend(old,replacement,move),C.teal,2,[4,4]);
-    const point=blend([102,215],[229,328],move);
-    bee(ctx,...point,t,stage);
-  }else{
-    const sourceA=[215,240],sourceB=[245,360];
-    flower(ctx,...sourceA,'A');
-    flower(ctx,...sourceB,'B′');
-    for(let i=0;i<6;i++){
-      const move=ease(ramp(local,40.6+i*.72,41.45+i*.72));
-      const target=i===5?[245,339]:[189+(i%3)*22,219+Math.floor(i/3)*26];
-      const from=[79+i*15,372-(i%2)*22];
-      const point=blend(from,target,move);
-      ctx.save();ctx.translate(...point);ctx.scale(.67,.67);
-      bee(ctx,0,0,t+i*.12,stage);
-      ctx.restore();
+  const ring=(point,radius,color)=>dot(ctx,point,radius,null,color);
+  function region(point,radius,color,label){
+    ring(point,radius,color);
+    txt(ctx,label,point[0],point[1]+radius+23,18,C.ink,600,'center');
+  }
+  function sampleBee(point,offset=0,scale=.53){
+    ctx.save();
+    ctx.translate(...point);
+    ctx.scale(scale,scale);
+    bee(ctx,0,0,t+offset,stage);
+    ctx.restore();
+  }
+  function arrow(first,last,color){
+    const angle=Math.atan2(last[1]-first[1],last[0]-first[0]);
+    stroke(ctx,first,last,color,2.5);
+    for(const turn of [-.5,.5]){
+      const wing=[last[0]-13*Math.cos(angle+turn),last[1]-13*Math.sin(angle+turn)];
+      stroke(ctx,last,wing,color,2.5);
     }
   }
-
-  // Share the existing search geometry and time base with the other chapters.
-  const scale=.46;
-  ctx.save();
-  ctx.translate(right[0]+(right[2]-map.w*scale)/2-map.x*scale,
-                right[1]+(right[3]-map.h*scale)/2-map.y*scale);
-  ctx.scale(scale,scale);
-  drawWorld(ctx,t,stage,tr);
+  let note=tr.small[stage],noteColor=C.muted;
+  if(stage===3){
+    const current=[281,338],candidate=[397,221],radius=59;
+    region(current,radius,C.teal,'A');
+    region(candidate,radius,C.purple,'A′');
+    const trials=[[[263,315],[298,355]],[[379,198],[415,238]]];
+    trials.forEach((positions,side)=>positions.forEach((point,i)=>{
+      const arrival=ramp(local,22.7+(side*2+i)*.52,23.2+(side*2+i)*.52);
+      if(arrival>0){
+        const center=side?candidate:current;
+        sampleBee(blend(center,point,ease(arrival)),i*.23+side);
+      }
+    }));
+    if(local>=28.2){
+      ring(candidate,radius+6,C.red);
+      arrow(current,candidate,C.red);
+      note=zh?'A′ 的平均收益更高，迁移中心':'Higher mean reward at A′ · center moves';
+      noteColor=C.red;
+    }else if(local>=25.3){
+      note=zh?'比较两组试探的平均收益':'Compare mean rewards for the two sets of trials';
+    }
+  }else if(stage===4){
+    const stalled=[283,207],seed=[378,389];
+    region(stalled,55,C.red,'B');
+    stroke(ctx,[273,197],[293,217],C.red,2.5);
+    stroke(ctx,[273,217],[293,197],C.red,2.5);
+    if(local>=32.7){
+      const move=ease(ramp(local,32.7,36.25));
+      const point=blend(stalled,seed,move);
+      region(seed,54,local>=36.25?C.teal:C.purple,'B′');
+      if(move>0)arrow(stalled,point,C.teal);
+      sampleBee(point,0,.77);
+      note=local>=36.25?(zh?'在档案种子处重启区域 B':'Restart region B at the archived seed') : tr.seed;
+    }
+  }else{
+    const high=[385,218],low=[282,391];
+    region(high,65,C.teal,zh?'A · 较高质量':'A · higher quality');
+    region(low,55,C.amber,'B′');
+    const targets=[[363,188],[405,185],[349,221],[389,228],[410,251],[270,378]];
+    for(const [index,target] of targets.entries()){
+      const progress=ramp(local,40.6+index*.72,41.15+index*.72);
+      if(progress>0){
+        const center=index===5?low:high;
+        sampleBee(blend(center,target,ease(progress)),index*.18,.46);
+      }
+    }
+    note=zh?'蜜蜂图标表示已分配的槽位':'Bees show assigned slots';
+  }
+  rect(ctx,34,483,414,33,C.paper);
+  txt(ctx,note,41,505,15,noteColor,600);
   ctx.restore();
-  wrapped(ctx,tr.small[stage],26,505,610,19,24,C.muted,600);
+  ctx.strokeStyle='#858b91';
+  ctx.lineWidth=1;
+  ctx.strokeRect(map.x,map.y,map.w,map.h);
 }
 
 function badge(ctx,x,y,label,col){
@@ -501,11 +524,18 @@ export function renderColonyFrame(ctx,time,{lang='zh'}={}){
   stroke(ctx,[24,40],[642,40],C.line);
   txt(ctx,String(idx+1).padStart(2,'0'),24,78,23,C.blue,650);
   txt(ctx,tr.steps[idx],70,78,tr===EN?29:32,C.ink,650);
-  if(idx>=3&&idx<=5)drawBeeComparison(ctx,t,idx,tr);
-  else drawWorld(ctx,t,idx,tr);
-  const keys=[[31,'base'],[163,'trial'],[328,'guided']];
-  keys.forEach(([x,s],i)=>{sourceShape(ctx,s,[x,555],4);txt(ctx,tr.legend[i],x+13,561,15,C.muted,550);});
-  txt(ctx,'S  '+tr.source+'      G  '+tr.goal,642,561,15,C.muted,550,'right');
+  if(idx>=3&&idx<=5){
+    drawBeeScene(ctx,t,idx,tr);
+    dot(ctx,[31,555],3.1,'#abb0af');
+    txt(ctx,tr.legend[0],44,561,15,C.muted,550);
+    bee(ctx,183,553,0,idx);
+    txt(ctx,idx===3?tr.legend[1]:idx===4?tr.roles[4]:tr.legend[2],214,561,15,C.muted,550);
+  }else{
+    drawWorld(ctx,t,idx,tr);
+    const keys=[[31,'base'],[163,'trial'],[328,'guided']];
+    keys.forEach(([x,s],i)=>{sourceShape(ctx,s,[x,555],4);txt(ctx,tr.legend[i],x+13,561,15,C.muted,550);});
+    txt(ctx,'S  '+tr.source+'      G  '+tr.goal,642,561,15,C.muted,550,'right');
+  }
   for(let i=0;i<7;i++){
     const x=24+i*89;rect(ctx,x,582,84,2,'#d5dce3');
     const f=ramp(t,cuts[i],cuts[i+1]);if(f>0)rect(ctx,x,582,84*f,2,C.blue);
