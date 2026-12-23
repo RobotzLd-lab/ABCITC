@@ -1,4 +1,4 @@
-<h1 align="center">HBT*</h1>
+<h1 align="center">Honeybee Tree*</h1>
 <p align="center"><strong>A Honeybee-Inspired Approach to High-DOF Robotic Manipulation in Confined Spaces</strong></p>
 
 <p align="center">

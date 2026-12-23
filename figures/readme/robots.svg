@@ -1,5 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="178" height="30" viewBox="0 0 178 30" role="img" aria-label="3 robot platforms">
-<rect width="178" height="30" rx="6" fill="#785119"/>
-<path d="M11 15l4-7h8l4 7-4 7h-8z" fill="none" stroke="#ffdb85" stroke-width="1.6"/>
-<circle cx="19" cy="15" r="2.5" fill="#ffdb85"/>
-<text x="35" y="20" font-family="Verdana,Arial,sans-serif" font-size="13" font-weight="600" fill="#fff">3 robot platforms</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="183" height="30" viewBox="0 0 183 30" role="img" aria-label="3 robot platforms">
+  <title>3 robot platforms</title>
+  <rect width="183" height="30" rx="5" fill="#69537e"/>
+  <path d="M5 0H34V30H5a5 5 0 0 1-5-5V5a5 5 0 0 1 5-5Z" fill="#343e4b"/>
+  <g transform="translate(7 5) scale(.83)" color="#f1f5fa" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7.5" width="14" height="11" rx="2.6"/><path d="M12 7.5V4m-2 11.2h4M2.5 12v3m19-3v3"/><circle cx="9.2" cy="11.7" r=".8" fill="currentColor" stroke="none"/><circle cx="14.8" cy="11.7" r=".8" fill="currentColor" stroke="none"/></g>
+  <text x="108.5" y="20" fill="#fff" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-size="13" font-weight="600">3 robot platforms</text>
+</svg>

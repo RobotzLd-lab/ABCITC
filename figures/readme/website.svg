@@ -1,5 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="159" height="30" viewBox="0 0 159 30" role="img" aria-label="Project website">
-<rect width="159" height="30" rx="6" fill="#20493f"/>
-<path d="M11 15l4-7h8l4 7-4 7h-8z" fill="none" stroke="#ffdb85" stroke-width="1.6"/>
-<circle cx="19" cy="15" r="2.5" fill="#ffdb85"/>
-<text x="35" y="20" font-family="Verdana,Arial,sans-serif" font-size="13" font-weight="600" fill="#fff">Project website</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="164" height="30" viewBox="0 0 164 30" role="img" aria-label="Project website">
+  <title>Project website</title>
+  <rect width="164" height="30" rx="5" fill="#155e65"/>
+  <path d="M5 0H34V30H5a5 5 0 0 1-5-5V5a5 5 0 0 1 5-5Z" fill="#343e4b"/>
+  <g transform="translate(7 5) scale(.83)" color="#f1f5fa" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="3.7" ry="8.5"/><path d="M3.5 12h17"/></g>
+  <text x="99" y="20" fill="#fff" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-size="13" font-weight="600">Project website</text>
+</svg>
