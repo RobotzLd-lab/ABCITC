@@ -12,7 +12,7 @@
 .hero-copy{text-align:center;max-width:890px;width:100%;margin:auto}
 .hero-kicker{color:#666546;justify-content:center;margin:0 0 14px;font-size:12px;letter-spacing:.12em}
 .hero-kicker i{width:9px;height:10px;background:#ac741e;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
-.hero h1{justify-content:center;align-items:flex-start;margin:0 0 13px;font-size:clamp(82px,7.6vw,123px);font-weight:640;letter-spacing:-.064em}
+.hero h1{justify-content:center;align-items:flex-start;margin:0 0 13px;font-size:clamp(70px,7.6vw,123px);white-space:nowrap;font-weight:640;letter-spacing:-.064em}
 .hero h1 sup{align-self:flex-start;padding:0;font-size:.50em;top:-.015em;margin-left:.035em}
 .hero h1 sup a{display:block;color:#a77022;transition:transform .24s ease;text-decoration:none}.hero h1 sup a:hover{transform:scale(1.07)}
 .hero h1 sup .bee-glyph{width:1.02em;height:1.02em}
@@ -68,7 +68,7 @@
 .resources{background:#edeedc}.resources-grid{background:#fafaf2;border-color:#c8cab7}
 .identity-link{font-size:13px;text-underline-offset:3px}
 @media(max-width:980px){.film-identity{display:flex}.film-identity>span{margin-top:0}.topbar-inner{gap:12px}#site-nav{gap:15px;margin-right:5px}}
-@media(max-width:760px){.hero{background-size:auto 345px}.hero-grid{padding-top:29px;gap:0}.hero h1{font-size:clamp(73px,16vw,98px);margin-bottom:11px}.hero-title-long{font-size:clamp(20px,4vw,25px);max-width:26em}.hero-kicker{margin-bottom:12px;font-size:11px}
+@media(max-width:760px){.hero{background-size:auto 345px}.hero-grid{padding-top:29px;gap:0}.hero h1{font-size:min(11vw,76px);margin-bottom:11px}.hero-title-long{font-size:clamp(20px,4vw,25px);max-width:26em}.hero-kicker{margin-bottom:12px;font-size:11px}
   .hero-flight{display:none}#site-nav a[aria-current]::before{display:none}
   .hero-authors{font-size:13px;margin:11px 0}.hero-link-status{font-size:11px}.hero-resources{gap:5px}.hero-resources>a,.hero-resources>button{min-height:35px;padding:6px 10px;font-size:13px;gap:5px}
   .hero-media{padding:7px 7px 0;margin-top:19px}#filmstrip{height:clamp(183px,44vw,245px)}.film{flex:.68 1 0}.film.active{flex:2.45 1 0}
