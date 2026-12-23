@@ -213,7 +213,7 @@ await Promise.all([
     film.createFilmPlayer(document.getElementById('bee-method-player'),{method:true});
   }),
   hardwareReady,
-  import("./recordings.js?v=headings1").then(m=>m.initRecordings()),
+  import("./recordings.js?v=end-hold").then(m=>m.initRecordings()),
   import('./benchmark.js?v=headings1').then(m=>m.initBenchmark()),
 ]);
 // Anchor navigation can occur before modules finish populating their sections.

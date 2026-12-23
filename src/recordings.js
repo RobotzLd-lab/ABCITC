@@ -1,4 +1,4 @@
-import {bindVideoPlaylist, playbackClock} from "./video-playlist.js";
+import {bindVideoPlaylist, playbackClock} from "./video-playlist.js?v=end-hold";
 
 const media = new URL("../assets/recordings/", import.meta.url);
 const names = ["AIT*", "EIT*", "FIT*", "HBT*"];
@@ -96,6 +96,7 @@ export function initRecordings() {
     video, viewport: player, seek,
     onPosition: video.requestVideoFrameCallback ? undefined : time => updateCosts(Math.floor(time * 30)),
     next: () => choose((active + 1) % scenes.length),
+    endDelay: 1000,
     showTime: (elapsed, total) => { clock.textContent = `${elapsed} / ${total}`; },
     fallbackDuration: () => scenes[active].duration,
   });
@@ -160,7 +161,7 @@ export function initRecordings() {
   ["pause", "play", "ended"].forEach(e => video.addEventListener(e, controls));
   video.addEventListener("play", () => window.dispatchEvent(new CustomEvent("bee:play-film", {detail:section})));
   window.addEventListener("bee:play-film", e => {
-    if (e.detail !== section && !video.paused) playback.pause();
+    if (e.detail !== section && (!video.paused || video.ended)) playback.pause();
   });
   document.addEventListener("fullscreenchange", controls);
   list.addEventListener("keydown", e => {
