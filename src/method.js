@@ -1,5 +1,5 @@
-import {phaseStart} from './colony-film.js?v=bee-roles';
-import {architecture} from './method-architecture.js?v=bee-roles';
+import {phaseStart} from './colony-film.js?v=bee-spacing';
+import {architecture} from './method-architecture.js?v=bee-spacing';
 
 const labels = {
   en:{

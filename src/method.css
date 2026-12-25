@@ -1,10 +1,10 @@
 ﻿#method .bma{
   --ma-ink:#25281f;--ma-muted:#52594c;--ma-amber:#d39627;--ma-gold:#845c16;
-  --ma-rule:#cbcbbd;--ma-paper:#fbfbf5;--ma-mono:Consolas,"Microsoft YaHei",monospace;
+  --ma-rule:#cbcbbd;--ma-paper:#fbfbf5;
   padding-block:clamp(62px,7vw,108px);color:var(--ma-ink);text-align:left;
 }
 .bma .bma-head{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(260px,.72fr);align-items:end;gap:clamp(20px,4vw,75px);margin-bottom:clamp(22px,3vw,42px)}
-.bma .bma-kicker,.bma .bma-small{font:600 .77rem/1.35 var(--ma-mono);text-transform:uppercase;letter-spacing:.085em;color:var(--ma-gold);margin:0 0 11px}
+.bma .bma-kicker,.bma .bma-small{font:600 .77rem/1.35 var(--sans);text-transform:uppercase;letter-spacing:.085em;color:var(--ma-gold);margin:0 0 11px}
 .bma .bma-head h2{font:inherit;font-size:clamp(2.4rem,4.6vw,4.55rem);font-weight:580;letter-spacing:-.06em;line-height:1.02;margin:0;text-wrap:balance}
 .bma .bma-intro{font-size:1rem;color:var(--ma-muted);line-height:1.56;margin:0;max-width:44ch}
 .bma .bma-layout{display:grid;grid-template-columns:minmax(300px,.8fr) minmax(0,1.7fr);grid-template-areas:"flow detail";gap:clamp(17px,1.7vw,28px);padding-top:clamp(14px,1.7vw,27px);align-items:start}
@@ -18,7 +18,7 @@
 .bma .bma-collapse{display:none}
 .bma .bma-chart{padding:9px 5px 6px}
 .bma .bma-map{display:block;width:100%;height:auto}
-.bma .bma-map text{font-family:var(--sans,Arial,"Microsoft YaHei",sans-serif);fill:#2e372b;pointer-events:none}
+.bma .bma-map text{font-family:var(--sans);fill:#2e372b;pointer-events:none}
 .bma-map .bma-terminal{fill:#eef1e5;stroke:#c2c7b3;stroke-width:1.15}
 .bma-map .bma-nodetext{font-size:13.5px;font-weight:650}
 .bma-map .bma-node-sub,.bma-map .bma-output-sub{font-size:11.7px;font-weight:500}
@@ -36,7 +36,7 @@
 .bma-map .bma-output{fill:#364034;stroke:#364034;stroke-width:1}
 .bma .bma-map .bma-output-text,.bma .bma-map .bma-output-sub,.bma .bma-map .bma-output-label{fill:#faf8ea}
 .bma-map .bma-output-text{font-size:12.4px;font-weight:650}
-.bma-map .bma-output-label{font:550 10.5px/1 var(--ma-mono);letter-spacing:.035em}
+.bma-map .bma-output-label{font:550 10.5px/1 var(--sans);letter-spacing:.035em}
 .bma-map .bma-sidebox{fill:#f1f1e8;stroke:#abaf9a;stroke-width:1.1;stroke-dasharray:3 2}
 .bma-map .bma-side-text,.bma-map .bma-branch-name{font-size:12.5px;font-weight:620}
 .bma-map .bma-wirelabel{font-size:10.6px;font-weight:500;paint-order:stroke;stroke:var(--ma-paper);stroke-width:2.2;stroke-linejoin:round}
@@ -60,17 +60,17 @@
 .bma .bma-codebook{min-height:0;max-height:600px;overflow:auto;padding:14px clamp(10px,1vw,16px);scrollbar-color:#a7ae99 transparent;scrollbar-width:thin;scrollbar-gutter:stable}
 .bma .bma-codebook:focus-visible{outline:2px solid #946720;outline-offset:-2px}
 .bma .bma-listing+.bma-listing{margin-top:18px;padding-top:14px;border-top:1px solid var(--ma-rule)}
-.bma .bma-algo-title{margin:0 0 9px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font:600 1.07rem/1.35 Georgia,"Times New Roman",serif;color:#2e3429}
-.bma .bma-algo-title strong{font:500 .96rem/1.35 var(--ma-mono)}
+.bma .bma-algo-title{margin:0 0 9px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font:600 1.07rem/1.35 var(--sans);color:#2e3429}
+.bma .bma-algo-title strong{font:500 .96rem/1.35 var(--sans)}
 .bma .bma-io{margin:0;padding:0}
-.bma .bma-io div{display:flex;align-items:baseline;gap:6px;font:400 .9rem/1.5 Georgia,"Times New Roman","Microsoft YaHei",serif}
+.bma .bma-io div{display:flex;align-items:baseline;gap:6px;font:400 .9rem/1.5 var(--sans)}
 .bma .bma-io dt{font-weight:700}.bma .bma-io dd{margin:0}
 .bma .bma-note{margin:0;padding:10px clamp(12px,1.15vw,20px);background:#f1f1e6;border-bottom:1px solid var(--ma-rule);color:var(--ma-muted);font-size:.85rem;line-height:1.5}
 .bma .bma-code{list-style:none;margin:9px 0 0;padding:0}
 .bma .bma-code li{display:grid;grid-template-columns:1.65rem minmax(0,1fr);align-items:baseline;min-width:0;padding:3px 4px;border-inline-start:2px solid transparent}
 .bma .bma-code li.bml-selected{border-inline-start-color:#aa771b;background:#f4e7c3}
-.bma .bma-lineno{font:500 .76rem/1.4 var(--ma-mono);color:#747666}
-.bma .bma-code code{display:block;margin-inline-start:calc(var(--depth) * 8px);padding-inline-start:5px;border-left:1px solid #c9ccb9;color:#2d392d;font:400 .85rem/1.4 var(--ma-mono);overflow-wrap:anywhere}
+.bma .bma-lineno{font:500 .76rem/1.4 var(--sans);color:#747666}
+.bma .bma-code code{display:block;margin-inline-start:calc(var(--depth) * 8px);padding-inline-start:5px;border-left:1px solid #c9ccb9;color:#2d392d;font:400 .85rem/1.4 var(--sans);overflow-wrap:anywhere}
 .bma .bma-code b{font-weight:650}
 @media(min-width:1160px){
   #method .bma{width:calc(100% - clamp(48px,5vw,96px));max-width:1690px}
