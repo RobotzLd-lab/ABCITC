@@ -7,11 +7,14 @@ const totalExtra = cuts[2]-15;
 export const connectionOutcomes = {success: 6.35, timeout: 11};
 const {success: connectionSuccessAt, timeout: timeoutExampleAt} = connectionOutcomes;
 export const FILM_STAGES = cuts.slice(0, -1).map((start, id) => ({id, start, end: cuts[id + 1]}));
-export function filmPhase(stage,time){
+export function phaseStart(stage,part){
   const {start,end}=FILM_STAGES[stage];
   const [second,third]=stage===0?[connectionSuccessAt,timeoutExampleAt]:
     stage===1?[11+connectionExtra,16+connectionExtra]:[start+(end-start)/3,start+2*(end-start)/3];
-  return time<second?0:time<third?1:2;
+  return [start,second,third][part];
+}
+export function filmPhase(stage,time){
+  return time<phaseStart(stage,1)?0:time<phaseStart(stage,2)?1:2;
 }
 
 const ZH = {

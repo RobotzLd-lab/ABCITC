@@ -1,3 +1,4 @@
+import {phaseStart} from './colony-film.js?v=code-seek';
 import {architecture} from './method-architecture.js?v=branches';
 
 const labels = {
@@ -81,6 +82,16 @@ function currentListing(stage,phase){
   return {algorithm,marked:groups[phase]};
 }
 
+// Each pair gives the chapter and phase illustrated by one manuscript line.
+const lineTargets = {
+  1: ['00','00','00','01','01','02','02','10','10','10','10','10',
+      '11','11','11','11','11','10','10','60','60','62','62','62'],
+  2: ['20','22','31','32','32','40','41','41','42','50','12','30',
+      '50','50','30','51','51','52','51','52','52'],
+  3: ['60','60','60','60','60','60','60','60','60','61','61','61',
+      '61','61','61','61','61','62','62']
+};
+
 export function initMethod(){
   const root=document.getElementById('method');
   if(!root||root.querySelector('#bee-method-player'))return;
@@ -104,13 +115,33 @@ export function initMethod(){
     manualSheet=Number(button.value);
     highlightCode();
   });
+  function jumpToLine(row){
+    const id=row.closest('[data-algorithm]').dataset.algorithm;
+    const [chapter,part]=lineTargets[id][Number(row.dataset.line)-1].split('').map(Number);
+    seek(chapter,true,phaseStart(chapter,part));
+    manualSheet=Number(id);
+    highlightCode();
+    row.classList.add('bml-selected');
+  }
+  book.addEventListener('click',event=>{
+    const row=event.target.closest('[data-line]');
+    if(row)jumpToLine(row);
+  });
+  book.addEventListener('keydown',event=>{
+    if(!event.target.matches('[data-line]'))return;
+    if(event.key==='Enter'||event.key===' '){
+      event.preventDefault();
+      jumpToLine(event.target);
+    }
+  });
   function renderCode(){
     const t=labels[language], zh=language==='zh';
+    book.setAttribute('aria-label',zh?'点击代码行播放对应动画':'Select a line to play the corresponding animation');
     tabs.innerHTML=Object.keys(algorithms).map(id=>`<button type="button" value="${id}">${t.alg} ${id}</button>`).join('');
     book.innerHTML=Object.entries(algorithms).map(([id,sheet])=>{
       const heading='<h4 class="bma-algo-title"><span>'+t.alg+' '+id+'</span><strong>'+sheet.fn+'</strong></h4>';
       const io='<dl class="bma-io">'+sheet.io.map((pair,i)=>'<div><dt>'+(i?t.output:t.input)+'</dt><dd>'+pair[zh?1:0]+'</dd></div>').join('')+'</dl>';
-      const rows=sheet.rows.map(([depth,raw],i)=>'<li data-line="'+(i+1)+'" style="--depth:'+depth+'"><span class="bma-lineno">'+(i+1)+'</span><code>'+codeHTML(raw,zh)+'</code></li>').join('');
+      const rows=sheet.rows.map(([depth,raw],i)=>'<li role="button" tabindex="0" data-line="'+(i+1)+'" style="--depth:'+depth+'"><span class="bma-lineno">'+(i+1)+'</span><code>'+codeHTML(raw,zh)+'</code></li>').join('');
       return '<section class="bma-listing" data-algorithm="'+id+'">'+heading+io+'<ol class="bma-code bml-code">'+rows+'</ol></section>';
     }).join('');
     highlightCode();
@@ -189,7 +220,7 @@ export function initMethod(){
   window.addEventListener('bee:active-stage',e=>{
     const next=e.detail?.stage, part=e.detail?.part;
     if(!Number.isInteger(next)||next<0||next>6)return;
-    manualSheet=undefined;
+    if(next!==stage || part!==phase)manualSheet=undefined;
     show(next,part);
   });
   renderLanguage();
