@@ -1,5 +1,23 @@
-import { architecture } from './method-architecture.js';
-
+function architecture(lang){
+  const stages=lang==='zh'?[
+    ['限时双向连接','成功则导入路径，超时可复用分支'],
+    ['图搜索与优化','反向估计 · 前向验证 · 终止时输出最优可行解或空集'],
+    ['结算反馈','更新区域质量，未使用的样本继续等待'],
+    ['雇佣蜂 · 比较中心','等额试验当前中心 μ 与候选中心 ν'],
+    ['侦察蜂 · 探索新区','区域停滞且有合格种子时替换'],
+    ['观察蜂 · 分配名额','按区域质量分配剩余引导名额'],
+    ['采样与筛选','整批入图，返回图搜索']
+  ]:[
+    ['Timed connection','Import a verified path or reuse branches on timeout'],
+    ['Graph search','Reverse estimates · Forward checks · Return best verified path or ∅ on stop'],
+    ['Settle feedback','Update quality and keep unused samples pending'],
+    ['Employed bee · Compare centers','Equal trials at current μ and candidate ν'],
+    ['Scout bee · Explore','Replace stalled regions with eligible seeds'],
+    ['Onlooker bee · Recruit','Allocate remaining guided slots by quality'],
+    ['Sample and validate','Insert a full batch and resume graph search']
+  ];
+  return stages.map(([name,detail],i)=>`<button type="button" id="bml-node-${i}" data-arch-stage="${i}" data-primary aria-label="${name}"><strong>${name}</strong><span>${detail}</span></button>`).join('');
+}
 const labels = {
   en:{
     kicker:'Method', title:'Inside the HBT* planner',
@@ -93,11 +111,20 @@ export function initMethod(){
     '<div class="bma-chart" id="bma-chart"></div></section>'+
     '<div class="bma-detail"><section id="bee-method-player" class="bma-player" tabindex="-1" aria-label="HBT*"></section>'+
     '<section class="bma-algorithm" aria-labelledby="bma-alg-title"><div class="bma-alghead"><h3 id="bma-alg-title"></h3><a class="bma-sheet" href="./manuscript/algorithms-review.pdf" target="_blank" rel="noopener"></a></div>'+
-    '<p class="bma-note"></p><div class="bma-codebook" tabindex="0" role="region" aria-labelledby="bma-alg-title"></div></section></div></div></div>';
+    '<div class="bma-switch"></div><p class="bma-note"></p><div class="bma-codebook" tabindex="0" role="region" aria-labelledby="bma-alg-title"></div></section></div></div></div>';
   const $=selector=>root.querySelector(selector), graph=$('.bma-chart'), panel=$('.bma-flow'), player=$('#bee-method-player');
   const collapse=$('.bma-collapse'), book=$('.bma-codebook'), note=$('.bma-note');
+  const tabs=$('.bma-switch');
+  let manualSheet;
+  tabs.addEventListener('click',event=>{
+    const button=event.target.closest('button');
+    if(!button)return;
+    manualSheet=Number(button.value);
+    highlightCode();
+  });
   function renderCode(){
     const t=labels[language], zh=language==='zh';
+    tabs.innerHTML=Object.keys(algorithms).map(id=>`<button type="button" value="${id}">${t.alg} ${id}</button>`).join('');
     book.innerHTML=Object.entries(algorithms).map(([id,sheet])=>{
       const heading='<h4 class="bma-algo-title"><span>'+t.alg+' '+id+'</span><strong>'+sheet.fn+'</strong></h4>';
       const io='<dl class="bma-io">'+sheet.io.map((pair,i)=>'<div><dt>'+(i?t.output:t.input)+'</dt><dd>'+pair[zh?1:0]+'</dd></div>').join('')+'</dl>';
@@ -108,13 +135,15 @@ export function initMethod(){
   }
   function highlightCode(){
     const {algorithm,marked}=currentListing(stage,phase);
+    const selected=manualSheet ?? algorithm;
+    for(const button of tabs.children)button.setAttribute('aria-pressed',String(Number(button.value)===selected));
+    for(const sheet of book.children)sheet.hidden=Number(sheet.dataset.algorithm)!==selected;
+    note.hidden=selected!==algorithm;
     note.textContent=labels[language].notes[stage];
     book.querySelectorAll('.bml-selected').forEach(row=>row.classList.remove('bml-selected'));
     const listing=book.querySelector('[data-algorithm="'+algorithm+'"]');
     const rows=marked.map(line=>listing.querySelector('[data-line="'+line+'"]'));
     rows.forEach(row=>row.classList.add('bml-selected'));
-    const bounds=book.getBoundingClientRect(), first=rows[0].getBoundingClientRect(), last=rows.at(-1).getBoundingClientRect();
-    if(first.top<bounds.top||last.bottom>bounds.bottom)book.scrollTop+=first.top-bounds.top-10;
   }
   function highlight(){
     graph.querySelectorAll('[data-arch-stage]').forEach(node=>{
@@ -152,7 +181,9 @@ export function initMethod(){
     highlightCode();
   }
   function seek(next,showPlayer,time){
+    manualSheet=undefined;
     show(next,0);
+    highlightCode();
     window.dispatchEvent(new CustomEvent('bee:seek-stage',{detail:{stage:next,time}}));
     if(showPlayer&&mobile.matches){
       mobileSummary(false);
@@ -161,12 +192,12 @@ export function initMethod(){
     }
   }
   graph.addEventListener('click',e=>{
-    const node=e.target.closest('[data-arch-stage]');if(node)seek(Number(node.dataset.archStage),true,Number(node.dataset.archTime));
+    const node=e.target.closest('[data-arch-stage]');if(node)seek(Number(node.dataset.archStage),true,undefined);
   });
   graph.addEventListener('keydown',e=>{
     const node=e.target.closest('[data-arch-stage]');if(!node)return;
     const i=Number(node.dataset.archStage);
-    if(e.key==='Enter'||e.key===' '){e.preventDefault();seek(i,true,Number(node.dataset.archTime));return;}
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();seek(i,true,undefined);return;}
     const next={ArrowDown:(i+1)%7,ArrowRight:(i+1)%7,ArrowUp:(i+6)%7,ArrowLeft:(i+6)%7,Home:0,End:6}[e.key];
     if(next===undefined)return;e.preventDefault();seek(next,false);
     graph.querySelector('#bml-node-'+next).focus({preventScroll:true});
@@ -176,6 +207,7 @@ export function initMethod(){
   window.addEventListener('bee:active-stage',e=>{
     const next=e.detail?.stage, part=e.detail?.part;
     if(!Number.isInteger(next)||next<0||next>6)return;
+    manualSheet=undefined;
     show(next,part);
   });
   renderLanguage();
