@@ -136,5 +136,12 @@ export function createFilmPlayer(host,{method=false,onChapterChange}={}) {
     else seekChapter(e.detail.stage);
   });
   paint(true);controls();
+  if(method){
+    const visibility = new IntersectionObserver(([entry])=>{
+      if(entry.intersectionRatio >= 0.5) start();
+      else if(!entry.isIntersecting && running) pause();
+    },{threshold:[0,0.5]});
+    visibility.observe(canvas);
+  }
   return {seekChapter};
 }
