@@ -1,5 +1,5 @@
-import {phaseStart} from './colony-film.js?v=code-seek';
-import {architecture} from './method-architecture.js?v=branches';
+import {phaseStart} from './colony-film.js?v=bee-roles';
+import {architecture} from './method-architecture.js?v=bee-roles';
 
 const labels = {
   en:{
@@ -163,7 +163,7 @@ export function initMethod(){
       const active=Number(node.dataset.archStage)===stage &&
         (node.dataset.archPart===undefined || Number(node.dataset.archPart)===phase);
       node.setAttribute('aria-pressed',String(active));
-      node.setAttribute('tabindex',node.hasAttribute('data-arch-time')||active&&node.hasAttribute('data-primary')?'0':'-1');
+      node.setAttribute('tabindex',!node.hasAttribute('data-primary')||active?'0':'-1');
     });
     panel.dataset.stage=String(stage);
     const primary=graph.querySelector('#bml-node-'+stage);

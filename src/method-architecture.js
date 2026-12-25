@@ -1,132 +1,165 @@
 import {connectionOutcomes} from './colony-film.js';
 
-// The graph shares stage indexes with the motion illustration. Dotted edges return
-// work to a later batch; solid edges denote control flow within the current pass.
-const en={
-  title:'Planner architecture', help:'Select a node to inspect the corresponding animation and pseudocode.',
-  query:'Query', input:'start, goals, space, cost and validators', init:'Initialize graph', connect:'Optional timed bidirectional connection',
-  connected:'Path verified?', budget:'within the time budget', timeout:'timeout', importPath:'Set incumbent', improve:'continue optimizing the path', reuse:'Reuse tree branches', guidance:'separated, full ancestor chains',
-  search:'Search the current graph', reverse:'Reverse', estimate:'goal · estimate', forward:'Forward', check:'start · verify',
-  stop:'stop', out:'Output', best:'best verified σ★', empty:'∅ if unsolved',
-  boundary:'new batch', mature:'Eligible feedback?', gate:'earlier batch + forward use', no:'no', yes:'yes',
-  pending:'Keep pending', revisit:'later batch', quality:'Settle and update Qᵢ',
-  forEach:'Employed-bee center trial',
-  current:'Current center μ', currentSub:'current sampling location',
-  candidate:'Candidate center ν', candidateSub:'proposed trial location',
-  equal:'Have both center trials finished?', equalSub:'b samples each, with feedback settled',
-  compare:'Compare mean rewards', migrate:'move if better &amp; separated',
-  wait:'Keep the trial', waitSub:'continue in later batches',
-  stalled:'Stalled?', limit:'aᵢ ≥ L', scout:'Scout bee', replace:'replace if seed exists', keep:'no · keep region',
-  sources:'Plan the batch', base:'Base', reserve:'reserved Bₜ', trial:'Trial', paired:'matched quotas', onlooker:'Onlooker', weighted:'δ + max(0,Qᵢ)',
-  shared:'trial + recruitment share cap Cₜ', admit:'Sample and filter', admitSub:'valid, distinct, in domain',
-  partial:'Save partial', resume:'resume this plan', incomplete:'partial', full:'batch complete',
-  insert:'Add batch to graph', restart:'resume graph search',
-  archStages:['Initialization and optional bidirectional connection','Reverse estimates and forward validation','Settle eligible search feedback','Compare the employed-bee center trial','Replace a stalled region with a scout','Reserve base slots and recruit onlookers','Admit samples and resume the graph search']
-};
-const zh={
-  title:'规划器架构', help:'选择流程节点，查看对应动画和伪代码。',
-  query:'查询输入', input:'起点、目标、空间、代价与验证器', init:'初始化搜索图', connect:'可选的限时双向连接',
-  connected:'已验证连通？', budget:'连接时限内', timeout:'超时未连通', importPath:'设为当前解', improve:'继续优化路径代价', reuse:'复用两棵树的分支', guidance:'空间分离 · 祖先链完整',
-  search:'搜索当前图', reverse:'反向搜索', estimate:'目标端 · 估计', forward:'前向搜索', check:'起点端 · 验证',
-  stop:'终止', out:'输出', best:'最优已验证 σ★', empty:'无解返回 ∅',
-  boundary:'新批边界', mature:'反馈已成熟？', gate:'来自早先批次且已前向使用', no:'否', yes:'是',
-  pending:'保留待结算', revisit:'后续批次', quality:'结算并更新 Qᵢ',
-  forEach:'雇佣蜂的中心试验',
-  current:'当前中心 μ', currentSub:'区域当前使用的采样位置',
-  candidate:'候选中心 ν', candidateSub:'雇佣蜂提出的试探位置',
-  equal:'两个中心的试验都完成了吗？', equalSub:'各接纳 b 个样本，且反馈均已结算',
-  compare:'比较平均奖励', migrate:'更优且间距合格则迁移',
-  wait:'保留试验', waitSub:'后续批次继续收集样本或反馈',
-  stalled:'区域停滞？', limit:'aᵢ ≥ L', scout:'侦察蜂', replace:'有合格种子时替换', keep:'否 · 保留区域',
-  sources:'分配本批槽位', base:'基础来源', reserve:'预留 Bₜ', trial:'中心试验', paired:'两侧等配额', onlooker:'观察蜂', weighted:'δ + max(0,Qᵢ)',
-  shared:'试验与招募共享单区域上限 Cₜ', admit:'采样并筛选', admitSub:'有效、不重复、满足准入域',
-  partial:'保留未满批次', resume:'恢复原计划', incomplete:'未满', full:'批次已满',
-  insert:'整批入图', restart:'继续搜索当前图',
-  archStages:['初始化及可选双向连接','反向估计与前向验证','结算满足条件的前向搜索反馈','比较雇佣蜂的等额中心试验','由侦察蜂替换停滞区域','预留基础槽位并按质量招募观察蜂','接纳样本并继续图搜索']
-};
-
-const rect=(x,y,w,h,cls='bma-node-shape',rx=3)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" class="'+cls+'"/>';
-const line=(d,cls='bma-edge',arrow=true)=>'<path d="'+d+'" class="'+cls+'" '+(arrow?'marker-end="url(#bma-arrow)"':'')+'/>';
-const label=(x,y,t,kind='bma-nodetext',anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" class="'+kind+'">'+t+'</text>';
-function panel(x,y,w,h,a,b,kind='bma-node-shape'){
-  return rect(x,y,w,h,kind)+label(x+w/2,y+h/2-(b?2:-4),a)+
-    (b?label(x+w/2,y+h/2+12,b,'bma-node-sub'):'');
-}
-function condition(x,y,w,h,a,b){
-  const v=9;
-  return '<path class="bma-node-shape bma-decision" d="M'+(x+v)+' '+y+'h'+(w-v*2)+'l'+v+' '+h/2+' -'+v+' '+h/2+'H'+(x+v)+'l-'+v+' -'+h/2+'Z"/>'+
-    label(x+w/2,y+16,a)+label(x+w/2,y+30,b,'bma-node-sub');
-}
-function button(stage,art,t,primary=false,outcome) {
-  return '<g role="button" tabindex="-1" data-arch-stage="'+stage+'" '+(primary?'id="bml-node-'+stage+'" data-primary="true"':'')+
-    (outcome?' data-arch-time="'+connectionOutcomes[outcome]+'" data-arch-part="'+(outcome==='success'?1:2)+'"':'')+
-    ' aria-label="'+(outcome==='success'?t.importPath:outcome==='timeout'?t.reuse:t.archStages[stage])+'" aria-pressed="false" class="bma-hot">'+art+'</g>';
-}
+const captions = [
+  ["Initialize graph", "初始化搜索图"],
+  ["Optional timed bidirectional connection", "可选的限时双向连接"],
+  ["verified path", "已验证路径"],
+  ["timeout", "超时"],
+  ["Set incumbent", "设为当前最优解"],
+  ["Use the verified path", "导入已验证路径"],
+  ["Reuse branches", "复用树分支"],
+  ["If enabled, keep full ancestor chains", "启用复用时保留完整祖先链"],
+  ["Search the current graph", "搜索当前图"],
+  ["Reverse", "反向搜索"],
+  ["goal · estimate", "目标端 · 估计"],
+  ["Forward", "前向搜索"],
+  ["start · verify", "起点端 · 验证"],
+  ["stop", "终止"],
+  ["Output", "输出"],
+  ["Best verified σ★", "最优已验证 σ★"],
+  ["∅ if unsolved", "无解返回 ∅"],
+  ["new batch", "新批次"],
+  ["Settle eligible feedback and update Qᵢ", "结算有效反馈并更新 Qᵢ"],
+  ["Earlier batch + forward use · Keep other samples pending", "早先批次且经前向搜索使用才结算，其余继续等待"],
+  ["Employed bee", "雇佣蜂"],
+  ["Equal trials · Compare when feedback settles", "两侧等额试验，反馈齐后比较平均奖励"],
+  ["Current μ", "当前 μ"],
+  ["Candidate ν", "候选 ν"],
+  ["stalled", "停滞"],
+  ["active", "活跃"],
+  ["Scout bee", "侦察蜂"],
+  ["Replace if a valid seed exists", "有合格种子时替换区域"],
+  ["Plan the batch", "规划本批采样"],
+  ["Base", "基础采样"],
+  ["Reserve Bₜ", "预留 Bₜ"],
+  ["Trial", "中心试验"],
+  ["Equal quotas", "等额配额"],
+  ["Onlooker bee", "观察蜂"],
+  ["Recruit by quality Qᵢ", "按区域质量 Qᵢ 招募"],
+  ["Trial and recruitment share cap Cₜ", "试验与招募共享单区域上限 Cₜ"],
+  ["Sample and filter", "采样与筛选"],
+  ["Valid, distinct, in domain", "有效、不重复、满足准入域"],
+  ["partial", "未满"],
+  ["Save progress", "保存进度"],
+  ["Resume plan", "恢复原计划"],
+  ["full batch", "整批已满"],
+  ["Insert batch and resume search", "整批入图并恢复搜索"],
+];
 
 export function architecture(language) {
-  const t=language==='zh'?zh:en;
-  const bits=[
-    '<svg class="bma-map" viewBox="0 0 398 838" role="group" aria-labelledby="bma-map-title bma-map-desc" xmlns="http://www.w3.org/2000/svg">',
-    '<title id="bma-map-title">'+t.title+'</title><desc id="bma-map-desc">'+t.help+'</desc>',
-    '<defs><marker id="bma-arrow" viewBox="0 0 6 6" markerWidth="5" markerHeight="5" refX="5" refY="3" orient="auto"><path d="M.3.45 5.6 3 .3 5.55 1.5 3Z" fill="#646954"/></marker></defs>',
-    '<g transform="translate(0 -41)">',
-    button(0,panel(59,48,286,38,t.init,t.connect),t,true),
-    line('M202.5 86V96'),button(0,condition(133.5,97,138,37,t.connected,t.budget),t),
-    line('M202.5 134V155H104V171'),label(151,150,t.yes,'bma-wirelabel'),
-    line('M202.5 155H288V171'),label(255,150,t.timeout,'bma-wirelabel'),
-    button(0,panel(26,172,156,37,t.importPath,t.improve),t,false,'success'),
-    button(0,panel(204,172,175,37,t.reuse,t.guidance),t,false,'timeout'),
-    line('M104 209V221H135','bma-edge',false),line('M288 209V221H135V230'),
-    '<g transform="translate(0 129)">',
-    button(1,rect(26,102,226,67)+label(139,119,t.search)+line('M26 128H252','bma-part',false)+line('M139 128V169','bma-part',false)+
-      label(82,144,t.reverse,'bma-branch-name')+label(82,158,t.estimate,'bma-node-sub')+
-      label(196,144,t.forward,'bma-branch-name')+label(196,158,t.check,'bma-node-sub'),t,true),
-    line('M252 134H282'),label(266,124,t.stop,'bma-wirelabel'),
-    rect(284,108,95,52,'bma-output',5)+label(331.5,122,t.out,'bma-output-label')+
-      label(331.5,138,t.best,'bma-output-text')+label(331.5,152,t.empty,'bma-output-sub'),
-    // Mature search opportunities settle, while unused records return to a later boundary.
-    line('M115 169V198'),label(123,188,t.boundary,'bma-wirelabel','start'),
-    button(2,condition(26,200,194,37,t.mature,t.gate),t,true),
-    line('M220 218H269'),label(245,212,t.no,'bma-wirelabel'),
-    rect(271,204,108,29,'bma-sidebox')+label(325,223,t.pending,'bma-side-text'),
-    line('M325 204V184H203V199','bma-deferred'),label(282,180,t.revisit,'bma-wirelabel'),
-    line('M115 237V252'),label(124,249,t.yes,'bma-wirelabel','start'),
-    button(2,panel(26,254,194,28,t.quality,''),t),
-    // Incomplete trials survive this boundary. The scout test still runs for each region.
-    rect(20,294,361,229,'bma-group',5),label(32,310,t.forEach,'bma-group-title','start'),
-    line('M115 282V289H200V319H112V326'),line('M200 319H289V326'),
-    panel(30,327,164,25,t.current,'','bma-center-current'),
-    panel(207,327,164,25,t.candidate,'','bma-center-candidate'),
-    line('M112 352V360H200V367'),line('M289 352V360H200','bma-edge',false),
-    button(3,condition(54,368,292,37,t.equal,t.equalSub),t,true),
-    line('M200 405V417H112V428'),label(145,414,t.no,'bma-wirelabel'),
-    line('M200 417H289V428'),label(258,414,t.yes,'bma-wirelabel'),
-    panel(30,429,164,36,t.wait,t.waitSub),
-    button(3,panel(207,429,164,36,t.compare,t.migrate,'bma-role-shape'),t),
-    line('M112 465V474H115','bma-edge',false),line('M289 465V474H115V481'),
-    '<g transform="translate(0 85)">',
-    button(4,condition(30,397,157,37,t.stalled,t.limit),t),
-    line('M187 415H225'),label(205,410,t.yes,'bma-wirelabel'),
-    button(4,panel(227,397,145,37,t.scout,t.replace,'bma-role-shape'),t,true),
-    line('M299 434V445H115','bma-edge',false),line('M115 434V461'),
-    label(29,445,t.keep,'bma-wirelabel','start'),
-    // Sources remain distinct until a slot is filled. Trial and onlooker allocations share C_t.
-    rect(20,461,361,81,'bma-group',5),label(32,476,t.sources,'bma-group-title','start'),
-    button(5,panel(28,484,102,36,t.base,t.reserve),t),
-    button(3,panel(137,484,108,36,t.trial,t.paired),t),
-    button(5,panel(252,484,121,36,t.onlooker,t.weighted,'bma-role-shape'),t,true),
-    line('M140 522V526H370V522','bma-cap',false),label(256,537,t.shared,'bma-wirelabel'),
-    line('M115 542V554'),
-    button(6,panel(26,555,183,37,t.admit,t.admitSub),t,true),
-    line('M209 574H265'),label(237,567,t.incomplete,'bma-wirelabel'),
-    rect(267,555,112,37,'bma-sidebox')+label(323,571,t.partial,'bma-side-text')+label(323,585,t.resume,'bma-node-sub'),
-    line('M323 592V604H174V593','bma-deferred'),
-    // A complete batch enters the graph, then returns to search.
-    line('M117.5 592V619'),label(125,609,t.full,'bma-wirelabel','start'),
-    panel(26,620,183,37,t.insert,t.restart,'bma-return'),
-    '</g>',
-    line('M26 723.5H9V143H25','bma-return-edge'),
-    '</g></g></svg>'
-  ];
-  return bits.join('');
+  const label = i => captions[i][language === 'zh' ? 1 : 0];
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="bma-map" viewBox="0 54 640 872" role="group" aria-labelledby="bma-flow-title">
+  <rect width="640" height="926" fill="#fbfaf4" stroke="#babeac" />
+  <defs>
+    <marker id="arr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M0 0L6 3L0 6L1.5 3Z" fill="#646954" />
+    </marker>
+    <g xmlns:ns0="http://www.w3.org/2000/svg" id="bma-bee" fill="currentColor"><ellipse cy="1" rx="5" ry="13" /><circle cy="-12" r="4" /><path d="M-5 9L0 17L5 9M-2-14L-5-20M2-14L5-20" stroke="currentColor" stroke-width="1.7" /><g fill="none" stroke="currentColor" stroke-width="3"><ellipse cx="-10" cy="-5" rx="10" ry="3.2" transform="rotate(30 -10 -5)" /><ellipse cx="-10" cy="5" rx="10" ry="3.2" transform="rotate(-30 -10 5)" /><ellipse cx="10" cy="-5" rx="10" ry="3.2" transform="rotate(-30 10 -5)" /><ellipse cx="10" cy="5" rx="10" ry="3.2" transform="rotate(30 10 5)" /></g><path d="M-5 5Q0 8 5 5M-5 10Q0 13 5 10" stroke="white" stroke-width="1.8" fill="none" /></g>
+    </defs>
+  <g class="bma-hot" role="button" tabindex="-1" data-arch-stage="0" aria-label="${label(0)}" id="bml-node-0" data-primary="true">
+    <rect x="119" y="68" width="402" height="55" rx="5" fill="#fae2ae" stroke="#a77517" stroke-width="2.5" class="bma-node-shape" />
+    <text x="320" y="91" font-family="Arial" font-size="21" font-weight="700" text-anchor="middle" style="fill:#293326;font-family:Arial,Microsoft YaHei,sans-serif">${label(0)}</text>
+    <text x="320" y="112" font-family="Arial" font-size="17" font-weight="400" text-anchor="middle" style="fill:#293326;font-family:Arial,Microsoft YaHei,sans-serif">${label(1)}</text>
+  </g>
+  <path d="M320 123V148H179V164" fill="none" stroke="#646954" stroke-width="1.8" marker-end="url(#arr)" />
+  <path d="M320 148H465V164" fill="none" stroke="#646954" stroke-width="1.8" marker-end="url(#arr)" />
+  <text x="198" y="143" font-family="Arial" font-size="15" font-weight="400" text-anchor="middle" style="fill:#293326;font-family:Arial,Microsoft YaHei,sans-serif">${label(2)}</text>
+  <text x="455" y="143" font-family="Arial" font-size="15" font-weight="400" text-anchor="middle" style="fill:#293326;font-family:Arial,Microsoft YaHei,sans-serif">${label(3)}</text>
+  <g class="bma-hot" role="button" tabindex="-1" data-arch-stage="0" aria-label="${label(4)}" data-arch-time="${connectionOutcomes.success}" data-arch-part="1">
+    <rect x="42" y="166" width="274" height="53" rx="5" fill="#fffef9" stroke="#9da28d" stroke-width="1.6" class="bma-node-shape" />
+    <text x="179.0" y="188" font-family="Arial" font-size="19" font-weight="700" text-anchor="middle" style="fill:#293326;font-family:Arial,Microsoft YaHei,sans-serif">${label(4)}</text>
+    <text x="179.0" y="209" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" style="fill:#293326;font-family:Arial,Microsoft YaHei,sans-serif">${label(5)}</text>
+  </g>
+  <g class="bma-hot" role="button" tabindex="-1" data-arch-stage="0" aria-label="${label(6)}" data-arch-time="${connectionOutcomes.timeout}" data-arch-part="2">
+    <rect x="330" y="166" width="273" height="53" rx="5" fill="#fffef9" stroke="#9da28d" stroke-width="1.6" class="bma-node-shape" />
+    <text x="466.5" y="188" font-family="Arial" font-size="19" font-weight="700" text-anchor="middle" style="fill:#293326;font-family:Arial,Microsoft YaHei,sans-serif">${label(6)}</text>
+    <text x="466.5" y="209" font-family="Arial" font-size="15" font-weight="400" text-anchor="middle" style="fill:#293326;font-family:Arial,Microsoft YaHei,sans-serif">${label(7)}</text>
+    <path d="M179 219V231H212" fill="none" stroke="#646954" stroke-width="1.8" />
+  </g>
+  <path d="M465 219V231H212V244" fill="none" stroke="#646954" stroke-width="1.8" marker-end="url(#arr)" />
+  <g class="bma-hot" role="button" tabindex="-1" data-arch-stage="1" aria-label="${label(8)}" id="bml-node-1" data-primary="true">
+    <rect x="42" y="246" width="340" height="81" rx="5" fill="#fffef9" stroke="#9da28d" stroke-width="1.6" class="bma-node-shape" />
+    <text x="212" y="269" font-family="Arial" font-size="20" font-weight="700" text-anchor="middle" style="fill:#293326;font-family:Arial,Microsoft YaHei,sans-serif">${label(8)}</text>
+    <path d="M42 278H382M212 278V327" fill="none" stroke="#646954" stroke-width="1.8" />
+    <text x="127" y="299" font-family="Arial" font-size="18" font-weight="700" text-anchor="middle" style="fill:#293326;font-family:Arial,Microsoft YaHei,sans-serif">${label(9)}</text>
+  </g>
+  <text x="127" y="318" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" style="fill:#293326;font-family:Arial,Microsoft YaHei,sans-serif">${label(10)}</text>
+  <text x="297" y="299" font-family="Arial" font-size="18" font-weight="700" text-anchor="middle" style="fill:#293326;font-family:Arial,Microsoft YaHei,sans-serif">${label(11)}</text>
+  <text x="297" y="318" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" style="fill:#293326;font-family:Arial,Microsoft YaHei,sans-serif">${label(12)}</text>
+  <path d="M382 287H454" fill="none" stroke="#646954" stroke-width="1.8" marker-end="url(#arr)" />
+  <text x="417" y="279" font-family="Arial" font-size="15" font-weight="400" text-anchor="middle" style="fill:#293326;font-family:Arial,Microsoft YaHei,sans-serif">${label(13)}</text>
+  <rect x="456" y="251" width="147" height="71" rx="5" fill="#344031" stroke="#344031" stroke-width="1.6" />
+  <text x="530" y="271" font-family="Arial" font-size="17" font-weight="700" text-anchor="middle" style="fill:#fffef6;font-family:Arial,Microsoft YaHei,sans-serif">${label(14)}</text>
+  <text x="530" y="293" font-family="Arial" font-size="17" font-weight="700" text-anchor="middle" style="fill:#fffef6;font-family:Arial,Microsoft YaHei,sans-serif">${label(15)}</text>
+  <text x="530" y="313" font-family="Arial" font-size="17" font-weight="700" text-anchor="middle" style="fill:#fffef6;font-family:Arial,Microsoft YaHei,sans-serif">${label(16)}</text>
+  <path d="M212 327V356" fill="none" stroke="#646954" stroke-width="1.8" marker-end="url(#arr)" />
+  <text x="271" y="346" font-family="Arial" font-size="15" font-weight="400" text-anchor="middle" style="fill:#293326;font-family:Arial,Microsoft YaHei,sans-serif">${label(17)}</text>
+  <g class="bma-hot" role="button" tabindex="-1" data-arch-stage="2" aria-label="${label(18)}" id="bml-node-2" data-primary="true">
+    <rect x="42" y="358" width="561" height="56" rx="5" fill="#f3f3e8" stroke="#9da28d" stroke-width="1.6" class="bma-node-shape" />
+    <text x="322" y="381" font-family="Arial" font-size="20" font-weight="700" text-anchor="middle" style="fill:#293326;font-family:Arial,Microsoft YaHei,sans-serif">${label(18)}</text>
+    <text x="322" y="402" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" style="fill:#293326;font-family:Arial,Microsoft YaHei,sans-serif">${label(19)}</text>
+  </g>
+  <path d="M322 414V436" fill="none" stroke="#646954" stroke-width="1.8" marker-end="url(#arr)" />
+  <g class="bma-hot" role="button" tabindex="-1" data-arch-stage="3" aria-label="${label(20)}" id="bml-node-3" data-primary="true">
+    <rect x="42" y="438" width="561" height="62" rx="7" fill="#f0e9f7" stroke="#77569a" stroke-width="2.4" class="bma-role-shape" />
+    <use transform="translate(74 470)" color="#77569a" href="#bma-bee" />
+    <text x="104" y="464" font-family="Arial" font-size="20" font-weight="700" text-anchor="start" style="fill:#77569a;font-family:Arial,Microsoft YaHei,sans-serif">${label(20)}</text>
+    <text x="104" y="484" font-family="Arial" font-size="15" font-weight="400" text-anchor="start" style="fill:#383243;font-family:Arial,Microsoft YaHei,sans-serif">${label(21)}</text>
+    <rect x="376" y="446" width="99" height="23" rx="4" fill="#e5f0e8" stroke="#81a391" stroke-width="1" />
+    <rect x="481" y="446" width="111" height="23" rx="4" fill="#fcf9ff" stroke="#aa8abc" stroke-width="1" />
+    <text x="426" y="463" font-family="Arial" font-size="15" font-weight="700" text-anchor="middle" style="fill:#293326;font-family:Arial,Microsoft YaHei,sans-serif">${label(22)}</text>
+    <text x="536" y="463" font-family="Arial" font-size="15" font-weight="700" text-anchor="middle" style="fill:#293326;font-family:Arial,Microsoft YaHei,sans-serif">${label(23)}</text>
+  </g>
+  <path d="M175 500V595H320V620" fill="none" stroke="#646954" stroke-width="1.8" marker-end="url(#arr)" />
+  <path d="M175 538H322" fill="none" stroke="#646954" stroke-width="1.8" marker-end="url(#arr)" />
+  <text x="245" y="530" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" style="fill:#293326;font-family:Arial,Microsoft YaHei,sans-serif">${label(24)}</text>
+  <text x="163" y="568" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" style="fill:#394030;font-family:Arial,Microsoft YaHei,sans-serif">${label(25)}</text>
+  <g class="bma-hot" role="button" tabindex="-1" data-arch-stage="4" aria-label="${label(26)}" id="bml-node-4" data-primary="true">
+    <rect x="324" y="508" width="279" height="62" rx="7" fill="#e2f1e9" stroke="#247661" stroke-width="2.4" class="bma-role-shape" />
+    <use transform="translate(356 540)" color="#247661" href="#bma-bee" />
+    <text x="386" y="534" font-family="Arial" font-size="20" font-weight="700" text-anchor="start" style="fill:#247661;font-family:Arial,Microsoft YaHei,sans-serif">${label(26)}</text>
+    <text x="463" y="554" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" style="fill:#293326;font-family:Arial,Microsoft YaHei,sans-serif">${label(27)}</text>
+    <path d="M463 570V595H320" fill="none" stroke="#646954" stroke-width="1.8" />
+  </g>
+  <rect x="34" y="622" width="577" height="115" rx="8" fill="#f1f1e7" stroke="#c8ccb9" stroke-width="1.4" />
+  <text x="49" y="644" font-family="Arial" font-size="18" font-weight="700" text-anchor="start" style="fill:#293326;font-family:Arial,Microsoft YaHei,sans-serif">${label(28)}</text>
+  <g class="bma-hot" role="button" tabindex="-1" data-arch-stage="5" aria-label="${label(29)}">
+    <rect x="47" y="655" width="128" height="53" rx="5" fill="#fffef9" stroke="#9da28d" stroke-width="1.6" class="bma-node-shape" />
+    <text x="111.0" y="677" font-family="Arial" font-size="19" font-weight="700" text-anchor="middle" style="fill:#293326;font-family:Arial,Microsoft YaHei,sans-serif">${label(29)}</text>
+    <text x="111.0" y="698" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" style="fill:#293326;font-family:Arial,Microsoft YaHei,sans-serif">${label(30)}</text>
+  </g>
+  <g class="bma-hot" role="button" tabindex="-1" data-arch-stage="3" aria-label="${label(31)}">
+    <rect x="185" y="655" width="134" height="53" rx="5" fill="#fffef9" stroke="#9da28d" stroke-width="1.6" class="bma-node-shape" />
+    <text x="252.0" y="677" font-family="Arial" font-size="19" font-weight="700" text-anchor="middle" style="fill:#293326;font-family:Arial,Microsoft YaHei,sans-serif">${label(31)}</text>
+    <text x="252.0" y="698" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" style="fill:#293326;font-family:Arial,Microsoft YaHei,sans-serif">${label(32)}</text>
+  </g>
+  <g class="bma-hot" role="button" tabindex="-1" data-arch-stage="5" aria-label="${label(33)}" id="bml-node-5" data-primary="true">
+    <rect x="331" y="650" width="267" height="62" rx="7" fill="#f9e8bd" stroke="#9b660d" stroke-width="2.4" class="bma-role-shape" />
+    <use transform="translate(363 682)" color="#9b660d" href="#bma-bee" />
+    <text x="393" y="676" font-family="Arial" font-size="20" font-weight="700" text-anchor="start" style="fill:#9b660d;font-family:Arial,Microsoft YaHei,sans-serif">${label(33)}</text>
+    <text x="468" y="696" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" style="fill:#293326;font-family:Arial,Microsoft YaHei,sans-serif">${label(34)}</text>
+  </g>
+  <text x="392" y="730" font-family="Arial" font-size="15" font-weight="400" text-anchor="middle" style="fill:#293326;font-family:Arial,Microsoft YaHei,sans-serif">${label(35)}</text>
+  <path d="M320 737V758" fill="none" stroke="#646954" stroke-width="1.8" marker-end="url(#arr)" />
+  <g class="bma-hot" role="button" tabindex="-1" data-arch-stage="6" aria-label="${label(36)}" id="bml-node-6" data-primary="true">
+    <rect x="42" y="760" width="325" height="53" rx="5" fill="#fffef9" stroke="#9da28d" stroke-width="1.6" class="bma-node-shape" />
+    <text x="204.5" y="782" font-family="Arial" font-size="19" font-weight="700" text-anchor="middle" style="fill:#293326;font-family:Arial,Microsoft YaHei,sans-serif">${label(36)}</text>
+    <text x="204.5" y="803" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" style="fill:#293326;font-family:Arial,Microsoft YaHei,sans-serif">${label(37)}</text>
+  </g>
+  <path d="M367 784H460" fill="none" stroke="#646954" stroke-width="1.8" marker-end="url(#arr)" />
+  <text x="414" y="777" font-family="Arial" font-size="15" font-weight="400" text-anchor="middle" style="fill:#293326;font-family:Arial,Microsoft YaHei,sans-serif">${label(38)}</text>
+  <g class="bma-hot" role="button" tabindex="-1" data-arch-stage="6" aria-label="${label(39)}">
+    <rect x="462" y="760" width="141" height="53" rx="5" fill="#fffef9" stroke="#9da28d" stroke-width="1.6" class="bma-node-shape" />
+    <text x="532.5" y="782" font-family="Arial" font-size="19" font-weight="700" text-anchor="middle" style="fill:#293326;font-family:Arial,Microsoft YaHei,sans-serif">${label(39)}</text>
+    <text x="532.5" y="803" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" style="fill:#293326;font-family:Arial,Microsoft YaHei,sans-serif">${label(40)}</text>
+  </g>
+  <path d="M533 813V830H308V815" fill="none" stroke="#646954" stroke-width="1.8" marker-end="url(#arr)" stroke-dasharray="5 4" />
+  <path d="M204 813V852" fill="none" stroke="#646954" stroke-width="1.8" marker-end="url(#arr)" />
+  <text x="151" y="840" font-family="Arial" font-size="15" font-weight="400" text-anchor="middle" style="fill:#293326;font-family:Arial,Microsoft YaHei,sans-serif">${label(41)}</text>
+  <g class="bma-hot" role="button" tabindex="-1" data-arch-stage="6" aria-label="${label(42)}">
+    <rect x="42" y="854" width="325" height="52" rx="5" fill="#e3f0e8" stroke="#64937c" stroke-width="1.6" class="bma-node-shape" />
+    <text x="204" y="886" font-family="Arial" font-size="18" font-weight="700" text-anchor="middle" style="fill:#293326;font-family:Arial,Microsoft YaHei,sans-serif">${label(42)}</text>
+  </g>
+  <path d="M42 880H18V298H40" fill="none" stroke="#646954" stroke-width="1.8" marker-end="url(#arr)" />
+</svg>`;
 }
