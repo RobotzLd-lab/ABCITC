@@ -28,9 +28,10 @@ export function createFilmPlayer(host,{method=false,onChapterChange}={}) {
     <div class="cf-controls">
       <div class="cf-transport"><button type="button" class="cf-prev">${icon('prev')}</button>
         <button type="button" class="cf-play"></button><button type="button" class="cf-next">${icon('next')}</button></div>
-      <div class="cf-steps" role="group">${FILM_STAGES.map(({id})=>
-        `<button type="button" data-step="${id}">${id+1}</button>`).join('')}</div>
-      <output class="cf-count"></output>
+      <div class="cf-picker">
+        <select class="cf-steps">${FILM_STAGES.map(({id})=>
+          `<option value="${id}"></option>`).join('')}</select>
+      </div>
     </div>
     <div class="cf-caption"><div class="cf-copy"><strong></strong><p></p></div><canvas class="cf-stats" width="520" height="296" aria-hidden="true"></canvas></div></div>`;
   const find = selector=>host.querySelector(selector);
@@ -50,12 +51,10 @@ export function createFilmPlayer(host,{method=false,onChapterChange}={}) {
     label(prev,w.prev);
     label(next,w.next);
     steps.setAttribute('aria-label',lang==='zh'?'选择步骤':'Choose a step');
-    for(const button of steps.children){
-      const index=Number(button.dataset.step);
-      label(button,(index+1)+' · '+titles[lang][index]);
-      button.setAttribute('aria-pressed',String(index===stage));
+    for(const option of steps.options){
+      option.textContent=titles[lang][Number(option.value)];
     }
-    find('.cf-count').textContent=(stage+1)+' / '+FILM_STAGES.length;
+    steps.value=String(stage);
     const error=find('.cf-error');
     error.hidden=!!ctx;
     error.querySelector('span').textContent=w.error;
@@ -125,10 +124,7 @@ export function createFilmPlayer(host,{method=false,onChapterChange}={}) {
   play.addEventListener('click',toggle);
   prev.addEventListener('click',()=>seekChapter(stage-1,running));
   next.addEventListener('click',()=>seekChapter(stage+1,running));
-  steps.addEventListener('click',event=>{
-    const button=event.target.closest('[data-step]');
-    if(button)seekChapter(Number(button.dataset.step),running);
-  });
+  steps.addEventListener('change',()=>seekChapter(Number(steps.value),running));
   window.addEventListener('site:language',()=>{lang=language();paint(true);controls();});
   window.addEventListener('bee:play-film',e=>{if(e.detail!==host){pause();}});
   if(method)window.addEventListener('bee:seek-stage',e=>{
