@@ -112,13 +112,8 @@
   .bma-map .bma-hot :is(.bma-node-shape,.bma-role-shape){transition:fill .17s ease,stroke .17s ease}
 }
 
-.bma .bma-chart{display:flex;flex-direction:column;justify-content:space-between;overflow:visible;padding:10px;gap:18px}
-.bma .bma-chart button{position:relative;font:inherit;color:inherit;background:#f5f5ec;border:1px solid #aab099;border-radius:6px;padding:8px;cursor:pointer}
-.bma .bma-chart button+button::before{content:'↓';position:absolute;bottom:100%;left:50%;transform:translateX(-50%);line-height:18px;color:#717860}
-.bma .bma-chart strong,.bma .bma-chart span{display:block}
-.bma .bma-chart strong{font-size:.94rem}
-.bma .bma-chart span{font-size:.79rem;line-height:1.3;margin-top:3px}
-.bma .bma-chart button:hover,.bma .bma-chart button[aria-pressed=true]{background:#f8e2ad;border-color:#a16f15}
+.bma .bma-chart{overflow:visible;padding:6px;width:100%;box-sizing:border-box}
+.bma .bma-map{max-height:calc(100svh - 110px);margin:auto}
 .bma .bma-switch{display:flex;gap:4px;padding:8px}
 .bma .bma-switch button{flex:1;font:inherit;font-size:.81rem;padding:7px 0;background:#efefe5;border:0;color:#323c2f;border-radius:4px;cursor:pointer}
 .bma .bma-switch button[aria-pressed=true]{background:#30392c;color:white}
@@ -132,5 +127,5 @@
 .bma .bma-algorithm{display:flex;flex-direction:column}
 @media(min-width:761px){
   .bma :is(.bma-flow,.bma-algorithm){height:auto;min-height:0}
-  .bma .bma-chart,.bma .bma-codebook{flex:auto}
+  .bma .bma-codebook{flex:auto}
 }

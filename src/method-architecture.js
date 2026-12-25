@@ -4,7 +4,7 @@ import {connectionOutcomes} from './colony-film.js';
 // work to a later batch; solid edges denote control flow within the current pass.
 const en={
   title:'Planner architecture', help:'Select a node to inspect the corresponding animation and pseudocode.',
-  query:'Query', input:'start, goals, space, cost and validators', init:'Initialize graph', connect:'optional time-limited connection',
+  query:'Query', input:'start, goals, space, cost and validators', init:'Initialize graph', connect:'Optional timed bidirectional connection',
   connected:'Path verified?', budget:'within the time budget', timeout:'timeout', importPath:'Set incumbent', improve:'continue optimizing the path', reuse:'Reuse tree branches', guidance:'separated, full ancestor chains',
   search:'Search the current graph', reverse:'Reverse', estimate:'goal · estimate', forward:'Forward', check:'start · verify',
   stop:'stop', out:'Output', best:'best verified σ★', empty:'∅ if unsolved',
@@ -14,7 +14,7 @@ const en={
   current:'Current center μ', currentSub:'current sampling location',
   candidate:'Candidate center ν', candidateSub:'proposed trial location',
   equal:'Have both center trials finished?', equalSub:'b samples each, with feedback settled',
-  compare:'Compare mean rewards', migrate:'move if better and separated',
+  compare:'Compare mean rewards', migrate:'move if better &amp; separated',
   wait:'Keep the trial', waitSub:'continue in later batches',
   stalled:'Stalled?', limit:'aᵢ ≥ L', scout:'Scout bee', replace:'replace if seed exists', keep:'no · keep region',
   sources:'Plan the batch', base:'Base', reserve:'reserved Bₜ', trial:'Trial', paired:'matched quotas', onlooker:'Onlooker', weighted:'δ + max(0,Qᵢ)',
@@ -35,7 +35,7 @@ const zh={
   current:'当前中心 μ', currentSub:'区域当前使用的采样位置',
   candidate:'候选中心 ν', candidateSub:'雇佣蜂提出的试探位置',
   equal:'两个中心的试验都完成了吗？', equalSub:'各接纳 b 个样本，且反馈均已结算',
-  compare:'比较平均奖励', migrate:'候选更好且满足间距时才迁移',
+  compare:'比较平均奖励', migrate:'更优且间距合格则迁移',
   wait:'保留试验', waitSub:'后续批次继续收集样本或反馈',
   stalled:'区域停滞？', limit:'aᵢ ≥ L', scout:'侦察蜂', replace:'有合格种子时替换', keep:'否 · 保留区域',
   sources:'分配本批槽位', base:'基础来源', reserve:'预留 Bₜ', trial:'中心试验', paired:'两侧等配额', onlooker:'观察蜂', weighted:'δ + max(0,Qᵢ)',
@@ -66,12 +66,11 @@ function button(stage,art,t,primary=false,outcome) {
 export function architecture(language) {
   const t=language==='zh'?zh:en;
   const bits=[
-    '<svg class="bma-map" viewBox="0 0 398 960" role="group" aria-labelledby="bma-map-title bma-map-desc" xmlns="http://www.w3.org/2000/svg">',
+    '<svg class="bma-map" viewBox="0 0 398 838" role="group" aria-labelledby="bma-map-title bma-map-desc" xmlns="http://www.w3.org/2000/svg">',
     '<title id="bma-map-title">'+t.title+'</title><desc id="bma-map-desc">'+t.help+'</desc>',
     '<defs><marker id="bma-arrow" viewBox="0 0 6 6" markerWidth="5" markerHeight="5" refX="5" refY="3" orient="auto"><path d="M.3.45 5.6 3 .3 5.55 1.5 3Z" fill="#646954"/></marker></defs>',
-    // Inputs, initialization and the two search directions.
-    rect(26,7,353,26,'bma-terminal',13),label(40,24,t.query,'bma-tag','start'),label(213,24,t.input,'bma-node-sub'),
-    line('M202.5 33V47'),button(0,panel(93.5,48,218,38,t.init,t.connect),t,true),
+    '<g transform="translate(0 -41)">',
+    button(0,panel(59,48,286,38,t.init,t.connect),t,true),
     line('M202.5 86V96'),button(0,condition(133.5,97,138,37,t.connected,t.budget),t),
     line('M202.5 134V155H104V171'),label(151,150,t.yes,'bma-wirelabel'),
     line('M202.5 155H288V171'),label(255,150,t.timeout,'bma-wirelabel'),
@@ -94,18 +93,18 @@ export function architecture(language) {
     line('M115 237V252'),label(124,249,t.yes,'bma-wirelabel','start'),
     button(2,panel(26,254,194,28,t.quality,''),t),
     // Incomplete trials survive this boundary. The scout test still runs for each region.
-    rect(20,304,361,309,'bma-group',5),label(32,323,t.forEach,'bma-group-title','start'),
-    line('M115 282V294H200V337H112V350'),line('M200 337H289V350'),
-    panel(30,351,164,42,t.current,t.currentSub,'bma-center-current'),
-    panel(207,351,164,42,t.candidate,t.candidateSub,'bma-center-candidate'),
-    line('M112 393V407H200V419'),line('M289 393V407H200','bma-edge',false),
-    button(3,condition(54,420,292,41,t.equal,t.equalSub),t,true),
-    line('M200 461V477H112V491'),label(144,472,t.no,'bma-wirelabel'),
-    line('M200 477H289V491'),label(257,472,t.yes,'bma-wirelabel'),
-    panel(30,492,164,40,t.wait,t.waitSub),
-    button(3,panel(207,492,164,40,t.compare,t.migrate,'bma-role-shape'),t),
-    line('M112 532V547H115','bma-edge',false),line('M289 532V547H115V560'),
-    '<g transform="translate(0 164)">',
+    rect(20,294,361,229,'bma-group',5),label(32,310,t.forEach,'bma-group-title','start'),
+    line('M115 282V289H200V319H112V326'),line('M200 319H289V326'),
+    panel(30,327,164,25,t.current,'','bma-center-current'),
+    panel(207,327,164,25,t.candidate,'','bma-center-candidate'),
+    line('M112 352V360H200V367'),line('M289 352V360H200','bma-edge',false),
+    button(3,condition(54,368,292,37,t.equal,t.equalSub),t,true),
+    line('M200 405V417H112V428'),label(145,414,t.no,'bma-wirelabel'),
+    line('M200 417H289V428'),label(258,414,t.yes,'bma-wirelabel'),
+    panel(30,429,164,36,t.wait,t.waitSub),
+    button(3,panel(207,429,164,36,t.compare,t.migrate,'bma-role-shape'),t),
+    line('M112 465V474H115','bma-edge',false),line('M289 465V474H115V481'),
+    '<g transform="translate(0 85)">',
     button(4,condition(30,397,157,37,t.stalled,t.limit),t),
     line('M187 415H225'),label(205,410,t.yes,'bma-wirelabel'),
     button(4,panel(227,397,145,37,t.scout,t.replace,'bma-role-shape'),t,true),
@@ -126,8 +125,8 @@ export function architecture(language) {
     line('M117.5 592V619'),label(125,609,t.full,'bma-wirelabel','start'),
     panel(26,620,183,37,t.insert,t.restart,'bma-return'),
     '</g>',
-    line('M26 802.5H9V143H25','bma-return-edge'),
-    '</g></svg>'
+    line('M26 723.5H9V143H25','bma-return-edge'),
+    '</g></g></svg>'
   ];
   return bits.join('');
 }

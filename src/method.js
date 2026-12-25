@@ -1,23 +1,5 @@
-function architecture(lang){
-  const stages=lang==='zh'?[
-    ['限时双向连接','成功则导入路径，超时可复用分支'],
-    ['图搜索与优化','反向估计 · 前向验证 · 终止时输出最优可行解或空集'],
-    ['结算反馈','更新区域质量，未使用的样本继续等待'],
-    ['雇佣蜂 · 比较中心','等额试验当前中心 μ 与候选中心 ν'],
-    ['侦察蜂 · 探索新区','区域停滞且有合格种子时替换'],
-    ['观察蜂 · 分配名额','按区域质量分配剩余引导名额'],
-    ['采样与筛选','整批入图，返回图搜索']
-  ]:[
-    ['Timed connection','Import a verified path or reuse branches on timeout'],
-    ['Graph search','Reverse estimates · Forward checks · Return best verified path or ∅ on stop'],
-    ['Settle feedback','Update quality and keep unused samples pending'],
-    ['Employed bee · Compare centers','Equal trials at current μ and candidate ν'],
-    ['Scout bee · Explore','Replace stalled regions with eligible seeds'],
-    ['Onlooker bee · Recruit','Allocate remaining guided slots by quality'],
-    ['Sample and validate','Insert a full batch and resume graph search']
-  ];
-  return stages.map(([name,detail],i)=>`<button type="button" id="bml-node-${i}" data-arch-stage="${i}" data-primary aria-label="${name}"><strong>${name}</strong><span>${detail}</span></button>`).join('');
-}
+import {architecture} from './method-architecture.js?v=branches';
+
 const labels = {
   en:{
     kicker:'Method', title:'Inside the HBT* planner',
@@ -192,12 +174,12 @@ export function initMethod(){
     }
   }
   graph.addEventListener('click',e=>{
-    const node=e.target.closest('[data-arch-stage]');if(node)seek(Number(node.dataset.archStage),true,undefined);
+    const node=e.target.closest('[data-arch-stage]');if(node)seek(Number(node.dataset.archStage),true,Number(node.dataset.archTime));
   });
   graph.addEventListener('keydown',e=>{
     const node=e.target.closest('[data-arch-stage]');if(!node)return;
     const i=Number(node.dataset.archStage);
-    if(e.key==='Enter'||e.key===' '){e.preventDefault();seek(i,true,undefined);return;}
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();seek(i,true,Number(node.dataset.archTime));return;}
     const next={ArrowDown:(i+1)%7,ArrowRight:(i+1)%7,ArrowUp:(i+6)%7,ArrowLeft:(i+6)%7,Home:0,End:6}[e.key];
     if(next===undefined)return;e.preventDefault();seek(next,false);
     graph.querySelector('#bml-node-'+next).focus({preventScroll:true});
