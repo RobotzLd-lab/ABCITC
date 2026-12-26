@@ -2,8 +2,8 @@ import benchmarks from '../assets/benchmark/series.js?v=full3';
 
 const asset = (name) => new URL('../assets/benchmark/' + name, import.meta.url).href;
 const planners = [
-  ['HBT*', '#ce4524'], ['FIT*', '#d47a10'], ['EIT*', '#568446'], ['AIT*', '#a58b21'],
-  ['ABIT*', '#438a94'], ['LBTRRT', '#627998'], ['Informed RRT*', '#8975a4'], ['RRT-Connect', '#737980'],
+  ['HBT*', '#db5546'], ['FIT*', '#b5672c'], ['EIT*', '#338675'], ['AIT*', '#3282a2'],
+  ['ABIT*', '#a89539'], ['LBTRRT', '#5a699f'], ['Informed RRT*', '#956eaa'], ['RRT-Connect', '#737980'],
 ];
 const plannerIndices = planners.map((_, i) => i);
 const rrtConnect = plannerIndices.at(-1);
@@ -24,7 +24,7 @@ const labels = {
     baseline: 'Compare with', first: 'Time to first solution', firstShort: 'First solution',
     firstBody: 'shorter median time to a first solution', none: 'The baseline had no finite median first-solution time at the deadline.',
     original: 'Open paper figure', details: 'All 8 planners', medians: 'Upper medians over 100 runs. Unsolved runs count as infinity.',
-    planner: 'Planner', firstTime: 'First time (s)', firstCost: 'First cost', finalCost: 'Final cost',
+    planner: 'Planner', firstTime: 'First time', firstCost: 'First cost', finalCost: 'Final cost',
     sourceNote: 'The paper figure includes uncertainty intervals.', successHint: 'Each step marks another trial finding its first feasible path.',
     costHint: 'Dots mark median first solutions. Cost curves begin when a finite median is available.', rrtNote: 'RRT-Connect is represented by its first-solution dot.',
     inspect: 'Inspect time', at: 'at', lower: 'Lower is better', higher: 'Higher is better', full: 'PDF',
@@ -41,7 +41,7 @@ const labels = {
     baseline: '对比基线', first: '获得首解的时间', firstShort: '首解',
     firstBody: '首解时间中位数降幅', none: '该基线在时限内的首解时间中位数为无穷大。',
     original: '打开论文原图', details: '全部 8 种规划器', medians: '表中为 100 次试验的上中位数。时限内无解的试验记为无穷大。',
-    planner: '规划器', firstTime: '首解时间（秒）', firstCost: '首解代价', finalCost: '最终代价',
+    planner: '规划器', firstTime: '首解时间', firstCost: '首解代价', finalCost: '最终代价',
     sourceNote: '论文原图包含不确定性区间。', successHint: '曲线每向上一级，代表又一次试验找到了首条可行路径。',
     costHint: '圆点表示首解中位数，曲线从首次出现有限代价中位数时开始。', rrtNote: 'RRT-Connect 以首解圆点表示。',
     inspect: '查看时刻', at: '于', lower: '越低越好', higher: '越高越好', full: 'PDF',
@@ -68,16 +68,11 @@ function valueAt(series, time) {
   return left ? series[left - 1][1] : null;
 }
 
-function costAt(series, index, time) {
-  // RRT-Connect returns its first solution and has no improvement curve.
-  return valueAt(index === rrtConnect && series.first ? [series.first] : series.c, time);
-}
-
 function summaryRow(benchmark, index) {
   if (benchmark.rows[index]) return benchmark.rows[index];
   const series = benchmark.series[index];
   const [firstTime, firstCost] = series.first ?? [null, null];
-  return [firstTime, firstCost, costAt(series, index, benchmark.deadline)];
+  return [firstTime, firstCost];
 }
 
 function logTicks(low, high, narrow) {
@@ -123,8 +118,6 @@ export function initBenchmark() {
     `<button type="button" data-bm-action="${action}" data-bm-value="${value}" aria-pressed="${active}">${title}</button>`;
   const activeIndices = () => state.mode === 'all' ? plannerIndices : [0, state.baseline];
   function render() {
-    const tableOpen = section.querySelector('.bm-table')?.open ?? false;
-    const matrixOpen = section.querySelector('.bm-matrix')?.open ?? false;
     const focus = section.contains(document.activeElement) ? document.activeElement : null;
     let selector = null;
     if (focus?.dataset.bmAction) selector = `[data-bm-action="${focus.dataset.bmAction}"][data-bm-value="${focus.dataset.bmValue}"]`;
@@ -142,32 +135,17 @@ export function initBenchmark() {
     const options = ['all', ...plannerIndices.slice(1)].map(i =>
       `<option value="${i}" ${state.baseline === i ? 'selected' : ''}>${i === 'all' ? 'ALL' : planners[i][0]}</option>`
     ).join('');
-    const matrixRows = ['WG', 'DW', 'RR'].map(code => `<tr><th scope="row"><img alt="" src="${asset(code+'.png')}" width="36" height="36"><span>${sceneNames[lang][code]}</span></th>
-      ${[4,8,16,32].map(d => {
-        const id = code + d;
-        const gain = benchmarks[id].gain;
-        const strength = (.055 + gain / 210).toFixed(2);
-        return `<td><button type="button" data-bm-action="case" data-bm-value="${id}" aria-pressed="${key()===id}"
-          aria-label="${t.selectCase} · ${sceneNames[lang][code]} · ${d}D · ${gain.toFixed(2)}%" style="--bm-strength:${strength}">
-          ${gain.toFixed(2)}<small>%</small></button></td>`;
-      }).join('')}</tr>`).join('');
-    const tableRows = rows.map((row, i) => `<tr><th scope="row"><i style="--planner:${planners[i][1]}"></i>${planners[i][0]}</th>
-      <td>${median(row[0], 4)}</td><td>${current.series[i].s.at(-1)?.[1] ?? 0}%</td><td>${median(row[1], 4)}</td><td>${median(row[2], 4)}</td></tr>`).join('');
     resize?.disconnect();
     section.innerHTML = `<div class="wrap bm-wrap">
       <header class="bm-heading section-heading"><div><p class="section-label">${t.section}</p><h2 id="bm-heading">${t.title}</h2></div><p class="section-summary">${t.intro}</p></header>
-      <details class="bm-matrix" ${matrixOpen ? 'open' : ''}><summary id="bm-matrix-toggle">${t.matrix}<span>${t.gainMetric}</span></summary>
-        <div class="bm-matrix-inner"><table aria-label="${t.gainMetric}"><thead><tr><th scope="col">${t.scene}</th>
-          ${[4,8,16,32].map(d=>`<th scope="col">${d}D</th>`).join('')}</tr></thead><tbody>${matrixRows}</tbody></table><p><strong>${t.chooseCell}</strong> ${t.matrixNote}</p></div>
-      </details>
-      <div class="bm-filters">
-        <div class="bm-scenes" role="group" aria-label="${t.scene}">
-          ${['WG', 'DW', 'RR'].map(s => button('scene', s, state.scene === s,
-            `<img src="${asset(s + '.png')}" width="42" height="42" alt=""><span>${sceneNames[lang][s]}</span>`)).join('')}
-        </div>
-        <div class="bm-dimensions"><span>${t.dimension}</span><div class="bm-toggle" role="group" aria-label="${t.dimension}">
-          ${[4, 8, 16, 32].map(d => button('dim', d, state.dim === d, d + 'D')).join('')}
-        </div></div>
+      <div class="bm-cards">
+        ${['WG','DW','RR'].map(code => `
+          <div class="bm-card ${state.scene===code?'active':''}" role="group" aria-label="${sceneNames[lang][code]}">
+            <img src="${asset(code+'.png')}" width="76" height="76" alt="">
+            <div><strong>${sceneNames[lang][code]}</strong>
+              <div class="bm-keys">${[4,8,16,32].map(d => button('case',code+d,key()===code+d,d+'D')).join('')}</div>
+            </div>
+          </div>`).join('')}
       </div>
       <div class="bm-board">
         <div class="bm-board-main">
@@ -190,20 +168,16 @@ export function initBenchmark() {
         </div>
         <aside class="bm-insight" aria-label="${t.details}">
   <div class="compare-head"><h3>${lang==='zh'?'算法对比':'Planner comparison'}</h3><output id="sample-time"></output></div>
-  <p class="guide">${lang==='zh'?'移动指针同步查看两张图上的数值。':'Move across either chart to inspect a time point.'}</p>
+  <p class="guide">${lang==='zh'?'在任一曲线上移动指针，查看对应时刻的规划成功率。':'Hover over either chart to see planning success at that time.'}</p>
   <div class="data-box"><table class="live-data">
-    <thead><tr><th>${t.planner}</th><th>${lang==='zh'?'首解 (s)':'First path (s)'}</th><th>${lang==='zh'?'成功率':'Success'}</th><th>${lang==='zh'?'代价':'Cost'}</th></tr></thead>
-    <tbody>${rows.map((r,i)=>`<tr class="${i===0?'ours':state.mode==='pair' && state.baseline===i?'chosen':''}"><th scope="row"><button data-compare="${i}" style="--planner:${planners[i][1]}" aria-pressed="${activeIndices().includes(i)}"><i></i>${planners[i][0]}</button></th><td>${median(r[0],4)}</td><td class="live-success"></td><td class="live-cost"></td></tr>`).join('')}</tbody>
+    <thead><tr><th>${t.planner}</th><th>${t.firstTime}</th><th>${t.firstCost}</th><th>${lang==="zh"?"规划成功率":"Planning success"}</th></tr></thead>
+    <tbody>${rows.map((r,i)=>`<tr class="${i===0?'ours':state.mode==='pair' && state.baseline===i?'chosen':''}"><th scope="row"><button data-compare="${i}" style="--planner:${planners[i][1]}" aria-pressed="${activeIndices().includes(i)}"><i></i>${planners[i][0]}</button></th><td>${median(r[0],4)}</td><td>${r[1]==null?"—":r[1].toFixed(2)}</td><td class="live-success"></td></tr>`).join('')}</tbody>
   </table></div>
   <div class="gain-box"><div><label for="bm-baseline">${t.baseline}</label><div class="bm-select"><select id="bm-baseline">${options}</select></div></div>
   ${allBaselines?'':`<div class="delta"><b>${gain===null?'∞':gain.toFixed(2)+'%'}</b><span>${gain===null?t.none:t.firstBody}</span></div>`}</div>
-  <p class="guide">${lang==='zh'?'首解时间取 100 次试验的上中位数。∞ 表示时限内中位数不为有限值，— 表示当前时刻暂无代价。':'First path shows the upper median of 100 runs. ∞ means no finite median by the deadline. A dash marks unavailable cost at the selected time.'}</p>
+  <p class="guide">${lang==='zh'?'首解时间（秒）和首解代价取 100 次试验的上中位数。∞ 和 — 表示时限内未获得有限中位数。':'First time (s) and first cost use the upper median of 100 runs. ∞ and — indicate no finite median by the deadline.'}</p>
 </aside>
       </div>
-      <details class="bm-table" ${tableOpen ? 'open' : ''}><summary id="bm-table-toggle">${t.details}</summary>
-        <div class="bm-table-body"><table><thead><tr><th scope="col">${t.planner}</th><th scope="col">${t.firstTime}</th><th scope="col">${t.success}</th><th scope="col">${t.firstCost}</th><th scope="col">${t.finalCost}</th></tr></thead>
-          <tbody>${tableRows}</tbody></table><p>${t.medians}</p></div>
-      </details>
     </div>`;
     {
       const el=s=>section.querySelector(s);
@@ -212,7 +186,6 @@ export function initBenchmark() {
       title.append(el('.bm-chart-nav'));
       el('.bm-insight').append(el('.bm-figure-link'));
 
-      el('.bm-table').before(el('.bm-matrix'));
       const notes=document.createElement('details');
       notes.className='notes';
       notes.innerHTML='<summary>'+(lang==='zh'?'图表说明':'Reading the charts')+'</summary>';
@@ -250,7 +223,7 @@ export function initBenchmark() {
     const success = plot.dataset.metric === 'success';
     const width = Math.max(230, Math.round(plot.getBoundingClientRect().width) || 580);
     const narrow = width < 460;
-    const height = success ? 168 : 204;
+    const height = success ? 184 : 220;
     const left = narrow ? 34 : 43;
     const right = width - 14;
     const top = 10;
@@ -288,7 +261,7 @@ export function initBenchmark() {
       }
       if (d) d += 'H' + right;
       const marker = !success && series.first ? `<circle cx="${f(x(series.first[0]))}" cy="${f(y(series.first[1]))}" r="${i ? 3.1 : 4}" fill="${planners[i][1]}" stroke="white" stroke-width="1.2"/>` : '';
-      return `<g><title>${planners[i][0]}</title><path d="${d}" fill="none" stroke="${planners[i][1]}" stroke-width="${i ? 1.65 : 3.2}" opacity="${i ? .87 : 1}" stroke-linejoin="round"/>${marker}</g>`;
+      return `<g><title>${planners[i][0]}</title><path d="${d}" fill="none" stroke="${planners[i][1]}" stroke-width="${i ? 1.85 : 3.2}" opacity="${i ? .87 : 1}" stroke-linejoin="round"/>${marker}</g>`;
     }).join('');
     const axis = success ? t.successAxis : t.costAxis;
     plot.innerHTML = `<svg width="100%" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${sceneNames[language()][state.scene]} ${state.dim}D — ${axis}">
@@ -306,18 +279,15 @@ export function initBenchmark() {
 
     const t = copy();
     for (const metric of metrics) {
-      const success = metric === 'success';
       const cursor = section.querySelector('#bm-plot-'+metric+' .bm-cursor');
       const x = axes.get(metric).x(time);
       cursor.setAttribute('x1',x);
       cursor.setAttribute('x2',x);
-      section.querySelector('#sample-time').textContent='t = '+at;
-      section.querySelectorAll('.live-'+metric).forEach((cell,i)=>{
-        const p=current.series[i];
-        const value=success?valueAt(p.s,time):costAt(p,i,time);
-        cell.textContent=success?(value??0)+'%':value==null?'—':value.toFixed(2);
-      });
     }
+    section.querySelector('#sample-time').textContent='t = '+at;
+    section.querySelectorAll('.live-success').forEach((cell,i)=>{
+      cell.textContent=(valueAt(current.series[i].s,time)??0)+'%';
+    });
   }
 
   section.addEventListener('click', e=>{
