@@ -39,9 +39,6 @@
 #benchmark .bm-context span { color: #a9aca1; font-weight: 400; padding: 0 .12em; }
 #benchmark .bm-board-head p { margin: .42rem 0 0; line-height: 1.4; font: .77rem/1.55 var(--bm-mono); color: var(--bm-muted); }
 #benchmark .bm-board-head b { padding: 0 .22rem; }
-#benchmark .bm-figure-link { display: inline-flex; align-items: center; gap: .35rem; color: var(--bm-muted); text-decoration: none; white-space: nowrap; padding: .2rem 0; font-size: .82rem; line-height: 1.45; }
-#benchmark .bm-figure-link span { font: .65rem/1.2 var(--bm-mono); border: 1px solid var(--bm-line); padding: .12rem .24rem; border-radius: .18rem; }
-#benchmark .bm-figure-link:hover { color: var(--bm-accent); text-decoration: underline; }
 #benchmark .bm-chart-nav { display: flex; gap: .65rem 1rem; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: .8rem 0 .7rem; border-top: 1px solid var(--bm-line); }
 #benchmark .bm-chart-nav > span { color: var(--bm-muted); font-size: .88rem; }
 #benchmark .bm-scope { background: #f4f5f0; border-color: transparent; }
@@ -141,8 +138,6 @@
   #benchmark .bm-board-head { margin-bottom: .75rem; }
   #benchmark .bm-context { font-size: 1.24rem; }
   #benchmark .bm-board-head p { font-size: .67rem; }
-  #benchmark .bm-figure-link { display: inline; font-size: .75rem; white-space: normal; text-align: right; }
-  #benchmark .bm-figure-link span { display: none; }
   #benchmark .bm-chart-nav { align-items: center; gap: .45rem; }
   #benchmark .bm-scope button { font-size: .69rem; padding: .32rem .36rem; }
   #benchmark .bm-legend { gap: .38rem .58rem; margin: .55rem 0 .75rem; }
@@ -252,13 +247,12 @@
 #benchmark.bm-eight .bm-reading{margin-top:17px;padding-top:14px}
 #benchmark.bm-eight .bm-reading dl div{margin:7px 0}
 #benchmark.bm-eight .bm-gain{margin:23px 0 18px}
-#benchmark.bm-eight .bm-figure-link{display:flex;justify-content:space-between;border-top:1px solid #d6d6c7;margin-top:17px;padding-top:12px;grid-column:1/-1}
 #benchmark.bm-eight .bm-matrix{margin:12px 0 0}
 #benchmark.bm-eight .bm-table{margin:0}
 #benchmark.bm-eight .notes{margin-top:7px;font-size:12px;color:#626a60}
 #benchmark.bm-eight .notes summary{width:max-content}
 #benchmark.bm-eight .bm-grid text{font-size:11.5px}
-@media(max-width:1059px){#benchmark.bm-eight .bm-reading,#benchmark.bm-eight .bm-gain,#benchmark.bm-eight .bm-figure-link{margin:0;padding:6px 0}#benchmark.bm-eight .bm-insight{padding:12px 16px}}
+@media(max-width:1059px){#benchmark.bm-eight .bm-reading,#benchmark.bm-eight .bm-gain{margin:0;padding:6px 0}#benchmark.bm-eight .bm-insight{padding:12px 16px}}
 @media(max-width:760px){#benchmark.bm-eight .bm-chart-nav>span{display:none}#benchmark.bm-eight .bm-board-head{flex-wrap:wrap}#benchmark.bm-eight .bm-board-main{padding:12px}#benchmark.bm-eight .paired-figure h3{font-size:15px;gap:8px}#benchmark.bm-eight .paired-figure h3 span{font-size:11px}#benchmark.bm-eight .bm-reading dl div{margin:2px 0}#benchmark.bm-eight .bm-insight{padding:10px 12px;gap:4px}#benchmark.bm-eight .bm-legend{gap:6px 9px}}
 #benchmark.bm-eight .bm-wrap .bm-filters{display:grid;grid-template-columns:minmax(0,1.46fr) minmax(0,1fr);gap:32px;align-items:end;padding-bottom:16px}
 #benchmark.bm-eight .bm-scenes,#benchmark.bm-eight .bm-dimensions{display:grid;gap:7px;margin:0}
@@ -301,7 +295,6 @@ html[lang^=zh] #benchmark.bm-eight .bm-scenes:before{content:"实验场景"}
 #benchmark.bm-eight .gain-box select{max-width:150px;font-size:16px}
 #benchmark.bm-eight .delta{display:flex;flex-direction:column;align-items:end;gap:2px;text-align:right;font-size:12px;color:#596050}
 #benchmark.bm-eight .delta b{color:#926018;font-size:29px;line-height:1.1;letter-spacing:-.045em}
-#benchmark.bm-eight .bm-insight .bm-figure-link{padding-top:10px;margin:0}
 #benchmark.bm-eight .bm-chart-nav>span{display:none}
 #benchmark.bm-eight .bm-legend{display:grid;grid-template-columns:repeat(4,auto);gap:8px 9px}
 #benchmark.bm-eight .bm-legend span{font-size:12px}
@@ -368,4 +361,17 @@ html[lang^=zh] #benchmark.bm-eight .bm-scenes:before{content:"实验场景"}
   #benchmark .bm-card strong{font-size:16px}
   #benchmark.bm-eight .live-data :is(td,th){padding-inline:2px}
   #benchmark.bm-eight .live-data button{white-space:normal;text-align:left}
+}
+
+#benchmark.bm-eight .bm-insight .guide:last-child{margin-bottom:0}
+#benchmark.bm-eight .bm-insight,#benchmark.bm-eight .bm-board-main{padding-bottom:12px}
+#benchmark.bm-eight .gain-box{margin-block:10px}
+#benchmark.bm-eight .live-data tbody :is(th,td){padding-block:9px}
+#benchmark .bm-lines .is-filtered:not(.is-highlighted){display:none}
+#benchmark .bm-lines.is-inspecting [data-trace]:not(.is-highlighted){opacity:.15}
+#benchmark .bm-lines .is-highlighted path{stroke-width:4.5px;opacity:1}
+#benchmark .bm-lines .is-highlighted circle{r:5.5px;stroke-width:1.6px}
+@media(prefers-reduced-motion:no-preference){
+  #benchmark .bm-lines [data-trace]{transition:opacity .12s}
+  #benchmark .bm-lines path{transition:stroke-width .12s}
 }

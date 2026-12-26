@@ -23,7 +23,7 @@ const labels = {
     timeAxis: 'Computation time (s, log scale)', all: 'All 8', pair: 'Head to head', compare: 'Shown planners',
     baseline: 'Compare with', first: 'Time to first solution', firstShort: 'First solution',
     firstBody: 'shorter median time to a first solution', none: 'The baseline had no finite median first-solution time at the deadline.',
-    original: 'Open paper figure', details: 'All 8 planners', medians: 'Upper medians over 100 runs. Unsolved runs count as infinity.',
+    details: 'All 8 planners', medians: 'Upper medians over 100 runs. Unsolved runs count as infinity.',
     planner: 'Planner', firstTime: 'First time', firstCost: 'First cost', finalCost: 'Final cost',
     sourceNote: 'The paper figure includes uncertainty intervals.', successHint: 'Each step marks another trial finding its first feasible path.',
     costHint: 'Dots mark median first solutions. Cost curves begin when a finite median is available.', rrtNote: 'RRT-Connect is represented by its first-solution dot.',
@@ -40,7 +40,7 @@ const labels = {
     timeAxis: '计算时间（秒，对数坐标）', all: '全部 8 种', pair: '双算法对照', compare: '显示的规划器',
     baseline: '对比基线', first: '获得首解的时间', firstShort: '首解',
     firstBody: '首解时间中位数降幅', none: '该基线在时限内的首解时间中位数为无穷大。',
-    original: '打开论文原图', details: '全部 8 种规划器', medians: '表中为 100 次试验的上中位数。时限内无解的试验记为无穷大。',
+    details: '全部 8 种规划器', medians: '表中为 100 次试验的上中位数。时限内无解的试验记为无穷大。',
     planner: '规划器', firstTime: '首解时间', firstCost: '首解代价', finalCost: '最终代价',
     sourceNote: '论文原图包含不确定性区间。', successHint: '曲线每向上一级，代表又一次试验找到了首条可行路径。',
     costHint: '圆点表示首解中位数，曲线从首次出现有限代价中位数时开始。', rrtNote: 'RRT-Connect 以首解圆点表示。',
@@ -151,7 +151,6 @@ export function initBenchmark() {
         <div class="bm-board-main">
           <div class="bm-board-head"><div><div class="bm-context">${title} <span>/</span> ${state.dim}D</div>
             <p>${t.runs} <b>·</b> ${shortNumber(current.deadline)} s ${t.budget}</p></div>
-            <a class="bm-figure-link" href="${asset(key() + '.pdf')}" target="_blank" rel="noopener">${t.original}<span>PDF</span></a>
           </div>
           <div class="bm-chart-nav">
             <span>${t.compare}</span>
@@ -182,7 +181,6 @@ export function initBenchmark() {
       const figures=section.querySelectorAll('.paired-figure');
       const title=el('.bm-board-head');
       title.append(el('.bm-chart-nav'));
-      el('.bm-insight').append(el('.bm-figure-link'));
 
       const notes=document.createElement('details');
       notes.className='notes';
@@ -197,9 +195,48 @@ export function initBenchmark() {
       el('.bm-board-main').append(notes);
     }
     const plots = [...section.querySelectorAll('.bm-plot')];
+    const rowsEl = [...section.querySelectorAll('.live-data tbody tr')];
+    let hovered = null;
+    const restoreOrder = new Map();
+    function highlight(index) {
+      for (const [line, next] of restoreOrder) {
+        line.classList.remove('is-highlighted');
+        line.parentNode.insertBefore(line, next);
+      }
+      restoreOrder.clear();
+      for (const plot of plots) {
+        const layer = plot.querySelector('.bm-lines');
+        const selected = layer.querySelector('[data-trace="' + index + '"]');
+        layer.classList.toggle('is-inspecting', !!selected);
+        if (selected) {
+          layer.classList.remove('bm-traces');
+          selected.classList.add('is-highlighted');
+          restoreOrder.set(selected, selected.nextSibling);
+          layer.append(selected); // Keep coincident lines visible above the rest.
+        }
+      }
+    }
+    function syncHighlight() {
+      const focused = rowsEl.findIndex(row => row.querySelector('button:focus-visible'));
+      highlight(hovered ?? focused);
+    }
+    rowsEl.forEach((row, i) => {
+      row.addEventListener('pointerenter', e => {
+        if (e.pointerType === 'touch') return;
+        hovered = i;
+        syncHighlight();
+      });
+      row.addEventListener('pointerleave', () => {
+        hovered = null;
+        syncHighlight();
+      });
+      row.addEventListener('focusin', syncHighlight);
+      row.addEventListener('focusout', () => highlight(hovered));
+    });
     const redraw = animate => {
       for (const plot of plots) draw(plot, animate);
       updateCursor();
+      if (hovered !== null) syncHighlight();
     };
     redraw(true);
     let lastWidth = Math.round(plots[0].getBoundingClientRect().width);
@@ -249,7 +286,7 @@ export function initBenchmark() {
         <text x="${left-7}" y="${y(v)+4}" text-anchor="end">${shortNumber(v)}</text>`;
     }
     const f = n => Number(n.toFixed(2));
-    const indices = [...activeIndices()].reverse();
+    const indices = [...plannerIndices].reverse();
     const paths = indices.map(i => {
       const series = current.series[i];
       const pts = success ? series.s : series.c;
@@ -259,13 +296,13 @@ export function initBenchmark() {
       }
       if (d) d += 'H' + right;
       const marker = !success && series.first ? `<circle cx="${f(x(series.first[0]))}" cy="${f(y(series.first[1]))}" r="${i ? 3.1 : 4}" fill="${planners[i][1]}" stroke="white" stroke-width="1.2"/>` : '';
-      return `<g><title>${planners[i][0]}</title><path d="${d}" fill="none" stroke="${planners[i][1]}" stroke-width="${i ? 1.85 : 3.2}" opacity="${i ? .87 : 1}" stroke-linejoin="round"/>${marker}</g>`;
+      return `<g data-trace="${i}" class="${activeIndices().includes(i) ? "" : "is-filtered"}"><title>${planners[i][0]}</title><path d="${d}" fill="none" stroke="${planners[i][1]}" stroke-width="${i ? 1.85 : 3.2}" opacity="${i ? .87 : 1}" stroke-linejoin="round"/>${marker}</g>`;
     }).join('');
     const axis = success ? t.successAxis : t.costAxis;
     plot.innerHTML = `<svg width="100%" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${sceneNames[language()][state.scene]} ${state.dim}D — ${axis}">
       <text class="bm-axis-title" x="${left}" y="15">${axis}</text>
       <g class="bm-grid">${xLabels}${yLabels}</g>
-      <g class="${animate?'bm-traces':''}">${paths}</g><line class="bm-cursor" y1="${top}" y2="${bottom}"/>
+      <g class="bm-lines ${animate?'bm-traces':''}">${paths}</g><line class="bm-cursor" y1="${top}" y2="${bottom}"/>
       <text class="bm-axis-title" x="${(left+right)/2}" y="${height-3}" text-anchor="middle">${t.timeAxis}</text></svg>`;
     axes.set(plot.dataset.metric, {low,high,left,right,x,logRange});
   }
