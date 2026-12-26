@@ -10,14 +10,14 @@ const mobile=matchMedia('(max-width:760px)');
 const en=[
   ['Food sources','Foragers visit different flower patches. A patch may stay profitable across many visits.','Each patch represents a region of robot configurations. HBT* can sample that region again in later batches.'],
   ['Employed bee','A forager explores nearby flowers. Could a short move from A to A′ yield more nectar?','HBT* gives both centers equal trial quotas. It waits for search feedback before comparing their mean rewards.'],
-  ['Delayed credit','A bee visits a patch before returning to the hive. Nestmates learn about the patch only after that visit.','Sample x comes from A′ in batch b. Forward search reaches it in batch k. At the start of k + 1, its original region receives credit.'],
+  ['Delayed credit','A bee visits a patch before returning to the hive. Nestmates learn about the patch only after that visit.','Sample x comes from A′ in batch b. In batch k, forward search verifies a path from S to x. At the start of k + 1, its original region receives credit.'],
   ['Onlooker bee','A returning forager dances to recruit nestmates. More bees tend to visit richer patches.','The better center A′ passes the separation check. Higher quality gives it a greater chance of receiving each available guided sample.'],
   ['Scout bee','When a patch stops yielding nectar, a scout searches elsewhere. A new source can replace the depleted one.','If B stagnates, a valid, well-separated seed can replace it with C. The planner retains existing graph states and continues the search.']
 ];
 const zh=[
   ['食源','采集蜂往返于不同花丛。只要花蜜依然充足，一片花丛就值得多次探访。','花丛对应机器人构型空间中的采样区域。规划器会保留有潜力的区域，供后续批次继续采样。'],
   ['雇佣蜂','采集蜂在花丛附近试探。从 A 移到邻近的 A′，能否采到更多花蜜？','雇佣蜂为当前中心 A 和候选中心 A′ 安排等额试验，等两边的搜索反馈都结算后，再比较平均奖励。'],
-  ['延迟评价','采集蜂先访问花丛，回巢后才能向同伴传递食源信息。','样本 x 在第 b 批产生于 A′，到第 k 批才被前向搜索验证可达。第 k + 1 批开始时，贡献才记回原区域。'],
+  ['延迟评价','采集蜂先访问花丛，回巢后才能向同伴传递食源信息。','样本 x 在第 b 批产生于 A′，第 k 批前向搜索才验证了从 S 到 x 的路径。第 k + 1 批开始时，贡献才记回原区域。'],
   ['观察蜂','采集蜂回巢后通过摇摆舞招募同伴。花蜜越丰富的花丛，通常能吸引越多蜜蜂。','A′ 的平均奖励更高且满足间距要求，中心迁至 A′。观察蜂逐个分配剩余引导名额，质量高的区域更容易被选中。'],
   ['侦察蜂','原花丛的花蜜逐渐耗尽，侦察蜂转向其他位置，寻找新食源。','当区域 B 停滞时，侦察蜂可用满足间距要求的有效档案种子建立区域 C。已有图节点保留，搜索继续。']
 ];
@@ -124,8 +124,16 @@ function draw(){
   if(i!==stage)copy(i);
   const hive=[W*.11,H*.53], A=[W*.335,H*.575],N=[W*.50,H*.29],B=[W*.83,H*.57],C=[W*.68,H*(mobile.matches?.39:.32)];
   const S=[W*.07,H*.7],G=[W*.758,H*.53],sample=[N[0]-23,N[1]+6];
+  // The credit example and the final path share the same start-rooted branch.
+  const trunk=[S,[W*.16,H*.54],[W*.27,H*.42],[W*.363,H*.265]];
+  const branches=[
+    [trunk[1],[W*.115,H*.33],13,13.32],
+    [trunk[1],[W*.215,H*.71],13,13.45],
+    [trunk[2],[W*.278,H*.21],13.36,13.75]
+  ];
+  const tree=ramp(12.35,12.75)*(1-ramp(16.1,16.55));
   const plan=ramp(25.7,27.6), bloom=ramp(4.2,5.7), faded=ramp(23,24.6), found=ramp(24.6,25.9);
-  const settle=ramp(15.5,16.2), checked=ramp(13,14.6);
+  const settle=ramp(15.5,16.2), checked=ramp(13.85,14.9);
   const regions=[A,N,B,C],alpha=[1,bloom,1-plan,found],tones=[green,purple,orange,green];
   const quality=[time>=17?tr('Previous center','原中心'):tr('Current center','当前中心'),settle?tr('Higher mean reward','平均奖励更高'):tr('Candidate center','候选中心'),
     time>23?tr('Stagnant','已停滞'):tr('Lower quality','质量较低'),tr('New center','新中心')];
@@ -133,7 +141,7 @@ function draw(){
   layer(.13+.26*plan,()=>{
     for(let x=16;x<W;x+=32)for(let y=16;y<H;y+=32)circle([x,y],1.35,'#94a28b');
   });
-  layer(1-plan,()=>{
+  layer((1-plan)*(1-tree),()=>{
     ctx.save();ctx.translate(0,H);ctx.scale(-1,1);
     sprite([1150,64,380,414],[-W*.104,-W*.113],W*.208);ctx.restore();
     tag(tr('Hive','蜂巢'),[hive[0]-.037*W,H-33],gold,true);
@@ -142,8 +150,12 @@ function draw(){
   layer(plan,()=>{
     ctx.fillStyle='#343d36';
     for(const [x,y,w,h] of obstacles)ctx.fillRect(W*x,H*y,W*w,H*h);
-    const path=[S,[.2*W,.64*H],A,[.408*W,.49*H],sample,[.59*W,.37*H],C,G];
+    const path=[...trunk,sample,[.59*W,.37*H],C,G];
+    for(const [start,end] of branches){
+      line([start,end],'#92ab9b');circle(end,4,'#7e9b89');
+    }
     path.forEach(([x,y],j)=>{
+      if(j<trunk.length)return;
       const end=[x+34*Math.cos(j*2),y+43*Math.sin(j*2)];
       line([[x,y],end],'#92ab9b');circle(end,4,'#7e9b89');
     });
@@ -203,14 +215,31 @@ function draw(){
     if(time<11)tag(tr('3 trials at each center','两个中心各试探 3 次'),[W*.55,H-38],purple);
   }
   if(time>=11&&time<17){
-    flight([N[0]+11,N[1]-42],hive,smooth(ramp(11,14.6)),H*.16,gold,64);
-    const base=[W*.245,H*.46],elbow=[W*.38,H*.34];
-    line([base,arc(base,elbow,Math.min(checked*2,1),0)],green,4);
-    if(checked>.5)line([elbow,arc(elbow,sample,checked*2-1,0)],green,4);
+    layer(1-tree,()=>flight([N[0]+11,N[1]-42],hive,smooth(ramp(11,12.35)),H*.16,gold,64));
+    layer(tree,()=>{
+      const edge=(a,b,f,main=false)=>{
+        if(!f)return;
+        const end=arc(a,b,f,0);
+        line([a,end],main?green:'#729c86',main?4:2.5);
+        if(f===1)circle(b,main?6:4,main?green:'#729c86');
+      };
+      const [,first,second,parent]=trunk;
+      edge(S,first,ramp(12.65,13),true);
+      for(const [a,b,start,end] of branches)edge(a,b,ramp(start,end));
+      edge(first,second,ramp(13,13.36),true);
+      edge(second,parent,ramp(13.36,13.76),true);
+      tag('S',S,green,true);
+      if(time>=13.76){
+        const valid=checked===1;
+        line([parent,sample],valid?green:gold,valid?4:3,!valid);
+        if(!valid)circle(arc(parent,sample,checked,0),5,gold);
+        circle(parent,7,green);circle(parent,3,'#fffdf5');
+      }
+    });
     circle(sample,14,checked===1?green:gold,3);
-    tag('x',[sample[0]-27,sample[1]-22],ink);
-    const marks=[tr('b   Pending','b   待评价'),tr('k   Verified','k   已验证'),tr('k + 1   Credit A′','k + 1   记回 A′')];
-    const active=settle>0?2:checked===1?1:0;
+    tag('x',[sample[0]-12,sample[1]-37],ink);
+    const marks=[tr('b   Pending','b   待评价'),checked===1?tr('k   Verified','k   已验证'):tr('k   Check','k   验证'),tr('k + 1   Credit A′','k + 1   记回 A′')];
+    const active=settle>0?2:time>=13.76?1:0;
     line([[W*.28,H-34],[W*.86,H-34]],'#b6bba8');
     marks.forEach((text,j)=>tag(text,[W*(.30+.261*j),H-34],active===j?green:'#65705f',active===j));
   }
