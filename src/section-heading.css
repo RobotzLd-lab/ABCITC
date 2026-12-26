@@ -1,5 +1,5 @@
-/* Shared headings for the six main content sections. */
-main :is(#method, #hardware, #benchmark.bm-eight, #recordings, #video, #paper) .section-heading {
+/* Shared headings for the main content sections. */
+main :is(#inspiration, #method, #hardware, #benchmark.bm-eight, #recordings, #video, #paper) .section-heading {
   display: flex;
   flex-direction: row;
   align-items: end;
@@ -12,7 +12,7 @@ main :is(#method, #hardware, #benchmark.bm-eight, #recordings, #video, #paper) .
 }
 main :is(#hardware, #recordings) .section-heading::before { content: none; }
 main .section-heading > div { min-width: 0; }
-main :is(#method, #hardware, #benchmark.bm-eight, #recordings, #video, #paper) .section-heading h2 {
+main :is(#inspiration, #method, #hardware, #benchmark.bm-eight, #recordings, #video, #paper) .section-heading h2 {
   margin: 0;
   color: #22271f;
   font-family: inherit;
@@ -22,7 +22,7 @@ main :is(#method, #hardware, #benchmark.bm-eight, #recordings, #video, #paper) .
   letter-spacing: -.06em;
   text-wrap: balance;
 }
-main :is(#method, #hardware, #benchmark.bm-eight, #recordings, #video, #paper) .section-label {
+main :is(#inspiration, #method, #hardware, #benchmark.bm-eight, #recordings, #video, #paper) .section-label {
   display: flex;
   align-items: center;
   gap: 7px;
@@ -39,7 +39,7 @@ main :is(#method, #hardware, #benchmark.bm-eight, #recordings, #video, #paper) .
   background: #b98528;
   clip-path: polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
 }
-main :is(#method, #hardware, #benchmark.bm-eight, #recordings, #video, #paper) .section-heading > .section-summary {
+main :is(#inspiration, #method, #hardware, #benchmark.bm-eight, #recordings, #video, #paper) .section-heading > .section-summary {
   flex: 0 1 32%;
   margin: 0;
   padding: 0;
@@ -50,7 +50,7 @@ main :is(#method, #hardware, #benchmark.bm-eight, #recordings, #video, #paper) .
   line-height: 1.5;
 }
 @media (max-width: 760px) {
-  main :is(#method, #hardware, #benchmark.bm-eight, #recordings, #video, #paper) .section-heading {
+  main :is(#inspiration, #method, #hardware, #benchmark.bm-eight, #recordings, #video, #paper) .section-heading {
     flex-direction: column;
     align-items: start;
   }

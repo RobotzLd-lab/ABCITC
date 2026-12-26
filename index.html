@@ -18,7 +18,9 @@
   <link rel="stylesheet" href="./src/bionics.css?v=overview-fit">
   <script type="module" src="./src/site.js?v=larger-map"></script>
   <link rel="stylesheet" href="./src/navigation.css?v=center1">
-  <link rel="stylesheet" href="./src/section-heading.css">
+  <link rel="stylesheet" href="./src/section-heading.css?v=forage">
+  <link rel="stylesheet" href="./src/foraging.css">
+  <script type="module" src="./src/foraging.js"></script>
 </head>
 <body>
   <a href="#overview" class="skip-link" data-en="Skip to research" data-zh="跳至研究内容">Skip to research</a>
@@ -27,6 +29,7 @@
       <a href="#overview" class="brand bee-wordmark" aria-label="HBT*"><span>HBT</span><i class="bee-glyph" aria-hidden="true"></i></a>
       <nav id="site-nav" aria-label="Sections">
         <a href="#overview" aria-current="location" data-en="Overview" data-zh="概览">Overview</a>
+        <a href="#inspiration" data-en="Inspiration" data-zh="仿生">Inspiration</a>
         <a href="#method" data-en="Method" data-zh="方法">Method</a>
         <a href="#hardware" data-en="Robots" data-zh="实机">Robots</a>
         <a href="#benchmark" data-en="Benchmarks" data-zh="基准实验">Benchmarks</a>
@@ -80,6 +83,32 @@
         <div><strong>600</strong><span data-en="Hardware planning trials" data-zh="次实机规划试验">Hardware planning trials</span></div>
         <div><strong>12</strong><span data-en="Benchmark conditions" data-zh="组仿真基准条件">Benchmark conditions</span></div>
         <div><strong>4–32<span>D</span></strong><span data-en="Simulation dimensions" data-zh="维仿真构型空间">Simulation dimensions</span></div>
+      </div>
+    </section>
+    <section id="inspiration" aria-labelledby="bio-title">
+      <div class="wrap">
+        <header class="section-heading">
+          <div><p class="section-label" data-en="Biological inspiration" data-zh="仿生原理">Biological inspiration</p>
+          <h2 id="bio-title" data-en="From foraging to motion planning" data-zh="从蜜蜂采食到运动规划">From foraging to motion planning</h2></div>
+          <p class="section-summary" data-en="How does a colony decide where to forage next? HBT* uses a similar strategy to decide where a robot planner should sample next." data-zh="蜂群如何决定下一次去哪里采食？HBT* 借鉴这一策略，决定下一批机器人构型应在哪里采样。">How does a colony decide where to forage next? HBT* uses a similar strategy to decide where a robot planner should sample next.</p>
+        </header>
+        <div class="bio-story">
+          <div class="bio-stage">
+            <canvas role="img" aria-describedby="bio-explain"></canvas>
+            <div class="bio-robot"><video muted playsinline loop preload="none" poster="./assets/hardware/r1pro-hero.webp" src="./assets/hardware/r1pro-hero-loop.mp4"></video><span>Galaxea R1 Pro</span></div>
+            <div class="bio-targets"></div>
+            <div class="bio-tip" hidden></div>
+          </div>
+          <div class="bio-bar">
+            <button type="button" class="bio-toggle"></button>
+            <div class="bio-choices" role="group"></div>
+          </div>
+          <div id="bio-explain">
+            <div><strong data-en="In the colony" data-zh="蜂群行为">In the colony</strong><p></p></div>
+            <svg viewBox="0 0 32 20" aria-hidden="true"><path d="M1 10h28m-8-8 8 8-8 8" stroke="currentColor" fill="none" stroke-width="2"/></svg>
+            <div><strong data-en="In HBT*" data-zh="HBT* 中的对应机制">In HBT*</strong><p></p></div>
+          </div>
+        </div>
       </div>
     </section>
     <section id="method"></section>
