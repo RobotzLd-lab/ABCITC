@@ -1,5 +1,5 @@
 import {phaseStart} from './colony-film.js?v=method-inter1';
-import {architecture} from './method-architecture.js?v=method-inter1';
+import {architecture} from './method-architecture.js?v=larger-map';
 
 const labels = {
   en:{

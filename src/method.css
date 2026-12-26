@@ -138,9 +138,8 @@
 .bma :is(.bma-flowhead,.bma-alghead,.cf-head){display:flex;align-items:center;justify-content:space-between;min-height:50px;padding:8px 14px;gap:6px;border-bottom:1px solid var(--ma-rule);background:#f9f9f1}
 .bma :is(.bma-flowhead,.bma-alghead,.cf-head) h3{font:600 clamp(16px,1.3vw,18px)/1.2 var(--sans);letter-spacing:-.025em;margin:0}
 .bma .bma-node-help,.bma .bma-sheet{font:400 12px var(--sans);color:#626c5e}
-.bma .bma-chart{display:flex;align-items:center;padding:14px 2px;flex:1}
+.bma .bma-chart{display:flex;align-items:center;padding:4px 1px;flex:1}
 .bma .bma-map{max-height:none}
-.bma-map>rect:first-child{fill:none;stroke:none}
 .bma .bma-switch{padding:11px 12px 5px;gap:6px}
 .bma .bma-switch button{font-size:13px;font-weight:600;border-radius:6px;padding:8px 0}
 .bma .bma-switch button[aria-pressed=true]{background:#344333}
@@ -154,9 +153,15 @@
 .bma .bma-io div{font-size:14px}
 @media(min-width:1160px){
  .bma .bma-layout{grid-template-columns:30fr 39fr 31fr}
- .bma .bma-map{transform:scaleY(1.08)}
- .bma .bma-chart{scrollbar-gutter:auto}
+ .bma .bma-chart{scrollbar-gutter:auto;container:architecture / size}
  .bma .bma-code code,.bma .bma-lineno{font-size:clamp(12px,.97vw,13.5px)}
+}
+/* Use spare vertical space only when the actual chart is tall enough. */
+@container architecture (max-aspect-ratio: 10/19){
+ .bma .bma-map{transform:scaleY(1.07)}
+}
+@container architecture (max-aspect-ratio: 1/2){
+ .bma .bma-map{transform:scaleY(1.12)}
 }
 @media(max-width:1159px) and (min-width:761px){
  .bma .bma-detail{display:contents}
