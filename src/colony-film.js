@@ -52,7 +52,7 @@ const EN = {
     ['Review two accepted trials for each center.','Both sides have settled. Compare their mean rewards.','The candidate earns a higher mean reward and passes the separation check. Move the center to the candidate.'],
     ['Region B reaches its stagnation limit.','Select a valid, separated seed from the archive.','Restart B at the new seed. Existing graph states remain in place.'],
     ['Reserve base coverage, then schedule matched trials.','Recruit regions by quality and remaining capacity.','The slots are assigned. New spatial samples have yet to be drawn.'],
-    ['The valid samples for this batch appear together.','Record each actual origin. Keep a partial batch pending.','Insert the full batch and resume forward validation.']
+    ['The valid samples for this batch appear together.','Record each actual origin. Keep a partial batch pending.','All 20 samples are now in the graph. Forward search resumes to verify new connections and look for a lower-cost path.']
   ],
   firstBatch:'Batch 1', secondBatch:'Batch 2', reachablePoint:'Verified reachable', savedSeed:'Source saved as seed',
   successExample:'Connection succeeds', timeoutExample:'Alternate outcome · timeout', incumbent:'Incumbent',
@@ -64,8 +64,8 @@ const EN = {
   stalled:'Stalled',seed:'Archive seed',renewed:'New lifetime',slots:'Slots',accepted:'Accepted',ready:'Batch inserted',origin:'Actual origin',example:'Example batch',batch:'Sampling batch',
 };
 
-const C = {paper:'#fff',ink:'#181c20',muted:'#4b5359',line:'#c7cacf',field:'#fff', obstacle:'#17191b',
-  teal:'#168775',amber:'#bd6b12',gold:'#eda637',purple:'#865aad',blue:'#356c91',red:'#b94838',base:'#60746a'};
+const C = {paper:'#fff',ink:'#181c20',muted:'#4b5359',line:'#c7cacf',field:'#fff', obstacle:'#343d36',
+  teal:'#168775',amber:'#c68321',gold:'#eda637',purple:'#8664af',blue:'#237e78',red:'#b94838',base:'#78887b'};
 const batchRevealAt = 46.4;
 const trialRevealAt = 22.7;
 const clamp = (n,a=0,b=1) => Math.min(b,Math.max(a,n));
@@ -164,13 +164,7 @@ function dot(ctx,p,r,color,outline=null){
 function diamond(ctx,p,r,color){ctx.beginPath();ctx.moveTo(p[0],p[1]-r);ctx.lineTo(p[0]+r,p[1]);ctx.lineTo(p[0],p[1]+r);ctx.lineTo(p[0]-r,p[1]);ctx.closePath();ctx.fillStyle=color;ctx.fill();}
 function rect(ctx,x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(x,y,w,h);}
 function txt(ctx,value,x,y,size=17,color=C.ink,bold=500,align='left'){
-  ctx.font=`${bold} ${size}px "Segoe UI","Microsoft YaHei",Arial,sans-serif`;ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='alphabetic';ctx.fillText(value,x,y);
-}
-function wrapped(ctx,s,x,y,w,size,leading,color,bold=500){
-  txt(ctx,'',x,y,size,color,bold);
-  const words=/[\u3400-\u9fff]/.test(s)?[...s]:s.split(/(?<=\s)/);let line='';
-  for(const word of words){if(line&&ctx.measureText(line+word).width>w){ctx.fillText(line.trimEnd(),x,y);line='';y+=leading;}line+=word;}
-  if(line)ctx.fillText(line.trimEnd(),x,y);return y;
+  ctx.font=`${bold} ${size}px Inter,"Segoe UI","Microsoft YaHei",Arial,sans-serif`;ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='alphabetic';ctx.fillText(value,x,y);
 }
 function mline(ctx,a,b,color,width=1,progress=1,dash=[]){if(progress>0)stroke(ctx,project(a),project(blend(a,b,clamp(progress))),color,width,dash);}
 function halo(ctx,p,r,color,alpha=1,dashed=false){
@@ -433,106 +427,46 @@ function badge(ctx,x,y,label,col){
   txt(ctx,'',x,y,16,col,650);const w=ctx.measureText(label).width+18;
   rect(ctx,x,y-18,w,26,col);txt(ctx,label,x+9,y+1,16,'#fff',650);
 }
-function widget(ctx,tr,stage,time){
-  const t=stage>=2?time-totalExtra:time;
-  const x=682,right=920,y=302;
-  const row=(yy,label,value,color=C.ink)=>{
-    txt(ctx,label,x,yy,17,C.muted,500);txt(ctx,value,right,yy,18,color,650,'right');
-    stroke(ctx,[x,yy+8],[right,yy+8],'#d4d9ca');
-  };
-  if(stage===0){
-    if(t>=timeoutExampleAt){
-      row(y+50,tr.incumbent,'∅');
-      badge(ctx,x,y+106,tr.useHints,C.amber);
-      wrapped(ctx,tr.reuseLimit,x,y+141,233,14,18,C.muted);
-    }else if(t>=connectionSuccessAt){
-      row(y+50,tr.incumbent,'σ★',C.teal);
-      badge(ctx,x,y+106,tr.usePath,C.teal);
-    }else{
-      row(y+50,'S  →  G',t<1.3?'…':tr.blocked,C.red);
-      row(y+94,'S  ⇄  G','…');
+
+export const filmText = lang => lang==='zh'?ZH:EN;
+
+// Use the same clock and sample plan as the map.
+export function stageSummary(time,stage,lang){
+  const tr=filmText(lang), t=stage>=2?time-totalExtra:time;
+  const zh=lang==='zh';
+  switch(stage){
+    case 0:
+      if(t>=timeoutExampleAt)return [tr.incumbent+' ∅',tr.useHints+' · '+tr.reuseLimit];
+      if(t>=connectionSuccessAt)return [tr.incumbent+' σ★',tr.usePath];
+      return ['S ⇄ G','S → G   '+(t<1.3?'…':tr.blocked)];
+    case 1:{
+      const elapsed=t-connectionExtra;
+      return [elapsed<16?tr.firstBatch:tr.secondBatch,tr.centers+'   '+(elapsed<17.2?'0':elapsed<20.6?'A':'A + B')];
     }
-  }else if(stage===1){
-    const elapsed=t-connectionExtra;
-    row(y+52,tr.batch,elapsed<16?tr.firstBatch:tr.secondBatch);
-    row(y+96,tr.centers,elapsed<17.2?'0':elapsed<20.6?'A':'A + B',C.teal);
-  }else if(stage===2){
-    row(y,tr.batch,'t  →  t + 1');row(y+44,tr.reached,t>17.6?tr.settled:'…',C.teal);
-    row(y+88,tr.waiting,tr.stay,C.base);
-  }else if(stage===3){
-    const used=t>=trialRevealAt?trialPoints.length:0;
-    row(y,tr.old,'μ   '+Math.min(2,used)+' / 2',C.teal);row(y+44,tr.candidate,'ν   '+Math.max(0,used-2)+' / 2',C.purple);
-    if(t>25.3)row(y+88,tr.mean,'ν > μ',C.purple);
-  }else if(stage===4){
-    row(y,'B',tr.stalled,C.red);row(y+44,tr.seed,t>33.3?'z  ✓':'…',C.purple);
-    row(y+88,tr.renewed,t>=scoutArrival?'ℓ3  →  ℓ4':'ℓ3',C.amber);
-  }else{
-    const n=stage===6&&t>=batchRevealAt?accepted.length:0;
-    const assigned=t>=46?20:clamp((t-38.4)/7)*20;
-    const nonBase=plan.map((s,i)=>({s,i})).filter(e=>e.s!=='base').sort((a,b)=>(a.s==='trial'?0:1)-(b.s==='trial'?0:1));
-    txt(ctx,tr.example+'  ·  N = 20',x,y-4,18,C.ink,600);
-    plan.forEach((s,i)=>{
-      const px=x+(i%10)*23.7,py=y+20+Math.floor(i/10)*25;
-      const assignedRank=nonBase.findIndex(e=>e.i===i);
-      const active=s==='base'||stage===6||assignedRank>=0&&assigned>3+assignedRank*1.55;
-      const col=active?originColor(s):'#9ba699';
-      ctx.strokeStyle=col;ctx.lineWidth=1.6;ctx.strokeRect(px,py,15,15);
-      if(i<n)rect(ctx,px+2.2,py+2.2,10.6,10.6,col);
-      else if(active&&s!=='base')dot(ctx,[px+7.5,py+7.5],2.3,col);
-    });
-    row(y+99,stage===5?tr.slots:tr.accepted,stage===5?'20':n+' / 20',n===20?C.teal:C.ink);
+    case 2:return ['t → t + 1',tr.reached+'   '+(t>17.6?tr.settled:'…')+'   ·   '+(zh?'未使用':'Unused')+'   '+tr.stay];
+    case 3:return [t>25.3?'ν > μ':tr.small[3],t>=trialRevealAt?'μ   2 / 2     ·     ν   2 / 2':'μ   0 / 2     ·     ν   0 / 2'];
+    case 4:return ['B · '+tr.stalled,tr.seed+'   '+(t>33.3?'z ✓':'…')+'   ·   '+(t>=scoutArrival?'ℓ3 → ℓ4':'ℓ3')];
+    default:{
+      const n=stage===6&&t>=batchRevealAt?accepted.length:0;
+      const assigned=clamp((t-38.4)/7)*plan.length;
+      let trial=0,guided=plan.filter(s=>s==='trial').length;
+      const slots=plan.map(s=>{
+        if(s==='base')return s;
+        const rank=s==='trial'?trial++:guided++;
+        return stage===6||t>=46||assigned>3+rank*1.55?s:'pending';
+      });
+      const count=stage===5?slots.filter(s=>s!=='pending').length:n;
+      return [count+' / '+plan.length+' '+(stage===5?(zh?'已分配':'assigned'):(zh?'已接纳':'accepted')),'',slots];
+    }
   }
-}
-export function phaseText(lang,stage,part){
-  return (lang==='zh'?ZH:EN).body[stage][part];
-}
-
-export function renderStats(ctx,time,stage,lang){
-  const tr=lang==='zh'?ZH:EN;
-  ctx.setTransform(2,0,0,2,0,0);
-  ctx.clearRect(0,0,260,148);
-  const offset=stage===0?(time>=timeoutExampleAt?-22:time>=connectionSuccessAt?4:-3):stage===1?-5:stage>=5?32:38;
-  ctx.translate(-671,offset-302);
-  widget(ctx,tr,stage,time);
-}
-
-function drawLegend(ctx,tr){
-  const entries=[
-    {label:tr.legend[0], symbol:x=>sourceShape(ctx,'base',[x,555],4)},
-    {label:tr.legend[1], symbol:x=>sourceShape(ctx,'trial',[x,555],4)},
-    {label:tr.legend[2], symbol:x=>sourceShape(ctx,'guided',[x,555],4)},
-    {label:tr.legend[3], symbol:x=>diamond(ctx,[x,555],4.5,C.blue)},
-  ];
-  const fontSize=14;
-  txt(ctx,'',0,0,fontSize,C.muted,550);
-  const widths=entries.map(({label})=>ctx.measureText(label).width+17);
-  const gap=(map.w-10-widths.reduce((sum,width)=>sum+width,0))/(entries.length-1);
-  let x=map.x+5;
-  entries.forEach(({label,symbol},i)=>{
-    symbol(x+4);
-    txt(ctx,label,x+16,560,fontSize,C.muted,550);
-    x+=widths[i]+gap;
-  });
 }
 
 export function renderColonyFrame(ctx,time,{lang='zh'}={}){
-  const t=clamp(Number(time)||0,0,cuts[cuts.length-1]);
-  const stage=FILM_STAGES.findIndex(s=>t<s.end);
-  const idx=stage<0?6:stage,tr=lang==='zh'?ZH:EN;
-  const w=ctx.canvas.width,h=ctx.canvas.height,scale=Math.min(w/666,h/600);
-  ctx.save();ctx.setTransform(1,0,0,1,0,0);rect(ctx,0,0,w,h,C.paper);
-  ctx.translate((w-666*scale)/2,(h-600*scale)/2);ctx.scale(scale,scale);
+  const idx=FILM_STAGES.findLastIndex(s=>s.start<=time);
+  ctx.save();
+  ctx.scale(ctx.canvas.width/map.w,ctx.canvas.height/map.h);
+  ctx.translate(-map.x,-map.y);
   ctx.lineCap='round';ctx.lineJoin='round';
-  txt(ctx,tr.mark,24,28,16,C.muted,550);
-  txt(ctx,'HBT*',642,29,21,C.blue,720,'right');
-  stroke(ctx,[24,40],[642,40],C.line);
-  txt(ctx,String(idx+1).padStart(2,'0'),24,78,23,C.blue,650);
-  txt(ctx,tr.steps[idx],70,78,tr===EN?29:32,C.ink,650);
-  drawWorld(ctx,t,idx,tr);
-  drawLegend(ctx,tr);
-  for(let i=0;i<7;i++){
-    const x=24+i*89;rect(ctx,x,582,84,2,'#d5dce3');
-    const f=ramp(t,cuts[i],cuts[i+1]);if(f>0)rect(ctx,x,582,84*f,2,C.blue);
-  }
+  drawWorld(ctx,time,idx,filmText(lang));
   ctx.restore();
 }

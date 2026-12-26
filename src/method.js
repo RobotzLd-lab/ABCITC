@@ -1,35 +1,17 @@
-import {phaseStart} from './colony-film.js?v=bee-spacing';
-import {architecture} from './method-architecture.js?v=bee-spacing';
+import {phaseStart} from './colony-film.js?v=method-inter1';
+import {architecture} from './method-architecture.js?v=method-inter1';
 
 const labels = {
   en:{
     kicker:'Method', title:'Inside the HBT* planner',
     intro:'Follow a query from bidirectional connection to graph search. At a batch boundary, the sampler settles feedback, updates its food sources and allocates new configurations.',
     architecture:'Planner architecture', choose:'Select a node', open:'Expand architecture', close:'Collapse architecture',
-    excerpt:'Planner pseudocode', alg:'Algorithm', input:'Input', output:'Output',
-    notes:[
-      'Use the verified path as the incumbent. If the connection times out and reuse is enabled, reuse spatially separated, ancestor-complete branches. The default limit is 64 non-root states per tree.',
-      'Reverse checks estimate cost and validation effort. Forward search verifies connections. At the second batch boundary, prepare regions from verified reachable states and archived seeds.',
-      'First settlement requires an earlier birth batch and a forward-search use. Unused samples remain pending across boundaries. Credit from an old region lifetime cannot update its replacement.',
-      'Each side must have b accepted samples and settled feedback. The candidate replaces the current center only if its mean reward is strictly higher and region separation still holds.',
-      'At the stagnation threshold, look for a separated admissible seed at least one radius from the old center. A replacement advances the lifetime and resets the region. Existing graph states stay in place.',
-      'Start with a base plan and reserve employed-bee trial slots. Recruit each remaining guided slot by a positive weight floor plus nonnegative quality. Trials and recruitment share one cap per region.',
-      'Exhausted local slots return to base sampling and retain their actual origin. Save an interrupted batch for resumption. Insert and restart search only after all target slots are filled.'
-    ]
+    excerpt:'Planner pseudocode', alg:'Algorithm', input:'Input', output:'Output'
   },
   zh:{
     kicker:'方法',title:'HBT* 如何规划',intro:'从双向连接和图搜索开始追踪一次规划查询。进入批次边界时，采样器结算反馈、更新食源，再分配新的构型样本。',
     architecture:'规划器架构',choose:'点击节点查看',open:'展开架构图',close:'收起架构图',
-    excerpt:'规划器伪代码',alg:'算法',input:'输入',output:'输出',
-    notes:[
-      '连接成功则继续优化已验证路径。超时未连通且启用复用时，保留空间分离、祖先链完整的分支。默认每棵树最多复用 64 个非根状态。',
-      '反向稀疏检查估计剩余代价和验证工作量，前向搜索验证连接。进入第二批时，从已验证可达点和种子档案中补充采样区域。',
-      '首次结算要求样本来自早先批次，且已获前向搜索机会。尚未使用的样本跨批等待。旧生命周期的迟到反馈不能更新替换后的区域。',
-      '两侧各接纳 b 个局部样本，且反馈均已结算，才比较平均奖励。仅当候选均值严格更高且仍满足区域间距要求时迁移中心。',
-      '达到停滞阈值后，查找距旧中心至少一个半径且与其他区域分离的可用档案种子。替换后更新生命周期并重置区域状态，已有图节点留在原位。',
-      '先建立基础采样计划，再给雇佣蜂试验预留槽位。其余引导槽位逐个按区域权重招募，权重是正下限加质量的非负部分。试验和招募共享单区域上限。',
-      '局部尝试耗尽时回退到基础采样，按样本实际来源记录。中断后保留槽位和已接纳样本，达到整批目标数后再入图并重启搜索。'
-    ]
+    excerpt:'规划器伪代码',alg:'算法',input:'输入',output:'输出'
   }
 };
 
@@ -104,9 +86,9 @@ export function initMethod(){
     '<div class="bma-chart" id="bma-chart"></div></section>'+
     '<div class="bma-detail"><section id="bee-method-player" class="bma-player" tabindex="-1" aria-label="HBT*"></section>'+
     '<section class="bma-algorithm" aria-labelledby="bma-alg-title"><div class="bma-alghead"><h3 id="bma-alg-title"></h3><a class="bma-sheet" href="./manuscript/algorithms-review.pdf" target="_blank" rel="noopener"></a></div>'+
-    '<div class="bma-switch"></div><p class="bma-note"></p><div class="bma-codebook" tabindex="0" role="region" aria-labelledby="bma-alg-title"></div></section></div></div></div>';
+    '<div class="bma-switch"></div><div class="bma-codebook" tabindex="0" role="region" aria-labelledby="bma-alg-title"></div></section></div></div></div>';
   const $=selector=>root.querySelector(selector), graph=$('.bma-chart'), panel=$('.bma-flow'), player=$('#bee-method-player');
-  const collapse=$('.bma-collapse'), book=$('.bma-codebook'), note=$('.bma-note');
+  const collapse=$('.bma-collapse'), book=$('.bma-codebook');
   const tabs=$('.bma-switch');
   let manualSheet;
   tabs.addEventListener('click',event=>{
@@ -151,8 +133,6 @@ export function initMethod(){
     const selected=manualSheet ?? algorithm;
     for(const button of tabs.children)button.setAttribute('aria-pressed',String(Number(button.value)===selected));
     for(const sheet of book.children)sheet.hidden=Number(sheet.dataset.algorithm)!==selected;
-    note.hidden=selected!==algorithm;
-    note.textContent=labels[language].notes[stage];
     book.querySelectorAll('.bml-selected').forEach(row=>row.classList.remove('bml-selected'));
     const listing=book.querySelector('[data-algorithm="'+algorithm+'"]');
     const rows=marked.map(line=>listing.querySelector('[data-line="'+line+'"]'));
@@ -179,7 +159,7 @@ export function initMethod(){
     $('.bma-kicker').textContent=t.kicker;$('#bml-title').textContent=t.title;
     $('.bma-intro').textContent=t.intro;$('#bma-flow-title').textContent=t.architecture;
     $('.bma-node-help').textContent=t.choose;$('#bma-alg-title').textContent=t.excerpt;
-    $('.bma-sheet').textContent=language==='zh'?'伪代码审阅稿（PDF）':'Algorithm sheets (PDF)';
+    $('.bma-sheet').textContent=language==='zh'?'查看 PDF ↗':'View PDF ↗';
     const focused=document.activeElement;
     const focusedStage=graph.contains(focused)?focused.dataset.archStage:undefined;
     graph.innerHTML=architecture(language);

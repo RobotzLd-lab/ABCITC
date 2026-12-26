@@ -1,4 +1,4 @@
-import {connectionOutcomes} from './colony-film.js';
+import {connectionOutcomes} from './colony-film.js?v=method-inter1';
 
 const captions = [
   ["Initialize graph", "初始化搜索图"],

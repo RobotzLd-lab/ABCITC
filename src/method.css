@@ -1,3 +1,7 @@
+@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url("../assets/fonts/inter-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url("../assets/fonts/inter-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Method Plex Mono";font-weight:400;font-display:swap;src:url("../assets/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Method Plex Mono";font-weight:600;font-display:swap;src:url("../assets/fonts/ibm-plex-mono-latin-600-normal.woff2") format("woff2")}
 ﻿#method .bma{
   --ma-ink:#25281f;--ma-muted:#52594c;--ma-amber:#d39627;--ma-gold:#845c16;
   --ma-rule:#cbcbbd;--ma-paper:#fbfbf5;
@@ -65,7 +69,6 @@
 .bma .bma-io{margin:0;padding:0}
 .bma .bma-io div{display:flex;align-items:baseline;gap:6px;font:400 .9rem/1.5 var(--sans)}
 .bma .bma-io dt{font-weight:700}.bma .bma-io dd{margin:0}
-.bma .bma-note{margin:0;padding:10px clamp(12px,1.15vw,20px);background:#f1f1e6;border-bottom:1px solid var(--ma-rule);color:var(--ma-muted);font-size:.85rem;line-height:1.5}
 .bma .bma-code{list-style:none;margin:9px 0 0;padding:0}
 .bma .bma-code li{display:grid;grid-template-columns:1.65rem minmax(0,1fr);align-items:baseline;min-width:0;padding:3px 4px;border-inline-start:2px solid transparent}
 .bma .bma-code li.bml-selected{border-inline-start-color:#aa771b;background:#f4e7c3}
@@ -73,7 +76,6 @@
 .bma .bma-code code{display:block;margin-inline-start:calc(var(--depth) * 8px);padding-inline-start:5px;border-left:1px solid #c9ccb9;color:#2d392d;font:400 .85rem/1.4 var(--sans);overflow-wrap:anywhere}
 .bma .bma-code b{font-weight:650}
 @media(min-width:1160px){
-  #method .bma{width:calc(100% - clamp(48px,5vw,96px));max-width:1690px}
   .bma .bma-layout{
     align-items:stretch;
     grid-template-areas:"flow player code";
@@ -122,11 +124,48 @@
 .bma .bma-code li:hover,.bma .bma-code li:focus-visible{background:#f5e6bd;outline:1px solid #b98c40}
 .bma .bma-code li{cursor:pointer;padding:1px 2px;grid-template-columns:1.4rem minmax(0,1fr)}
 .bma .bma-code code,.bma .bma-lineno{font-size:clamp(14px,.94vw,18px);line-height:1.32}
-.bma .bma-note{font-size:.8rem;line-height:1.35;padding:8px 10px}
 .bma .bma-io div{font-size:.94rem;line-height:1.3}
 .bma .bma-algo-title{margin-bottom:5px}
 .bma .bma-algorithm{display:flex;flex-direction:column}
 @media(min-width:761px){
   .bma :is(.bma-flow,.bma-algorithm){height:auto;min-height:0}
   .bma .bma-codebook{flex:auto}
+}
+#method{background:#f5f4eb}
+#method .bma{width:calc(100% - clamp(40px,10vw,144px));max-width:var(--page-width);--ma-rule:#d3d7c8;--ma-paper:#fcfbf6;--ma-ink:#283026}
+.bma .bma-layout{--sans:Inter,"Microsoft YaHei",sans-serif;font-family:var(--sans);gap:16px}
+.bma :is(.bma-player,.bma-flow,.bma-algorithm){display:flex;flex-direction:column;min-width:0;background:var(--ma-paper);border:1px solid var(--ma-rule);border-radius:12px;overflow:hidden}
+.bma :is(.bma-flowhead,.bma-alghead,.cf-head){display:flex;align-items:center;justify-content:space-between;min-height:50px;padding:8px 14px;gap:6px;border-bottom:1px solid var(--ma-rule);background:#f9f9f1}
+.bma :is(.bma-flowhead,.bma-alghead,.cf-head) h3{font:600 clamp(16px,1.3vw,18px)/1.2 var(--sans);letter-spacing:-.025em;margin:0}
+.bma .bma-node-help,.bma .bma-sheet{font:400 12px var(--sans);color:#626c5e}
+.bma .bma-chart{display:flex;align-items:center;padding:14px 2px;flex:1}
+.bma .bma-map{max-height:none}
+.bma-map>rect:first-child{fill:none;stroke:none}
+.bma .bma-switch{padding:11px 12px 5px;gap:6px}
+.bma .bma-switch button{font-size:13px;font-weight:600;border-radius:6px;padding:8px 0}
+.bma .bma-switch button[aria-pressed=true]{background:#344333}
+/* Stack sheets so switching algorithms does not move the map or controls. */
+.bma .bma-codebook{display:grid;grid-template-columns:minmax(0,1fr);padding:8px 10px;scrollbar-gutter:auto}
+.bma .bma-listing{grid-area:1/1;min-width:0}
+.bma .bma-listing[hidden]{display:block;visibility:hidden;pointer-events:none}
+.bma .bma-code code,.bma .bma-lineno{font:400 14px/1.4 "Method Plex Mono","Segoe UI Symbol","Microsoft YaHei",monospace}
+.bma .bma-code b{font-weight:600}
+.bma .bma-code code{margin-inline-start:calc(var(--depth) * 6px)}
+.bma .bma-io div{font-size:14px}
+@media(min-width:1160px){
+ .bma .bma-layout{grid-template-columns:30fr 39fr 31fr}
+ .bma .bma-map{transform:scaleY(1.08)}
+ .bma .bma-chart{scrollbar-gutter:auto}
+ .bma .bma-code code,.bma .bma-lineno{font-size:clamp(12px,.97vw,13.5px)}
+}
+@media(max-width:1159px) and (min-width:761px){
+ .bma .bma-detail{display:contents}
+ .bma .bma-layout{grid-template-columns:43fr 57fr;grid-template-areas:"flow player" "code code";align-items:stretch}
+ .bma .bma-player{grid-area:player}
+ .bma .bma-algorithm{grid-area:code}
+}
+@media(max-width:760px){
+ .bma .bma-chart{padding:6px 2px}
+ .bma .bma-code code,.bma .bma-lineno{font-size:13px}
+ .bma .bma-collapse{font-size:12px}
 }

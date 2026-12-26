@@ -1,14 +1,11 @@
-import {FILM_STAGES,filmPhase,phaseText,renderStats,renderColonyFrame} from './colony-film.js?v=scout-flight';
+import {FILM_STAGES,filmPhase,filmText,stageSummary,renderColonyFrame} from './colony-film.js?v=method-inter1';
 
-const titles = {
-  zh: ['初始化与连接','从首批样本建立区域','结算已有反馈','雇佣蜂比较中心','侦察蜂替换停滞区域','观察蜂分配名额','整批撒点并接入搜索'],
-  en: ['Initialize and connect','Establish regions from the first batch','Settle eligible feedback','Employed bees compare centers','Scouts replace a stagnant region','Onlookers allocate slots','Draw a batch and resume search'],
-};
 const labels = {
   zh:{play:'播放',pause:'暂停',replay:'重播',prev:'上一阶段',next:'下一阶段',error:'影片未能载入。',open:'单独打开影片'},
   en:{play:'Play',pause:'Pause',replay:'Replay',prev:'Previous chapter',next:'Next chapter',error:'The film could not be loaded.',open:'Open the film'},
 };
 const strokes = {
+  replay:'<path d="M3 9a7 7 0 1 1 1 5M3 4v5h5"/>',
   play:'<path d="M6.5 3.5 16.5 10l-10 6.5z" fill="currentColor" stroke="none"/>',
   pause:'<path d="M7 4v12m6-12v12" stroke-width="3"/>',
   prev:'<path d="M17 10H3m6-6-6 6 6 6"/>',
@@ -18,41 +15,47 @@ const icon = key => '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" 
 const duration = FILM_STAGES.at(-1).end;
 const language = () => window.siteLang==='zh'?'zh':'en';
 export const filmUrl = lang => new URL('../assets/film/hbt-colony-'+lang+'.mp4',import.meta.url).href;
-export const chapterTitle = index => titles[language()][index];
+export const chapterTitle = index => filmText(language()).steps[index];
 
 export function createFilmPlayer(host,{method=false,onChapterChange}={}) {
   host.innerHTML = `<div class="colony-player">
-    <div class="cf-screen"><canvas class="cf-frame" width="1332" height="1200" role="img"></canvas>
-      <div class="cf-error" hidden><span></span> <a target="_blank" rel="noopener"></a></div>
-    </div>
-    <div class="cf-controls">
-      <div class="cf-transport"><button type="button" class="cf-prev">${icon('prev')}</button>
-        <button type="button" class="cf-play"></button><button type="button" class="cf-next">${icon('next')}</button></div>
-      <div class="cf-picker">
-        <select class="cf-steps">${FILM_STAGES.map(({id})=>
-          `<option value="${id}"></option>`).join('')}</select>
+    <header class="cf-head"><h3></h3><small></small></header>
+    <div class="cf-body">
+      <div class="cf-picker"><span aria-hidden="true"></span>
+        <select class="cf-steps">${FILM_STAGES.map(({id})=>`<option value="${id}"></option>`).join('')}</select>
       </div>
-    </div>
-    <div class="cf-caption"><div class="cf-copy"><strong></strong><p></p></div><canvas class="cf-stats" width="520" height="296" aria-hidden="true"></canvas></div></div>`;
+      <div class="cf-screen"><canvas class="cf-frame" width="1242" height="870" role="img"></canvas>
+        <div class="cf-error" hidden><span></span> <a target="_blank" rel="noopener"></a></div>
+      </div>
+      <div class="cf-legend"><span></span><span></span><span></span><span></span></div>
+      <div class="cf-controls"><button type="button" class="cf-prev">${icon('prev')}</button>
+        <button type="button" class="cf-play"></button><button type="button" class="cf-next">${icon('next')}</button>
+      </div>
+      <div class="cf-caption"><div><strong></strong><b></b></div><div class="cf-slots" aria-hidden="true"></div><p></p></div>
+    </div></div>`;
   const find = selector=>host.querySelector(selector);
   const canvas=find('.cf-frame'),play=find('.cf-play');
   const prev=find('.cf-prev'),next=find('.cf-next');
   const steps=find('.cf-steps');
   const ctx=canvas.getContext('2d',{alpha:false});
-  const stats=find('.cf-stats').getContext('2d');
+  let lastSummary='';
   let lang=language(),stage=-1,lastProgress=-1,position=0,running=false,rate=2,raf=0;
   let lastTick=null,lastFrame=-1;
   function label(el,name){el.setAttribute('aria-label',name);el.title=name;}
   function controls(){
     const w=labels[lang];
     const action=running?w.pause:position>=duration?w.replay:w.play;
-    play.innerHTML=icon(running?'pause':'play')+action;
+    play.innerHTML=icon(running?'pause':position>=duration?'replay':'play');
     label(play,action);
     label(prev,w.prev);
     label(next,w.next);
     steps.setAttribute('aria-label',lang==='zh'?'选择步骤':'Choose a step');
+    const tr=filmText(lang);
+    find('.cf-head h3').textContent=lang==='zh'?'交互演示':'Interactive demonstration';
+    find('.cf-picker span').textContent=tr.steps[stage];
+    find('.cf-legend').querySelectorAll('span').forEach((el,i)=>el.textContent=tr.legend[i]);
     for(const option of steps.options){
-      option.textContent=titles[lang][Number(option.value)];
+      option.textContent=tr.steps[Number(option.value)];
     }
     steps.value=String(stage);
     const error=find('.cf-error');
@@ -70,12 +73,24 @@ export function createFilmPlayer(host,{method=false,onChapterChange}={}) {
     const idx=FILM_STAGES.findLastIndex(s=>s.start<=t);
     const changed=stage!==idx||force;
     const part=filmPhase(idx,t);
-    if(changed||part!==lastProgress) find('.cf-caption p').textContent=phaseText(lang,idx,part);
-    if(stats)renderStats(stats,t,idx,lang);
+    const tr=filmText(lang);
+    const [value,detail,slots]=stageSummary(t,idx,lang);
+    const summary=lang+idx+value+detail;
+    if(lastSummary!==summary){
+      lastSummary=summary;
+      find('.cf-caption b').textContent=value;
+      const row=find('.cf-slots');
+      if(slots)row.innerHTML=slots.map(source=>`<i class="${source}"></i>`).join('');
+      else row.textContent=detail;
+    }
+    if(changed||part!==lastProgress){
+      find('.cf-head small').textContent=idx===6&&part===2?tr.ready:tr.roles[idx];
+      find('.cf-caption p').textContent=tr.body[idx][part];
+    }
     if(changed){
       stage=idx;
-      find('.cf-caption strong').textContent=titles[lang][idx];
-      canvas.setAttribute('aria-label','HBT* · '+titles[lang][idx]);
+      find('.cf-caption strong').textContent=idx===6?(lang==='zh'?'批次概况':'Batch summary'):tr.small[idx];
+      canvas.setAttribute('aria-label','HBT* · '+tr.steps[idx]);
       prev.disabled=idx===0;next.disabled=idx===FILM_STAGES.length-1;
       controls();
       onChapterChange?.(idx);
@@ -132,6 +147,7 @@ export function createFilmPlayer(host,{method=false,onChapterChange}={}) {
     else seekChapter(e.detail.stage);
   });
   paint(true);controls();
+  document.fonts.ready.then(()=>paint(true));
   if(method){
     const visibility = new IntersectionObserver(([entry])=>{
       if(entry.intersectionRatio >= 0.5) start();
