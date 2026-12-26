@@ -95,9 +95,9 @@ export function initHardware() {
             <div class="hw-aperture"><video muted playsinline preload="none" tabindex="-1"></video>
               <div class="hw-lane" aria-hidden="true"></div>
               <svg class="hw-annotations" viewBox="0 0 3840 2160" preserveAspectRatio="none" aria-hidden="true">
-                ${offsets.map(left => `<g class="hw-outcome" transform="translate(${left + 100} 375)">
-                  <circle class="hw-complete" r="58"/>
-                  <path class="hw-failed" d="M-47-47 47 47M47-47-47 47"/>
+                ${offsets.map(left => `<g class="hw-outcome" transform="translate(${left + 115} 390)">
+                  <circle class="hw-complete" r="77"/>
+                  <path class="hw-failed" d="M-62-62 62 62M62-62-62 62"/>
                 </g>`).join("")}
                 <circle class="hw-collision"/>
               </svg>

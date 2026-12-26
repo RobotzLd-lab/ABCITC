@@ -206,7 +206,7 @@ document.querySelector('#copy-citation').addEventListener('click',async () => {
   }
 });
 
-const hardwareReady = import('./hardware.js?v=trial-annotations').then(module => module.initHardware());
+const hardwareReady = import('./hardware.js?v=larger-outcomes').then(module => module.initHardware());
 await Promise.all([
   Promise.all([import('./method.js?v=larger-map'),import('./film-player.js?v=method-inter1')]).then(([module,film])=>{
     module.initMethod();

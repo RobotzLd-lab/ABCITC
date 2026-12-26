@@ -56,7 +56,7 @@
 #hardware .hw-aperture { position: absolute; inset: 0; overflow: hidden; }
 #hardware .hw-screen :is(video, .hw-annotations) { position: absolute; display: block; width: 100%; max-width: none; height: 133.3333%; object-fit: fill; top: -16.66667%; left: 0; }
 #hardware .hw-screen[data-layout="all"] { aspect-ratio: 2.37037; }
-#hardware .hw-annotations { z-index: 1; pointer-events: none; fill: none; stroke-width: 22; stroke-linecap: round; }
+#hardware .hw-annotations { z-index: 1; pointer-events: none; fill: none; stroke-width: 32; stroke-linecap: round; }
 #hardware .hw-annotations :is(.hw-complete, .hw-failed, .hw-collision) { visibility: hidden; }
 #hardware .hw-outcome[data-result="complete"] .hw-complete { visibility: visible; stroke: #00a35c; }
 #hardware .hw-outcome[data-result="failed"] .hw-failed { visibility: visible; stroke: #e0312e; }
