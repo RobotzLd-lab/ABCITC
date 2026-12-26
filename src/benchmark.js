@@ -159,8 +159,6 @@ export function initBenchmark() {
               ${button('mode', 'all', state.mode === 'all', t.all)}${button('mode', 'pair', state.mode === 'pair', t.pair)}
             </div>
           </div>
-          <div class="bm-legend">${activeIndices().map(i => `<span><i style="--planner:${planners[i][1]}"></i>${planners[i][0]}</span>`).join('')}</div>
-
           <div class="bm-panels">${metrics.map(metric => `<figure class="paired-figure"><h3 id="bm-heading-${metric}">${t[metric]}</h3>
             <div class="bm-plot" tabindex="0" data-metric="${metric}" id="bm-plot-${metric}"></div>
             <figcaption class="bm-chart-note">${metric==='success'?t.successHint:t.costHint+(activeIndices().includes(rrtConnect)?' '+t.rrtNote:'')}</figcaption></figure>`).join('')}</div>

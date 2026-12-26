@@ -214,7 +214,7 @@ await Promise.all([
   }),
   hardwareReady,
   import("./recordings.js?v=end-hold").then(m=>m.initRecordings()),
-  import('./benchmark.js?v=cards1').then(m=>m.initBenchmark()),
+  import('./benchmark.js?v=cards2').then(m=>m.initBenchmark()),
 ]);
 // Anchor navigation can occur before modules finish populating their sections.
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'});
